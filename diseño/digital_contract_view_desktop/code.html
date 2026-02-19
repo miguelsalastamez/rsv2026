@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Digital Contract View</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#bef547",
+                        "background-light": "#f7f8f5",
+                        "background-dark": "#1c2210",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .contract-shadow {
+            box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+<!-- Top Navigation Bar -->
+<nav class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-primary/10 px-4 py-3 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<button class="flex items-center justify-center size-10 rounded-full hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined text-2xl">arrow_back</span>
+</button>
+<div>
+<h1 class="text-sm font-bold uppercase tracking-wider text-primary">Contrato #VF-2023-082</h1>
+<p class="text-xs text-slate-500 dark:text-slate-400">Actualizado: 12 Oct 2023</p>
+</div>
+</div>
+<div class="flex gap-1">
+<button class="p-2 hover:bg-primary/10 rounded-full transition-colors" title="Compartir">
+<span class="material-symbols-outlined text-[22px]">share</span>
+</button>
+<button class="p-2 hover:bg-primary/10 rounded-full transition-colors" title="Imprimir">
+<span class="material-symbols-outlined text-[22px]">print</span>
+</button>
+<button class="p-2 bg-primary text-background-dark rounded-full transition-colors" title="Descargar PDF">
+<span class="material-symbols-outlined text-[22px] font-bold">download</span>
+</button>
+</div>
+</nav>
+<main class="max-w-3xl mx-auto px-4 py-6 pb-32">
+<!-- Contract Paper -->
+<div class="bg-white dark:bg-slate-900/50 rounded-xl contract-shadow border border-slate-200 dark:border-slate-800 overflow-hidden">
+<!-- Document Header -->
+<div class="p-6 border-b border-slate-100 dark:border-slate-800 flex justify-between items-start">
+<div class="flex flex-col gap-2">
+<div class="size-12 bg-primary/20 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-3xl">verified_user</span>
+</div>
+<h2 class="text-2xl font-bold tracking-tight mt-2">Villa Ferré</h2>
+<p class="text-xs text-slate-500 uppercase font-medium">Contrato de Prestación de Servicios</p>
+</div>
+<div class="text-right">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary/10 text-primary border border-primary/20">
+                        Pendiente de Firma
+                    </span>
+</div>
+</div>
+<!-- Participants Info -->
+<div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-6 bg-slate-50/50 dark:bg-slate-800/20">
+<div>
+<h3 class="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-3">Contratante</h3>
+<p class="text-sm font-semibold">Rodrigo Hernández Méndez</p>
+<p class="text-xs text-slate-500 mt-1 italic">RFC: HEMR850412-ABC</p>
+<p class="text-xs text-slate-500 mt-1">Av. Real de las Lomas #452, CDMX</p>
+</div>
+<div>
+<h3 class="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-3">La Empresa</h3>
+<p class="text-sm font-semibold">Villa Ferré Eventos S.A. de C.V.</p>
+<p class="text-xs text-slate-500 mt-1 italic">RFC: VFE120509-XYZ</p>
+<p class="text-xs text-slate-500 mt-1">Carr. Federal 57, Saltillo, Coah.</p>
+</div>
+</div>
+<!-- Event Summary Card -->
+<div class="m-6 p-4 rounded-xl border-l-4 border-primary bg-primary/5">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-primary">calendar_today</span>
+<h4 class="font-bold text-sm">Resumen del Evento</h4>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<p class="text-[10px] text-slate-500 uppercase">Fecha</p>
+<p class="text-sm font-medium">15 de Diciembre, 2023</p>
+</div>
+<div>
+<p class="text-[10px] text-slate-500 uppercase">Invitados</p>
+<p class="text-sm font-medium">350 Personas</p>
+</div>
+<div class="col-span-2">
+<p class="text-[10px] text-slate-500 uppercase">Ubicación</p>
+<p class="text-sm font-medium">Salón Principal, Villa Ferré</p>
+</div>
+</div>
+</div>
+<!-- Detailed Services Table -->
+<div class="p-6">
+<h3 class="text-sm font-bold mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-slate-400">list_alt</span>
+                    Servicios Contratados
+                </h3>
+<div class="space-y-3">
+<!-- Service Item -->
+<div class="flex justify-between items-center p-3 rounded-lg border border-slate-100 dark:border-slate-800">
+<div class="flex items-center gap-3">
+<div class="size-8 bg-slate-100 dark:bg-slate-800 rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-sm">liquor</span>
+</div>
+<div>
+<p class="text-sm font-semibold italic">Barra Premium: Buchanan's 12</p>
+<p class="text-[10px] text-slate-500">Servicio ilimitado por 6 horas</p>
+</div>
+</div>
+<p class="text-sm font-bold">$24,500</p>
+</div>
+<!-- Service Item -->
+<div class="flex justify-between items-center p-3 rounded-lg border border-slate-100 dark:border-slate-800">
+<div class="flex items-center gap-3">
+<div class="size-8 bg-slate-100 dark:bg-slate-800 rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-sm">restaurant</span>
+</div>
+<div>
+<p class="text-sm font-semibold">Banquete 4 Tiempos</p>
+<p class="text-[10px] text-slate-500">Menú Degustación Autor</p>
+</div>
+</div>
+<p class="text-sm font-bold">$112,000</p>
+</div>
+<!-- Service Item -->
+<div class="flex justify-between items-center p-3 rounded-lg border border-slate-100 dark:border-slate-800">
+<div class="flex items-center gap-3">
+<div class="size-8 bg-slate-100 dark:bg-slate-800 rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-sm">nightlife</span>
+</div>
+<div>
+<p class="text-sm font-semibold">DJ &amp; Audio Pro</p>
+<p class="text-[10px] text-slate-500">Iluminación robótica y pantallas</p>
+</div>
+</div>
+<p class="text-sm font-bold">$18,900</p>
+</div>
+</div>
+<div class="mt-6 pt-4 border-t border-dashed border-slate-200 dark:border-slate-700 flex justify-between items-center">
+<p class="text-sm text-slate-500 font-medium">Inversión Total</p>
+<p class="text-xl font-bold text-primary">$155,400.00 MXN</p>
+</div>
+</div>
+<!-- Signatures Section -->
+<div class="p-6 bg-slate-50 dark:bg-slate-800/40 space-y-6">
+<h3 class="text-xs font-bold uppercase tracking-widest text-center text-slate-400">Formalización de Acuerdo</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Signature Pad 1 -->
+<div class="space-y-2">
+<p class="text-[10px] font-bold text-slate-500 text-center uppercase">Firma del Contratante</p>
+<div class="aspect-[16/9] bg-white dark:bg-background-dark border-2 border-dashed border-slate-200 dark:border-slate-700 rounded-lg relative overflow-hidden group">
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-20 dark:opacity-10 transition-opacity group-hover:opacity-40">
+<span class="material-symbols-outlined text-6xl">draw</span>
+</div>
+<div class="absolute bottom-2 right-2 flex gap-1">
+<button class="size-8 bg-slate-100 dark:bg-slate-800 rounded-full flex items-center justify-center text-slate-400 hover:text-red-500">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+</div>
+</div>
+<p class="text-[10px] text-slate-400 text-center italic">Dibuje su firma en el recuadro superior</p>
+</div>
+<!-- Signature Pad 2 -->
+<div class="space-y-2">
+<p class="text-[10px] font-bold text-slate-500 text-center uppercase">Firma de la Empresa</p>
+<div class="aspect-[16/9] bg-slate-100 dark:bg-slate-800/50 border-2 border-slate-200 dark:border-slate-700 rounded-lg flex flex-col items-center justify-center relative">
+<div class="w-24 h-px bg-slate-300 dark:bg-slate-600 mb-2"></div>
+<p class="text-[10px] font-medium text-slate-400">Sello Digital Villa Ferré</p>
+<span class="material-symbols-outlined absolute top-2 right-2 text-primary/40 text-lg">verified</span>
+</div>
+<p class="text-[10px] text-slate-400 text-center italic">Firmado digitalmente: 12/10/2023 14:32</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Terms Fine Print -->
+<div class="mt-8 px-2">
+<h4 class="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2">Aviso Legal</h4>
+<p class="text-[10px] text-slate-400 leading-relaxed text-justify">
+                Este documento constituye un contrato legalmente vinculante entre las partes mencionadas. Al firmar digitalmente, usted acepta todos los términos y condiciones, incluyendo las cláusulas de cancelación, depósito de garantía y política de servicios de terceros. La firma electrónica se rige bajo la Ley de Firma Electrónica Avanzada vigente en los Estados Unidos Mexicanos.
+            </p>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<div class="fixed bottom-0 left-0 right-0 z-50 bg-background-dark/95 backdrop-blur-xl border-t border-primary/20 pb-safe">
+<div class="flex gap-2 px-4 py-3 items-center justify-around">
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined text-[26px]">contract</span>
+<p class="text-[10px] font-medium leading-normal tracking-wide">Contrato</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-slate-500" href="#">
+<span class="material-symbols-outlined text-[26px]">list_alt</span>
+<p class="text-[10px] font-medium leading-normal tracking-wide">Servicios</p>
+</a>
+<div class="flex-1 flex justify-center -mt-8">
+<button class="size-14 bg-primary rounded-full flex items-center justify-center text-background-dark shadow-[0_0_20px_rgba(190,245,71,0.4)]">
+<span class="material-symbols-outlined text-3xl font-bold">edit_square</span>
+</button>
+</div>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-slate-500" href="#">
+<span class="material-symbols-outlined text-[26px]">notifications</span>
+<p class="text-[10px] font-medium leading-normal tracking-wide">Avisos</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-slate-500" href="#">
+<span class="material-symbols-outlined text-[26px]">person</span>
+<p class="text-[10px] font-medium leading-normal tracking-wide">Perfil</p>
+</a>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Reservas.Events - Marketplace</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#BFF549",
+                        "background-light": "#FFFFFF",
+                        "background-dark": "#0A0A0A",
+                        charcoal: "#1A1A1A",
+                        "surface-light": "#F8F8F8",
+                        "surface-dark": "#1F1F1F",
+                        "forest-green": "#2D5A27"
+                    },
+                    fontFamily: {
+                        display: ["Inter", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "12px",
+                        'xl': "20px",
+                    },
+                },
+            },
+        };
+    </script>
+<style type="text/tailwindcss">
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .logo-gradient-text {
+            background: linear-gradient(180deg, #BFF549 0%, #2D5A27 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .re-monogram-gradient {
+            background: linear-gradient(135deg, #BFF549 0%, #2D5A27 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .ios-blur {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light text-charcoal antialiased">
+<header class="fixed top-0 w-full z-50 bg-white/80 ios-blur border-b border-gray-100">
+<div class="max-w-screen-xl mx-auto px-4 h-16 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="flex items-center justify-center">
+<span class="re-monogram-gradient font-black text-2xl tracking-tighter leading-none">RE</span>
+</div>
+<span class="font-bold text-lg tracking-tight text-charcoal">reservas.events</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full bg-surface-light">
+<span class="material-symbols-outlined text-charcoal">search</span>
+</button>
+<button class="p-2 rounded-full bg-surface-light">
+<span class="material-symbols-outlined text-charcoal">menu</span>
+</button>
+</div>
+</div>
+</header>
+<main class="pt-20 pb-24">
+<section class="px-4 py-8 md:py-16 max-w-screen-xl mx-auto">
+<div class="flex flex-col items-center text-center space-y-6">
+<h1 class="text-4xl md:text-6xl font-extrabold tracking-tight leading-tight">
+                    Reserva el lugar perfecto <br/>
+<span class="logo-gradient-text">para tu evento</span>
+</h1>
+<p class="text-gray-500 max-w-md text-lg">
+                    Encuentra y cotiza espacios exclusivos, banquetes y servicios premium en un solo lugar.
+                </p>
+<div class="flex flex-col w-full gap-3 md:flex-row md:justify-center pt-4">
+<button class="bg-primary hover:opacity-90 transition-all text-charcoal font-bold py-4 px-8 rounded-xl shadow-lg shadow-primary/20 text-sm uppercase tracking-wider">
+                        COTIZACIÓN RÁPIDA
+                    </button>
+<button class="bg-surface-light border border-gray-200 font-bold py-4 px-8 rounded-xl text-sm uppercase tracking-wider">
+                        EXPLORAR SEDES
+                    </button>
+</div>
+</div>
+</section>
+<section class="px-4 mb-10 max-w-screen-xl mx-auto">
+<div class="bg-surface-light p-2 rounded-2xl flex items-center gap-2 border border-gray-100 shadow-sm">
+<div class="flex-1 flex items-center px-4 py-2 gap-3">
+<span class="material-symbols-outlined text-primary">location_on</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-full outline-none" placeholder="¿Dónde será tu evento?" type="text"/>
+</div>
+<div class="h-8 w-[1px] bg-gray-200 hidden md:block"></div>
+<button class="bg-charcoal text-white p-3 rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined">tune</span>
+</button>
+</div>
+</section>
+<section class="px-4 mb-12 max-w-screen-xl mx-auto">
+<div class="flex gap-4 overflow-x-auto pb-4 no-scrollbar">
+<button class="flex-shrink-0 flex flex-col items-center gap-2">
+<div class="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-3xl">castle</span>
+</div>
+<span class="text-xs font-semibold">Haciendas</span>
+</button>
+<button class="flex-shrink-0 flex flex-col items-center gap-2">
+<div class="w-16 h-16 rounded-2xl bg-surface-light flex items-center justify-center">
+<span class="material-symbols-outlined text-charcoal/40 text-3xl">apartment</span>
+</div>
+<span class="text-xs font-semibold">Terrazas</span>
+</button>
+<button class="flex-shrink-0 flex flex-col items-center gap-2">
+<div class="w-16 h-16 rounded-2xl bg-surface-light flex items-center justify-center">
+<span class="material-symbols-outlined text-charcoal/40 text-3xl">restaurant</span>
+</div>
+<span class="text-xs font-semibold">Banquetes</span>
+</button>
+<button class="flex-shrink-0 flex flex-col items-center gap-2">
+<div class="w-16 h-16 rounded-2xl bg-surface-light flex items-center justify-center">
+<span class="material-symbols-outlined text-charcoal/40 text-3xl">celebration</span>
+</div>
+<span class="text-xs font-semibold">Salones</span>
+</button>
+<button class="flex-shrink-0 flex flex-col items-center gap-2">
+<div class="w-16 h-16 rounded-2xl bg-surface-light flex items-center justify-center">
+<span class="material-symbols-outlined text-charcoal/40 text-3xl">photo_camera</span>
+</div>
+<span class="text-xs font-semibold">Fotografía</span>
+</button>
+</div>
+</section>
+<section class="px-4 max-w-screen-xl mx-auto">
+<div class="flex items-center justify-between mb-6">
+<h2 class="text-xl font-bold tracking-tight">Sedes Destacadas</h2>
+<a class="text-sm font-semibold text-forest-green" href="#">Ver todas</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="group bg-surface-light rounded-3xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+<div class="relative h-64">
+<img alt="Venue 1" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuADbvwZSKnO0dN2OZz9mYMdyhjVuU-Lh_UVJQyJtcXCjfKyecxjcrEppl-8XdGanEfIEaLv51n-aayUIZzih4zbX_Iy0POlCmxIldONRcxxfSc7eRa3NJbcPurMvu-Z4Vy31jOqq7-_ldSe1CY9Ze1nTnoiSvKR--suphZj_627Qr2Nf3QvM2HSYl7NbBfq36iXUGa4prod4inJbHJMzzZL4uWXcSARMssUJhBw6p6oaWxDbkc9EslpixPRdXVxS3P4zxqjtU0ZwnjN"/>
+<div class="absolute top-4 right-4 bg-white/90 p-2 rounded-full shadow-lg">
+<span class="material-symbols-outlined text-red-500 text-base">favorite</span>
+</div>
+<div class="absolute bottom-4 left-4 bg-primary px-3 py-1 rounded-full text-xs font-bold text-charcoal">
+                            RECOMENDADO
+                        </div>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-2">
+<h3 class="text-lg font-bold">Quinta Las Palmeras</h3>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-primary text-sm fill-1">star</span>
+<span class="text-sm font-bold">4.9</span>
+</div>
+</div>
+<p class="text-gray-500 text-sm mb-4 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">location_on</span> Jardines del Valle, Zapopan
+                        </p>
+<div class="flex items-center gap-4 mb-6">
+<div class="flex items-center gap-1 text-xs font-medium text-gray-600">
+<span class="material-symbols-outlined text-primary text-sm">groups</span>
+                                200 - 500 pax
+                            </div>
+<div class="flex items-center gap-1 text-xs font-medium text-gray-600">
+<span class="material-symbols-outlined text-primary text-sm">check_circle</span>
+                                Catering Inc.
+                            </div>
+</div>
+<button class="w-full bg-primary text-charcoal font-bold py-4 rounded-xl uppercase tracking-wider text-sm">
+                            RESERVAR AHORA
+                        </button>
+</div>
+</div>
+<div class="group bg-surface-light rounded-3xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+<div class="relative h-64">
+<img alt="Venue 2" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXQQzeSJANHp85idENtAqm0SMxYl-DieGMLTNkc57Xiax4sGmLreH2DAfQbZ_f7G4sQ2dmQOrDlW4FCsydrCsUr69RK_48T-sVcUm6I6W1oZguOJzsPmEotcv-G0x6FUedhJCBd9_okuMKhWKYH0-KvyH4hExFLGJr9RNgJu1kuKYCEdgh-FDDMrvGs8DQG3c4x18kyswsNnNsXdDYHgQJ_dmyocT36PqL6dyDQDXF_ikvFJOhDweWdCco65myoTnsXPpa5QjwS9eG"/>
+<div class="absolute top-4 right-4 bg-white/90 p-2 rounded-full shadow-lg">
+<span class="material-symbols-outlined text-red-500 text-base">favorite_border</span>
+</div>
+<div class="absolute bottom-4 left-4 bg-primary px-3 py-1 rounded-full text-xs font-bold text-charcoal">
+                            VISTA PANORÁMICA
+                        </div>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-2">
+<h3 class="text-lg font-bold">Terraza Sky Lounge</h3>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-primary text-sm fill-1">star</span>
+<span class="text-sm font-bold">4.8</span>
+</div>
+</div>
+<p class="text-gray-500 text-sm mb-4 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">location_on</span> Zona Financiera, Guadalajara
+                        </p>
+<div class="flex items-center gap-4 mb-6">
+<div class="flex items-center gap-1 text-xs font-medium text-gray-600">
+<span class="material-symbols-outlined text-primary text-sm">groups</span>
+                                50 - 150 pax
+                            </div>
+<div class="flex items-center gap-1 text-xs font-medium text-gray-600">
+<span class="material-symbols-outlined text-primary text-sm">check_circle</span>
+                                Barra Libre
+                            </div>
+</div>
+<button class="w-full bg-primary text-charcoal font-bold py-4 rounded-xl uppercase tracking-wider text-sm">
+                            RESERVAR AHORA
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<section class="px-4 mt-12 max-w-screen-xl mx-auto">
+<div class="bg-charcoal rounded-3xl p-8 relative overflow-hidden">
+<div class="relative z-10">
+<h3 class="text-white text-2xl font-black mb-2 leading-tight">¿ERES PROVEEDOR?</h3>
+<p class="text-gray-400 text-sm mb-6 max-w-[200px]">Publica tu sede o servicio y aumenta tus ventas hoy mismo.</p>
+<button class="bg-primary text-charcoal px-6 py-3 rounded-xl font-bold text-xs uppercase tracking-widest">
+                        REGISTRARSE
+                    </button>
+</div>
+<div class="absolute -right-10 -bottom-10 opacity-20">
+<img alt="RE Logo Watermark" class="w-48 h-48 rotate-12" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLaxipSVGOPAD76YWG-9pGDxXCuo9suilHQPOLYXxWCkf4u7Ix5CqP2lRGTDAONvTvQzIz1Kv8ihUiWRVQW2HGlW6SaKZ3WCLcqRl71TECS5EYdSIAX2o_duNhQXQ7YIcScGbBem9Fr3Fzedij71NVgv2P5KR_ItdQ_6A8bN3124teK6JvIYh1OBX3k9VzAAR5Z1BJUnHhioRXxZcko6l7GOgRy1dvC_LyIABI-qgW1qsYnHw6oKyo43HEQwQ03f7ur6tXeyp3G9Uo"/>
+</div>
+</div>
+</section>
+</main>
+<nav class="fixed bottom-0 w-full bg-white/90 ios-blur border-t border-gray-100 px-6 py-3 flex justify-between items-center md:hidden">
+<button class="flex flex-col items-center gap-1 text-forest-green">
+<span class="material-symbols-outlined fill-1">home</span>
+<span class="text-[10px] font-bold">Inicio</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-gray-400">
+<span class="material-symbols-outlined">explore</span>
+<span class="text-[10px] font-medium">Explorar</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-gray-400">
+<span class="material-symbols-outlined">favorite</span>
+<span class="text-[10px] font-medium">Favoritos</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-gray-400">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-medium">Perfil</span>
+</button>
+</nav>
+
+</body></html>

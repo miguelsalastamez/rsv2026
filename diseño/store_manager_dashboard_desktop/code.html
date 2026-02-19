@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Store Manager Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#bef547",
+                        "background-light": "#f7f8f5",
+                        "background-dark": "#121212",
+                        "surface-dark": "#1e1e1e",
+                        "neutral-dark": "#2a2a2a",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .neon-glow {
+            box-shadow: 0 0 15px rgba(190, 245, 71, 0.3);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen pb-24">
+<!-- Header / Top Bar -->
+<header class="sticky top-0 z-30 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-primary/10 px-4 py-4 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full border-2 border-primary overflow-hidden bg-neutral-dark" data-alt="Vendor profile picture circular avatar">
+<img alt="Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDICREyE24hoLFz9bYoNtZ0gha7YP6x4rVLujQwkIXK3Dr4nobkkRVJRlgKZyCklSUcehjfRWbKdAipjm_rPtHsYMdH-N7Z0sMRxRYMQYX998qlvKkW8fAo9pJbDOqM4DVa2s9O6_zI-3FEhYMUxJg--RuEYJfvbglMDP1BiGez3h7dDFXs1ljFPFF0WIpND6jLJl75js1CFjk6XYJAizY-xCYStTtuSBWLgJOyUcowNu4wqNOhiJ-8GbFLrtUKReHewGamzCcj0zoV"/>
+</div>
+<div>
+<h1 class="text-sm font-bold leading-tight">Eventos Elite</h1>
+<div class="flex items-center gap-1.5">
+<span class="size-2 rounded-full bg-primary animate-pulse"></span>
+<span class="text-[10px] uppercase tracking-wider text-primary font-semibold">Tienda Abierta</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="size-10 flex items-center justify-center rounded-xl bg-neutral-dark text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">search</span>
+</button>
+<button class="size-10 flex items-center justify-center rounded-xl bg-neutral-dark text-slate-400 relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 size-2 bg-primary rounded-full neon-glow"></span>
+</button>
+</div>
+</header>
+<main class="px-4 py-6 space-y-8 max-w-md mx-auto">
+<!-- Sales Summary Section -->
+<section>
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-lg font-bold">Resumen de Ventas</h2>
+<button class="text-xs text-primary font-medium">Ver detalles</button>
+</div>
+<div class="bg-surface-dark rounded-xl p-5 border border-white/5">
+<div class="flex justify-between items-start mb-6">
+<div>
+<p class="text-slate-400 text-xs font-medium mb-1">Total Ventas (7d)</p>
+<h3 class="text-3xl font-bold tracking-tight">$12,450.00</h3>
+</div>
+<span class="bg-primary/20 text-primary text-[11px] font-bold px-2 py-1 rounded-lg border border-primary/20">
+                        +12.5%
+                    </span>
+</div>
+<!-- Simple Vector Chart Placeholder -->
+<div class="w-full h-32 relative mt-4">
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 400 120">
+<defs>
+<lineargradient id="chartGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#bef547" stop-opacity="0.3"></stop>
+<stop offset="100%" stop-color="#bef547" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<path d="M0,80 Q40,70 80,90 T160,50 T240,70 T320,30 T400,60 L400,120 L0,120 Z" fill="url(#chartGradient)"></path>
+<path d="M0,80 Q40,70 80,90 T160,50 T240,70 T320,30 T400,60" fill="none" stroke="#bef547" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+<div class="flex justify-between mt-2 text-[10px] font-medium text-slate-500 uppercase tracking-widest">
+<span>Lun</span><span>Mar</span><span>Mie</span><span>Jue</span><span>Vie</span><span>Sab</span><span>Dom</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Inventory Grid -->
+<section>
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-lg font-bold">Gestión de Inventario</h2>
+<span class="material-symbols-outlined text-slate-400">tune</span>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<!-- Waiters Card -->
+<div class="bg-surface-dark p-4 rounded-xl border border-white/5 space-y-3">
+<div class="flex justify-between items-center">
+<span class="material-symbols-outlined text-primary text-xl">groups</span>
+<span class="text-xs font-bold text-slate-400">80%</span>
+</div>
+<div>
+<p class="text-[11px] text-slate-400 font-medium">Meseros</p>
+<p class="text-lg font-bold">12 Disp.</p>
+</div>
+<div class="w-full bg-neutral-dark h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full w-[80%]"></div>
+</div>
+</div>
+<!-- Equipment Card -->
+<div class="bg-surface-dark p-4 rounded-xl border border-white/5 space-y-3">
+<div class="flex justify-between items-center">
+<span class="material-symbols-outlined text-primary text-xl">restaurant</span>
+<span class="text-xs font-bold text-red-400">22%</span>
+</div>
+<div>
+<p class="text-[11px] text-slate-400 font-medium">Equipamiento</p>
+<p class="text-lg font-bold">Bajo Stock</p>
+</div>
+<div class="w-full bg-neutral-dark h-1.5 rounded-full overflow-hidden">
+<div class="bg-red-400 h-full rounded-full w-[22%]"></div>
+</div>
+</div>
+<!-- Venues Card -->
+<div class="bg-surface-dark p-4 rounded-xl border border-white/5 space-y-3">
+<div class="flex justify-between items-center">
+<span class="material-symbols-outlined text-primary text-xl">location_on</span>
+<span class="text-xs font-bold text-primary">Libre</span>
+</div>
+<div>
+<p class="text-[11px] text-slate-400 font-medium">Salones</p>
+<p class="text-lg font-bold">2 Venues</p>
+</div>
+<div class="w-full bg-neutral-dark h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full w-full"></div>
+</div>
+</div>
+<!-- Logistics Card -->
+<div class="bg-surface-dark p-4 rounded-xl border border-white/5 space-y-3">
+<div class="flex justify-between items-center">
+<span class="material-symbols-outlined text-primary text-xl">local_shipping</span>
+<span class="text-xs font-bold text-slate-400">Progreso</span>
+</div>
+<div>
+<p class="text-[11px] text-slate-400 font-medium">Transporte</p>
+<p class="text-lg font-bold">3 Rutas</p>
+</div>
+<div class="w-full bg-neutral-dark h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary/50 h-full rounded-full w-[45%]"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Upcoming Events Calendar -->
+<section>
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-lg font-bold">Próximos Eventos</h2>
+<button class="text-xs text-primary font-medium">Calendario</button>
+</div>
+<div class="space-y-3">
+<!-- Event Item -->
+<div class="bg-surface-dark p-4 rounded-xl border border-white/5 flex items-center gap-4">
+<div class="bg-neutral-dark size-12 rounded-lg flex flex-col items-center justify-center text-center">
+<span class="text-[10px] font-bold text-primary uppercase">Nov</span>
+<span class="text-lg font-bold leading-none">24</span>
+</div>
+<div class="flex-1">
+<h4 class="text-sm font-bold">Boda Familia Sanchez</h4>
+<div class="flex items-center gap-2 mt-1">
+<span class="material-symbols-outlined text-[14px] text-slate-500">schedule</span>
+<span class="text-xs text-slate-400">18:00 - Salón Real</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-600">chevron_right</span>
+</div>
+<!-- Event Item -->
+<div class="bg-surface-dark p-4 rounded-xl border border-white/5 flex items-center gap-4 opacity-80">
+<div class="bg-neutral-dark size-12 rounded-lg flex flex-col items-center justify-center text-center">
+<span class="text-[10px] font-bold text-slate-400 uppercase">Nov</span>
+<span class="text-lg font-bold leading-none">26</span>
+</div>
+<div class="flex-1">
+<h4 class="text-sm font-bold">Evento Corporativo Tech</h4>
+<div class="flex items-center gap-2 mt-1">
+<span class="material-symbols-outlined text-[14px] text-slate-500">schedule</span>
+<span class="text-xs text-slate-400">09:00 - Rooftop</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-600">chevron_right</span>
+</div>
+</div>
+</section>
+<!-- Messages Section -->
+<section>
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-lg font-bold">Mensajes de Clientes</h2>
+<span class="bg-primary text-black text-[11px] font-bold px-2 py-0.5 rounded-full">3 Nuevos</span>
+</div>
+<div class="bg-surface-dark rounded-xl border border-white/5 divide-y divide-white/5">
+<div class="p-4 flex items-center gap-4">
+<div class="size-10 rounded-full bg-neutral-dark relative" data-alt="Client profile picture placeholder">
+<img alt="Avatar" class="w-full h-full object-cover rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzbwOIHD5vfLD3oad5Kt5m7FOPloYaZshyq2IkGMAe1IhZTdA3wI96u8AudBpZjzjUZpcwGUKtVrTvGJc11L5imKoWg5xypxXpFlalDaP6yVA8FEnV99zMKWzYK9hH1WnlPnOFH3za68tjivLVawgg3zj79P6hFrvw6Svbd9VysB9qQ8LRGWjpgynzL_1QmNjRUZIMhsx7q8vNsIEFVNp50wuRwYgHPKnfa5y3Uau7nzjXJabPL5Yygmx73fpiYeqbuq8U_7jSOJYZ"/>
+<span class="absolute bottom-0 right-0 size-3 bg-primary border-2 border-surface-dark rounded-full"></span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline">
+<h4 class="text-sm font-bold truncate">Maria Garcia</h4>
+<span class="text-[10px] text-slate-500">12m</span>
+</div>
+<p class="text-xs text-slate-400 truncate">¿Podrían confirmar el menú vegetariano?</p>
+</div>
+</div>
+<div class="p-4 flex items-center gap-4">
+<div class="size-10 rounded-full bg-neutral-dark relative" data-alt="Client profile picture placeholder">
+<img alt="Avatar" class="w-full h-full object-cover rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLB_my3Z0q8-Ct8P3i1AKGK0LMjT2Kc6MLGX1NvcN1sOkah1ZJ0tDqmS-M6ixtTMMmk1rAz9eWdjACl6W2HZXHwkLbVO9EHeOktqYVtePygh20ouk8BuhzXynmJ_rwyXmhW41I9Z4OoKHDUGcTHW2Clq8fvgD_rJEz6sCRFuiRw1v_HbxER20N4dLGvS_aGobUNfySv_t98Z_GrMYBfBNzg4bloErmhJfrs9DUEoeLi-pY_yLDTNl3NsHdk5unQpevIi9QEahQUSiD"/>
+<span class="absolute bottom-0 right-0 size-3 bg-primary border-2 border-surface-dark rounded-full"></span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-baseline">
+<h4 class="text-sm font-bold truncate">Juan Perez</h4>
+<span class="text-[10px] text-slate-500">1h</span>
+</div>
+<p class="text-xs text-slate-400 truncate">Gracias por la cotización, nos vemos el martes.</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 right-0 z-50 bg-background-dark/90 backdrop-blur-xl border-t border-white/5 px-6 pb-6 pt-3">
+<div class="flex items-center justify-between max-w-md mx-auto">
+<a class="flex flex-col items-center gap-1 group" href="#">
+<span class="material-symbols-outlined text-primary neon-glow">grid_view</span>
+<span class="text-[10px] font-bold text-primary">Dashboard</span>
+</a>
+<a class="flex flex-col items-center gap-1 group text-slate-500 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="text-[10px] font-medium">Inventario</span>
+</a>
+<div class="relative -mt-12">
+<button class="size-14 bg-primary rounded-full flex items-center justify-center text-black shadow-lg shadow-primary/20 border-4 border-background-dark active:scale-95 transition-transform">
+<span class="material-symbols-outlined font-bold">add</span>
+</button>
+</div>
+<a class="flex flex-col items-center gap-1 group text-slate-500 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="text-[10px] font-medium">Eventos</span>
+</a>
+<a class="flex flex-col items-center gap-1 group text-slate-500 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">chat_bubble</span>
+<span class="text-[10px] font-medium">Mensajes</span>
+</a>
+</div>
+</nav>
+</body></html>

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CRM Client Detail View - Mariana Sifuentes</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#bef547",
+                        "background-light": "#f7f8f5",
+                        "background-dark": "#0D0D0D",
+                        "surface-dark": "#1A1A1A",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display min-h-screen flex flex-col">
+<!-- Header / Navigation -->
+<header class="sticky top-0 z-30 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md px-4 pt-6 pb-4 border-b border-slate-200 dark:border-white/10">
+<div class="flex items-center justify-between mb-6">
+<button class="flex items-center justify-center size-10 rounded-full bg-slate-100 dark:bg-surface-dark text-slate-900 dark:text-white">
+<span class="material-symbols-outlined">arrow_back_ios_new</span>
+</button>
+<h1 class="text-lg font-bold tracking-tight">Detalle del Cliente</h1>
+<button class="flex items-center justify-center size-10 rounded-full bg-slate-100 dark:bg-surface-dark text-slate-900 dark:text-white">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</div>
+<!-- Profile Section -->
+<div class="flex flex-col items-center gap-4">
+<div class="relative">
+<div class="size-24 rounded-full border-2 border-primary p-1">
+<img alt="Mariana Sifuentes Profile" class="w-full h-full rounded-full object-cover" data-alt="Portrait of a smiling woman with long dark hair" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1wbfOnWD8H2BC2ESwFvTrwNOMoZrdWaRJ_FLgKvbszdHf1SGSLpO1s8tnAOM0Z7qB19IxuXra06v07f8E6wpfxYr0yTACvCHVPetXp1rHvhc_4g1-RhCtKwVdu1EgoXGPGt8JgCJzeDyQITsUOj1ip7vrWpsmEkqtuAYb6Yh9KHbjLOEme97M_miDVZoPB2RnuSLE7CcLsfBkOkXiCAvSAf4vJLrF_Rh2Kis0NK-d3LDlmthVkd_m-qJKF7f_d-jTtJm44u3M-ftz"/>
+</div>
+<div class="absolute bottom-0 right-0 size-6 bg-primary rounded-full border-2 border-background-dark flex items-center justify-center">
+<span class="material-symbols-outlined text-background-dark text-[14px] font-bold">check</span>
+</div>
+</div>
+<div class="text-center">
+<h2 class="text-2xl font-bold">Mariana Sifuentes</h2>
+<p class="text-slate-500 dark:text-primary/70 text-sm font-medium">Boda Silver • ID: #RS-88291</p>
+</div>
+<!-- Contact Actions -->
+<div class="flex gap-4">
+<a class="flex items-center justify-center size-12 rounded-xl bg-primary/10 border border-primary/20 text-primary" href="#">
+<span class="material-symbols-outlined">chat</span>
+</a>
+<a class="flex items-center justify-center size-12 rounded-xl bg-primary/10 border border-primary/20 text-primary" href="#">
+<span class="material-symbols-outlined">call</span>
+</a>
+<a class="flex items-center justify-center size-12 rounded-xl bg-primary/10 border border-primary/20 text-primary" href="#">
+<span class="material-symbols-outlined">mail</span>
+</a>
+</div>
+</div>
+</header>
+<main class="flex-1 overflow-y-auto pb-24">
+<!-- Pipeline Progress Tracker -->
+<section class="p-4 mt-2">
+<h3 class="text-xs font-bold uppercase tracking-widest text-slate-400 dark:text-white/40 mb-4 px-1">Progreso del Pipeline</h3>
+<div class="flex items-center justify-between relative px-2">
+<!-- Progress Line Background -->
+<div class="absolute top-4 left-4 right-4 h-1 bg-slate-200 dark:bg-white/10 -z-10"></div>
+<!-- Progress Line Fill -->
+<div class="absolute top-4 left-4 w-1/2 h-1 bg-primary -z-10"></div>
+<!-- Steps -->
+<div class="flex flex-col items-center gap-2">
+<div class="size-8 rounded-full bg-primary flex items-center justify-center text-background-dark">
+<span class="material-symbols-outlined text-[18px] font-bold">check</span>
+</div>
+<span class="text-[10px] font-bold text-primary">Lead</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<div class="size-8 rounded-full bg-primary flex items-center justify-center text-background-dark">
+<span class="material-symbols-outlined text-[18px] font-bold">check</span>
+</div>
+<span class="text-[10px] font-bold text-primary">Cotización</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<div class="size-8 rounded-full bg-primary border-4 border-background-dark flex items-center justify-center">
+<div class="size-2 rounded-full bg-background-dark"></div>
+</div>
+<span class="text-[10px] font-bold text-primary">Contrato</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<div class="size-8 rounded-full bg-slate-200 dark:bg-white/10 flex items-center justify-center text-slate-400 dark:text-white/20">
+<div class="size-2 rounded-full bg-current"></div>
+</div>
+<span class="text-[10px] font-bold text-slate-400 dark:text-white/20">Pago</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<div class="size-8 rounded-full bg-slate-200 dark:bg-white/10 flex items-center justify-center text-slate-400 dark:text-white/20">
+<div class="size-2 rounded-full bg-current"></div>
+</div>
+<span class="text-[10px] font-bold text-slate-400 dark:text-white/20">Evento</span>
+</div>
+</div>
+</section>
+<!-- Tabs Navigation -->
+<nav class="sticky top-[270px] z-20 px-4 py-2 bg-background-light dark:bg-background-dark border-b border-slate-200 dark:border-white/10">
+<div class="flex space-x-6 overflow-x-auto hide-scrollbar whitespace-nowrap">
+<button class="pb-2 border-b-2 border-primary text-primary font-bold text-sm">Expediente</button>
+<button class="pb-2 border-b-2 border-transparent text-slate-500 dark:text-white/40 font-medium text-sm">Pagos</button>
+<button class="pb-2 border-b-2 border-transparent text-slate-500 dark:text-white/40 font-medium text-sm">Contratos</button>
+<button class="pb-2 border-b-2 border-transparent text-slate-500 dark:text-white/40 font-medium text-sm">Notas</button>
+</div>
+</nav>
+<!-- Expediente Section -->
+<section class="p-4 space-y-4">
+<div class="flex items-center justify-between">
+<h4 class="font-bold text-base">Paquetes y Extras</h4>
+<button class="text-primary text-sm font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">add</span>
+                    Añadir
+                </button>
+</div>
+<div class="bg-slate-100 dark:bg-surface-dark rounded-xl p-4 flex items-center justify-between border border-transparent dark:border-white/5">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-lg bg-primary/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">inventory_2</span>
+</div>
+<div>
+<p class="font-semibold text-sm">Paquete Boda Silver</p>
+<p class="text-xs text-slate-500 dark:text-white/40">150 Invitados • Salón Principal</p>
+</div>
+</div>
+<p class="font-bold text-sm text-primary">$45,000</p>
+</div>
+<div class="bg-slate-100 dark:bg-surface-dark rounded-xl p-4 flex items-center justify-between border border-transparent dark:border-white/5">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-lg bg-primary/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">lightbulb</span>
+</div>
+<div>
+<p class="font-semibold text-sm">Extra: Luces Neón</p>
+<p class="text-xs text-slate-500 dark:text-white/40">Decoración personalizada</p>
+</div>
+</div>
+<p class="font-bold text-sm text-primary">$3,500</p>
+</div>
+<div class="bg-slate-100 dark:bg-surface-dark rounded-xl p-4 flex items-center justify-between border border-transparent dark:border-white/5">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-lg bg-primary/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">restaurant</span>
+</div>
+<div>
+<p class="font-semibold text-sm">Extra: Desayuno</p>
+<p class="text-xs text-slate-500 dark:text-white/40">Menú tornaboda</p>
+</div>
+</div>
+<p class="font-bold text-sm text-primary">$8,200</p>
+</div>
+</section>
+<!-- Contratos Section -->
+<section class="p-4 space-y-4">
+<div class="flex items-center justify-between">
+<h4 class="font-bold text-base">Contratos</h4>
+<button class="bg-primary hover:bg-primary/90 text-background-dark px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[16px]">upload</span>
+                    Subir Contrato
+                </button>
+</div>
+<div class="bg-slate-100 dark:bg-surface-dark rounded-xl p-4 border border-transparent dark:border-white/5 flex items-center gap-4">
+<div class="size-12 rounded-lg bg-red-500/10 flex items-center justify-center text-red-500 shrink-0">
+<span class="material-symbols-outlined">picture_as_pdf</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-semibold text-sm truncate">Contrato_Servicios_V1.pdf</p>
+<p class="text-xs text-slate-500 dark:text-white/40">12 de Oct, 2023 • 2.4 MB</p>
+</div>
+<div class="px-2 py-1 rounded bg-green-500/10 text-green-500 text-[10px] font-bold uppercase shrink-0">
+                    Firmado
+                </div>
+</div>
+<div class="bg-slate-100 dark:bg-surface-dark rounded-xl p-4 border border-transparent dark:border-white/5 flex items-center gap-4">
+<div class="size-12 rounded-lg bg-red-500/10 flex items-center justify-center text-red-500 shrink-0">
+<span class="material-symbols-outlined">picture_as_pdf</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-semibold text-sm truncate">Anexo_Seguridad.pdf</p>
+<p class="text-xs text-slate-500 dark:text-white/40">Hace 2 horas • 1.1 MB</p>
+</div>
+<div class="px-2 py-1 rounded bg-amber-500/10 text-amber-500 text-[10px] font-bold uppercase shrink-0">
+                    Pendiente
+                </div>
+</div>
+</section>
+<!-- Timeline Section -->
+<section class="p-4">
+<h4 class="font-bold text-base mb-6">Actividad Reciente</h4>
+<div class="space-y-8 relative before:absolute before:left-[15px] before:top-2 before:bottom-2 before:w-[2px] before:bg-slate-200 dark:before:bg-white/10">
+<!-- Timeline Item -->
+<div class="relative pl-10">
+<div class="absolute left-0 top-1 size-8 rounded-full bg-background-light dark:bg-background-dark flex items-center justify-center z-10">
+<div class="size-3 rounded-full bg-primary ring-4 ring-primary/20"></div>
+</div>
+<div>
+<div class="flex items-center justify-between mb-1">
+<p class="font-bold text-sm">Pago parcial recibido</p>
+<span class="text-[11px] font-medium text-slate-400">Hoy, 10:30 AM</span>
+</div>
+<p class="text-xs text-slate-500 dark:text-white/50 bg-primary/5 p-2 rounded-lg border border-primary/10">
+                            Transferencia por $5,000 para apartado de fecha. Confirmado por Tesorería.
+                        </p>
+</div>
+</div>
+<!-- Timeline Item -->
+<div class="relative pl-10">
+<div class="absolute left-0 top-1 size-8 rounded-full bg-background-light dark:bg-background-dark flex items-center justify-center z-10">
+<div class="size-3 rounded-full bg-slate-400 dark:bg-white/20"></div>
+</div>
+<div>
+<div class="flex items-center justify-between mb-1">
+<p class="font-bold text-sm">Cotización enviada</p>
+<span class="text-[11px] font-medium text-slate-400">Ayer, 4:15 PM</span>
+</div>
+<p class="text-xs text-slate-500 dark:text-white/50">
+                            Propuesta formal enviada vía email con detalles del Paquete Silver.
+                        </p>
+</div>
+</div>
+<!-- Timeline Item -->
+<div class="relative pl-10">
+<div class="absolute left-0 top-1 size-8 rounded-full bg-background-light dark:bg-background-dark flex items-center justify-center z-10">
+<div class="size-3 rounded-full bg-slate-400 dark:bg-white/20"></div>
+</div>
+<div>
+<div class="flex items-center justify-between mb-1">
+<p class="font-bold text-sm">Llamada realizada</p>
+<span class="text-[11px] font-medium text-slate-400">Hace 3 días</span>
+</div>
+<p class="text-xs text-slate-500 dark:text-white/50">
+                            Llamada de seguimiento. El cliente está interesado en ampliar la barra libre.
+                        </p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar (Floating Style) -->
+<div class="fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] z-40">
+<div class="bg-background-light/95 dark:bg-surface-dark/95 backdrop-blur-xl border border-slate-200 dark:border-white/10 h-16 rounded-full px-6 flex items-center justify-between shadow-2xl">
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined text-[24px] fill-current">group</span>
+<span class="text-[10px] font-bold">Clientes</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 dark:text-white/40" href="#">
+<span class="material-symbols-outlined text-[24px]">calendar_today</span>
+<span class="text-[10px] font-medium">Agenda</span>
+</a>
+<div class="relative -top-8 size-14 rounded-full bg-primary shadow-lg shadow-primary/30 flex items-center justify-center text-background-dark">
+<span class="material-symbols-outlined text-[32px] font-bold">add</span>
+</div>
+<a class="flex flex-col items-center gap-1 text-slate-400 dark:text-white/40" href="#">
+<span class="material-symbols-outlined text-[24px]">insights</span>
+<span class="text-[10px] font-medium">Ventas</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 dark:text-white/40" href="#">
+<span class="material-symbols-outlined text-[24px]">settings</span>
+<span class="text-[10px] font-medium">Ajustes</span>
+</a>
+</div>
+</div>
+</body></html>

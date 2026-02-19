@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#bef547",
+                        "background-light": "#f7f8f5",
+                        "background-dark": "#121212", // Professional deep dark
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .ios-toggle:checked + .ios-toggle-label {
+            background-color: #bef547;
+        }
+        .ios-toggle:checked + .ios-toggle-label::after {
+            transform: translateX(20px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased">
+<div class="relative flex min-h-screen w-full max-w-[430px] mx-auto flex-col bg-background-light dark:bg-background-dark shadow-2xl">
+<!-- Top Navigation Bar (iOS Style) -->
+<header class="sticky top-0 z-50 flex items-center justify-between bg-white/80 dark:bg-background-dark/80 backdrop-blur-md px-4 py-4 border-b border-slate-200 dark:border-slate-800">
+<button class="flex items-center text-primary">
+<span class="material-symbols-outlined text-[28px]">chevron_left</span>
+<span class="text-lg">Ajustes</span>
+</button>
+<h1 class="text-lg font-semibold absolute left-1/2 -translate-x-1/2">Apariencia</h1>
+<div class="w-10"></div> <!-- Spacer for symmetry -->
+</header>
+<main class="flex-1 overflow-y-auto px-4 py-6 pb-32">
+<section>
+<h2 class="text-2xl font-bold tracking-tight mb-2">Personalización</h2>
+<p class="text-slate-500 dark:text-slate-400 text-sm mb-6">Elige cómo quieres que se vea Reservas.Events en tu dispositivo.</p>
+<!-- Theme Selection Cards -->
+<div class="grid grid-cols-2 gap-4 mb-8">
+<!-- Light Mode Card -->
+<label class="relative cursor-pointer group">
+<input class="peer sr-only" name="theme-preference" type="radio" value="light"/>
+<div class="flex flex-col h-full rounded-xl border-2 border-slate-200 dark:border-slate-800 bg-white p-3 transition-all peer-checked:border-primary peer-checked:ring-1 peer-checked:ring-primary">
+<div class="aspect-[4/5] rounded-lg bg-slate-100 mb-3 overflow-hidden flex flex-col border border-slate-200" data-alt="Preview of the light mode UI interface">
+<!-- UI Preview Mockup Light -->
+<div class="h-4 bg-slate-200 w-full mb-2"></div>
+<div class="px-2 space-y-2">
+<div class="h-12 w-full rounded bg-white shadow-sm flex items-center justify-center">
+<div class="size-6 rounded-full bg-gradient-to-tr from-primary to-emerald-400" data-alt="Minimalist gradient logo for light mode"></div>
+</div>
+<div class="h-2 w-2/3 bg-slate-200 rounded"></div>
+<div class="h-2 w-full bg-slate-200 rounded"></div>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-slate-900 font-medium text-sm">Modo Claro</span>
+<div class="size-5 rounded-full border-2 border-slate-300 dark:border-slate-600 peer-checked:bg-primary flex items-center justify-center">
+<div class="size-2 rounded-full bg-white opacity-0 peer-checked:opacity-100"></div>
+</div>
+</div>
+</div>
+</label>
+<!-- Dark Mode Card -->
+<label class="relative cursor-pointer group">
+<input checked="" class="peer sr-only" name="theme-preference" type="radio" value="dark"/>
+<div class="flex flex-col h-full rounded-xl border-2 border-slate-200 dark:border-slate-800 bg-[#1A1A1A] p-3 transition-all peer-checked:border-primary peer-checked:ring-1 peer-checked:ring-primary">
+<div class="aspect-[4/5] rounded-lg bg-black mb-3 overflow-hidden flex flex-col border border-slate-800" data-alt="Preview of the dark mode UI interface">
+<!-- UI Preview Mockup Dark -->
+<div class="h-4 bg-zinc-900 w-full mb-2"></div>
+<div class="px-2 space-y-2">
+<div class="h-12 w-full rounded bg-zinc-900 shadow-sm flex items-center justify-center">
+<div class="size-6 rounded bg-primary shadow-[0_0_10px_rgba(191,245,73,0.5)]" data-alt="Neon square logo for dark mode"></div>
+</div>
+<div class="h-2 w-2/3 bg-zinc-800 rounded"></div>
+<div class="h-2 w-full bg-zinc-800 rounded"></div>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-white font-medium text-sm">Modo Oscuro</span>
+<div class="size-5 rounded-full border-2 border-primary bg-primary flex items-center justify-center">
+<div class="size-2 rounded-full bg-black"></div>
+</div>
+</div>
+</div>
+</label>
+</div>
+<!-- Settings Rows -->
+<div class="space-y-1">
+<div class="flex items-center justify-between p-4 bg-white dark:bg-slate-900/50 rounded-xl border border-slate-200 dark:border-slate-800">
+<div class="flex flex-col gap-0.5">
+<span class="font-medium">Sincronizar con el sistema</span>
+<span class="text-xs text-slate-500 dark:text-slate-400">Ajusta automáticamente según tu configuración de iOS.</span>
+</div>
+<div class="relative inline-block w-11 h-6 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="ios-toggle sr-only" id="toggle" name="toggle" type="checkbox"/>
+<label class="ios-toggle-label block overflow-hidden h-6 rounded-full bg-slate-300 dark:bg-slate-700 cursor-pointer transition-colors duration-200 after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all after:duration-200" for="toggle"></label>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Fixed Bottom Action Area -->
+<div class="fixed bottom-0 left-0 right-0 max-w-[430px] mx-auto bg-white/80 dark:bg-background-dark/80 backdrop-blur-xl border-t border-slate-200 dark:border-slate-800 p-4 pb-8">
+<button class="w-full bg-primary hover:bg-primary/90 text-black font-bold py-4 rounded-xl transition-all shadow-lg shadow-primary/20 active:scale-[0.98]">
+                GUARDAR PREFERENCIAS
+            </button>
+</div>
+<!-- Bottom Navigation Bar (Component Reference) -->
+<nav class="fixed bottom-0 left-0 right-0 max-w-[430px] mx-auto hidden md:flex h-auto flex-col dark group/design-root z-50">
+<div class="flex gap-2 border-t border-slate-800 bg-background-dark px-4 pb-8 pt-2">
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-slate-400" href="#">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined">person</span>
+</div>
+<p class="text-[10px] font-medium leading-normal tracking-wide">Perfil</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-slate-400" href="#">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined">notifications</span>
+</div>
+<p class="text-[10px] font-medium leading-normal tracking-wide">Notificaciones</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-slate-400" href="#">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined">shield</span>
+</div>
+<p class="text-[10px] font-medium leading-normal tracking-wide">Seguridad</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-primary" href="#">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">palette</span>
+</div>
+<p class="text-[10px] font-medium leading-normal tracking-wide">Apariencia</p>
+</a>
+</div>
+</nav>
+</div>
+</body></html>

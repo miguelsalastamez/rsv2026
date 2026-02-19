@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Vendor Onboarding Success - Reservas.Events</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#6dec13",
+                        "background-light": "#f7f8f6",
+                        "background-dark": "#0D0D0D",
+                        "card-dark": "#181818",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .neon-glow {
+            box-shadow: 0 0 15px rgba(109, 236, 19, 0.3);
+        }
+        .neon-text {
+            text-shadow: 0 0 8px rgba(109, 236, 19, 0.5);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white min-h-screen flex flex-col">
+<!-- Header -->
+<header class="flex items-center justify-between p-6 pt-12">
+<div class="flex items-center justify-center w-full">
+<div class="size-10 bg-primary flex items-center justify-center rounded-lg shadow-[0_0_15px_rgba(109,236,19,0.4)]">
+<span class="text-background-dark font-extrabold text-xl tracking-tighter">RE</span>
+</div>
+</div>
+</header>
+<main class="flex-1 flex flex-col items-center px-6 pb-12">
+<!-- Success Illustration -->
+<div class="relative w-full max-w-xs aspect-square flex items-center justify-center my-8">
+<div class="absolute inset-0 bg-primary/10 rounded-full blur-3xl"></div>
+<div class="relative z-10 flex flex-col items-center">
+<!-- 3D-like minimalist store icon -->
+<div class="relative">
+<span class="material-symbols-outlined text-[120px] text-primary neon-text" style="font-variation-settings: 'FILL' 1, 'wght' 200;">
+                        storefront
+                    </span>
+<div class="absolute -top-2 -right-2 bg-primary text-background-dark rounded-full p-2 border-4 border-background-dark">
+<span class="material-symbols-outlined text-2xl font-bold">check</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Success Message -->
+<div class="text-center space-y-4 mb-10">
+<h1 class="text-3xl font-extrabold tracking-tight dark:text-white">
+                ¡Solicitud Enviada con Éxito!
+            </h1>
+<p class="text-slate-500 dark:text-primary/70 text-base leading-relaxed max-w-sm mx-auto">
+                Estamos revisando tu perfil. Recibirás una notificación en las próximas <span class="text-primary font-semibold">24-48 horas</span> confirmando la activación de tu tienda.
+            </p>
+</div>
+<!-- Next Steps Card -->
+<div class="w-full bg-card-dark rounded-xl p-6 mb-8 border border-white/5">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-primary">info</span>
+<h2 class="text-lg font-bold text-white">¿Qué sigue ahora?</h2>
+</div>
+<ul class="space-y-4">
+<li class="flex items-start gap-3">
+<div class="size-6 rounded-full bg-primary/10 flex items-center justify-center mt-0.5">
+<span class="text-primary text-xs font-bold">1</span>
+</div>
+<p class="text-sm text-slate-400 leading-tight">Explora el panel de gestión en <span class="text-primary/90">Modo Lectura</span>.</p>
+</li>
+<li class="flex items-start gap-3">
+<div class="size-6 rounded-full bg-primary/10 flex items-center justify-center mt-0.5">
+<span class="text-primary text-xs font-bold">2</span>
+</div>
+<p class="text-sm text-slate-400 leading-tight">Prepara tus materiales de marketing y fotos de alta calidad.</p>
+</li>
+<li class="flex items-start gap-3">
+<div class="size-6 rounded-full bg-primary/10 flex items-center justify-center mt-0.5">
+<span class="text-primary text-xs font-bold">3</span>
+</div>
+<p class="text-sm text-slate-400 leading-tight">Revisa tu correo electrónico para actualizaciones de estado.</p>
+</li>
+</ul>
+</div>
+<!-- Action Section -->
+<div class="w-full mt-auto space-y-4">
+<button class="w-full bg-primary hover:bg-primary/90 text-background-dark font-bold py-4 rounded-xl flex items-center justify-center gap-2 transition-all neon-glow">
+<span class="material-symbols-outlined text-xl">lock_open_right</span>
+                IR AL PANEL DE CONTROL
+            </button>
+<p class="text-center text-xs text-slate-500 uppercase tracking-widest font-semibold">
+                Vista previa de administrador
+            </p>
+</div>
+<!-- Help Link -->
+<div class="mt-8">
+<a class="text-slate-400 hover:text-primary text-sm font-medium flex items-center gap-1 transition-colors" href="#">
+                ¿Necesitas ayuda con tu solicitud? 
+                <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</main>
+<!-- Bottom Indicator (iOS style) -->
+<div class="h-1.5 w-32 bg-white/20 rounded-full mx-auto mb-2"></div>
+</body></html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#bcf906",
+                        "background-light": "#f8f8f5",
+                        "background-dark": "#0D0D0D",
+                        "surface-dark": "#1A1A1A",
+                        "border-dark": "#2D2D2D",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .neon-glow {
+            box-shadow: 0 0 15px rgba(188, 249, 6, 0.3);
+        }
+        .neon-border-focus:focus-within {
+            border-color: #bcf906;
+            box-shadow: 0 0 0 1px #bcf906;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white min-h-screen flex flex-col">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-slate-200 dark:border-border-dark px-4 py-3 flex items-center justify-between">
+<button class="flex items-center justify-center p-2 hover:bg-slate-100 dark:hover:bg-surface-dark rounded-full transition-colors">
+<span class="material-symbols-outlined text-2xl">arrow_back_ios</span>
+</button>
+<div class="flex flex-col items-center">
+<div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center mb-0.5">
+<span class="material-symbols-outlined text-background-dark font-bold text-xl">event_available</span>
+</div>
+<p class="text-[10px] uppercase tracking-widest font-bold text-primary">Reservas.Events</p>
+</div>
+<div class="w-10"></div> <!-- Spacer for symmetry -->
+</header>
+<main class="flex-1 w-full max-w-md mx-auto px-4 py-6 flex flex-col gap-6">
+<!-- Progress Indicator -->
+<div class="flex items-center justify-center gap-2">
+<div class="h-1.5 w-12 rounded-full bg-primary/30"></div>
+<div class="h-1.5 w-12 rounded-full bg-primary neon-glow"></div>
+<span class="ml-2 text-xs font-medium text-slate-400">Paso 2 de 2</span>
+</div>
+<!-- Summary Section -->
+<section class="text-center space-y-2">
+<h1 class="text-2xl font-bold tracking-tight">Método de Pago</h1>
+<p class="text-slate-400 text-sm">Selecciona cómo deseas liquidar tu anticipo</p>
+<div class="mt-4 p-4 rounded-xl bg-surface-dark border border-border-dark">
+<p class="text-xs text-slate-500 uppercase font-semibold">Total a pagar ahora</p>
+<p class="text-3xl font-bold text-primary mt-1">$20,000.00 MXN</p>
+</div>
+</section>
+<!-- Payment Method Tabs -->
+<div class="flex border-b border-border-dark w-full">
+<button class="flex-1 py-3 text-sm font-bold border-b-2 border-primary text-primary transition-all">Tarjeta</button>
+<button class="flex-1 py-3 text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-300 transition-all">SPEI</button>
+<button class="flex-1 py-3 text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-300 transition-all">Wallets</button>
+</div>
+<!-- Card Payment Form -->
+<section class="space-y-4">
+<div class="relative group">
+<label class="text-xs font-semibold text-slate-400 mb-1.5 block ml-1 uppercase">Titular de la tarjeta</label>
+<input class="w-full bg-surface-dark border border-border-dark rounded-xl px-4 py-3.5 text-white placeholder:text-slate-600 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" placeholder="Nombre como aparece en la tarjeta" type="text"/>
+</div>
+<div class="relative group">
+<label class="text-xs font-semibold text-slate-400 mb-1.5 block ml-1 uppercase">Número de tarjeta</label>
+<div class="relative">
+<input class="w-full bg-surface-dark border border-border-dark rounded-xl px-4 py-3.5 text-white placeholder:text-slate-600 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" placeholder="0000 0000 0000 0000" type="text"/>
+<div class="absolute right-4 top-1/2 -translate-y-1/2 flex gap-2">
+<span class="material-symbols-outlined text-slate-500">credit_card</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="relative group">
+<label class="text-xs font-semibold text-slate-400 mb-1.5 block ml-1 uppercase">Expiración</label>
+<input class="w-full bg-surface-dark border border-border-dark rounded-xl px-4 py-3.5 text-white placeholder:text-slate-600 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all text-center" placeholder="MM / YY" type="text"/>
+</div>
+<div class="relative group">
+<label class="text-xs font-semibold text-slate-400 mb-1.5 block ml-1 uppercase">CVV</label>
+<div class="relative">
+<input class="w-full bg-surface-dark border border-border-dark rounded-xl px-4 py-3.5 text-white placeholder:text-slate-600 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all text-center" placeholder="***" type="password"/>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 text-sm">help</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Digital Wallets (Sub-section) -->
+<div class="pt-2">
+<p class="text-[10px] text-slate-500 font-bold uppercase tracking-widest text-center mb-4">O paga rápido con</p>
+<div class="grid grid-cols-2 gap-3">
+<button class="bg-white text-black h-12 rounded-xl flex items-center justify-center font-bold hover:bg-slate-200 transition-colors">
+<span class="material-symbols-outlined mr-1">ios</span> Pay
+                </button>
+<button class="bg-[#3c4043] text-white h-12 rounded-xl flex items-center justify-center font-bold hover:bg-slate-600 transition-colors">
+<span class="material-symbols-outlined mr-1">google</span> Pay
+                </button>
+</div>
+</div>
+<!-- Security Badge -->
+<div class="mt-auto flex flex-col items-center gap-4 py-4">
+<div class="flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20">
+<span class="material-symbols-outlined text-primary text-lg">verified_user</span>
+<span class="text-xs font-bold text-primary tracking-wide">PAGO 100% SEGURO</span>
+</div>
+<div class="flex gap-4 opacity-40">
+<span class="material-symbols-outlined text-3xl">shield</span>
+<span class="material-symbols-outlined text-3xl">encrypted</span>
+<span class="material-symbols-outlined text-3xl">lock</span>
+</div>
+</div>
+</main>
+<!-- Final CTA Footer -->
+<footer class="p-4 bg-background-dark border-t border-border-dark sticky bottom-0">
+<button class="w-full bg-primary text-background-dark h-14 rounded-xl font-black text-base uppercase tracking-wider neon-glow hover:brightness-110 active:scale-[0.98] transition-all">
+            PAGAR ANTICIPO ($20,000.00)
+        </button>
+<p class="text-[10px] text-center text-slate-500 mt-3 px-4">
+            Al pagar, aceptas nuestros <a class="underline" href="#">Términos y Condiciones</a> y la Política de Cancelación de Reservas.Events.
+        </p>
+</footer>
+<!-- Bank Transfer Info (Hidden State Illustration) -->
+<!-- This part is usually toggled, but for design showcase we can add it as a separate block if needed -->
+<!-- 
+    <div class="bg-surface-dark border border-primary rounded-xl p-5 space-y-4">
+        <div class="flex justify-between items-start">
+            <div>
+                <p class="text-xs text-slate-400 font-bold uppercase">Banco</p>
+                <p class="text-lg font-bold">Banorte (SPEI)</p>
+            </div>
+            <span class="material-symbols-outlined text-primary">account_balance</span>
+        </div>
+        <div class="space-y-3">
+            <div class="flex justify-between items-end border-b border-border-dark pb-2">
+                <div>
+                    <p class="text-[10px] text-slate-500 uppercase font-bold">CLABE Interbancaria</p>
+                    <p class="font-mono text-white tracking-widest">072 180 0012 3456 7890</p>
+                </div>
+                <button class="text-primary p-1 hover:bg-primary/10 rounded"><span class="material-symbols-outlined text-sm">content_copy</span></button>
+            </div>
+            <div class="flex justify-between items-end border-b border-border-dark pb-2">
+                <div>
+                    <p class="text-[10px] text-slate-500 uppercase font-bold">Referencia de Pago</p>
+                    <p class="font-mono text-white tracking-widest">RESERVAS-9921</p>
+                </div>
+                <button class="text-primary p-1 hover:bg-primary/10 rounded"><span class="material-symbols-outlined text-sm">content_copy</span></button>
+            </div>
+        </div>
+        <p class="text-[10px] text-primary italic">La validación puede tardar hasta 30 minutos.</p>
+    </div>
+    -->
+</body></html>

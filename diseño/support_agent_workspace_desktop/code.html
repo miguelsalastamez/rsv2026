@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Support Agent Workspace - Reservas.Events</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f5f547",
+                        "background-light": "#f8f8f5",
+                        "background-dark": "#0d0d0d",
+                        "surface-dark": "#1a1a1a",
+                        "border-dark": "#2a2a10",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-tab {
+            border-bottom: 2px solid #f5f547;
+            color: #f5f547;
+        }
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2a2a10;
+            border-radius: 10px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display selection:bg-primary/30">
+<div class="relative flex h-screen w-full flex-col overflow-hidden">
+<!-- Header / Navigation Tabs -->
+<header class="flex flex-col border-b border-border-dark bg-background-dark/80 backdrop-blur-md sticky top-0 z-10">
+<div class="flex items-center justify-between px-4 py-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">support_agent</span>
+<h1 class="text-sm font-bold tracking-tight uppercase">Workspace</h1>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex -space-x-2">
+<div class="h-6 w-6 rounded-full border-2 border-background-dark bg-primary/20 flex items-center justify-center text-[10px] font-bold">MS</div>
+</div>
+<span class="material-symbols-outlined text-slate-400">notifications</span>
+</div>
+</div>
+<!-- Tab Switcher (The 3-Pane Logic for Mobile) -->
+<div class="flex border-t border-border-dark/50">
+<button class="flex-1 py-3 text-xs font-semibold uppercase tracking-wider text-slate-500 border-b-2 border-transparent">
+                    Tickets
+                </button>
+<button class="flex-1 py-3 text-xs font-semibold uppercase tracking-wider active-tab">
+                    Conversación
+                </button>
+<button class="flex-1 py-3 text-xs font-semibold uppercase tracking-wider text-slate-500 border-b-2 border-transparent">
+                    Contexto
+                </button>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 overflow-y-auto flex flex-col bg-background-dark">
+<!-- Conversation Thread (Middle Pane Content) -->
+<div class="flex-1 px-4 py-6 space-y-6">
+<!-- System Info -->
+<div class="flex flex-col items-center justify-center space-y-2">
+<span class="px-3 py-1 bg-surface-dark rounded-full text-[10px] text-slate-400 border border-border-dark uppercase tracking-widest">Ticket #4582 • Mariana Sifuentes</span>
+<p class="text-[11px] text-slate-500">Iniciado hace 12 min</p>
+</div>
+<!-- Client Message -->
+<div class="flex flex-col items-start max-w-[85%]">
+<div class="bg-surface-dark border border-border-dark p-4 rounded-xl rounded-tl-none">
+<p class="text-sm leading-relaxed text-slate-200">
+                            Hola, tengo un <strong>error en la firma</strong> del contrato digital. El sistema me dice que el token ha expirado pero acabo de recibirlo hace 5 minutos. ¿Pueden ayudarme? Es para el evento del 15 de diciembre.
+                        </p>
+</div>
+<span class="text-[10px] mt-1 text-slate-500 ml-1">Mariana • 10:42 AM</span>
+</div>
+<!-- Agent Message (Draft/Previous) -->
+<div class="flex flex-col items-end max-w-[85%] ml-auto">
+<div class="bg-primary/10 border border-primary/20 p-4 rounded-xl rounded-tr-none">
+<p class="text-sm leading-relaxed text-slate-200">
+                            Hola Mariana, lamento el inconveniente. Estoy revisando el estado de tu token de seguridad ahora mismo.
+                        </p>
+</div>
+<span class="text-[10px] mt-1 text-slate-500 mr-1">Tú • 10:45 AM</span>
+</div>
+</div>
+<!-- Bottom Interaction Area -->
+<div class="bg-surface-dark/50 border-t border-border-dark p-4 pb-8 space-y-4">
+<!-- Quick Action Bar -->
+<div class="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
+<button class="flex items-center gap-2 px-3 py-2 bg-background-dark border border-border-dark rounded-lg whitespace-nowrap text-xs font-medium text-slate-300 hover:border-primary/50 transition-colors">
+<span class="material-symbols-outlined text-sm">picture_as_pdf</span>
+                        Manuales PDF
+                    </button>
+<button class="flex items-center gap-2 px-3 py-2 bg-background-dark border border-border-dark rounded-lg whitespace-nowrap text-xs font-medium text-slate-300 hover:border-primary/50 transition-colors">
+<span class="material-symbols-outlined text-sm">link</span>
+                        FAQ Firma
+                    </button>
+<button class="flex items-center gap-2 px-3 py-2 bg-background-dark border border-border-dark rounded-lg whitespace-nowrap text-xs font-medium text-slate-300 hover:border-primary/50 transition-colors">
+<span class="material-symbols-outlined text-sm">history</span>
+                        Historial Pagos
+                    </button>
+</div>
+<!-- Messaging Input -->
+<div class="relative flex items-center">
+<button class="absolute left-3 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">add_circle</span>
+</button>
+<input class="w-full bg-background-dark border border-border-dark rounded-xl py-3 pl-12 pr-12 text-sm focus:ring-1 focus:ring-primary focus:border-primary outline-none text-slate-200" placeholder="Escribe tu respuesta..." type="text"/>
+<button class="absolute right-3 text-primary">
+<span class="material-symbols-outlined">send</span>
+</button>
+</div>
+<!-- Acciones Rápidas (Right Pane logic for Mobile) -->
+<div class="grid grid-cols-2 gap-2 mt-4">
+<button class="flex items-center justify-center gap-2 p-3 bg-surface-dark border border-border-dark rounded-lg text-[11px] font-bold uppercase tracking-wider text-slate-400">
+<span class="material-symbols-outlined text-sm">payments</span>
+                        Reembolsar
+                    </button>
+<button class="flex items-center justify-center gap-2 p-3 bg-surface-dark border border-border-dark rounded-lg text-[11px] font-bold uppercase tracking-wider text-slate-400">
+<span class="material-symbols-outlined text-sm">forward_to_inbox</span>
+                        Contrato
+                    </button>
+<button class="flex items-center justify-center gap-2 p-3 bg-surface-dark border border-border-dark rounded-lg text-[11px] font-bold uppercase tracking-wider text-slate-400">
+<span class="material-symbols-outlined text-sm">escalator_warning</span>
+                        Escalar
+                    </button>
+<button class="flex items-center justify-center gap-2 p-3 bg-primary text-background-dark rounded-lg text-[11px] font-bold uppercase tracking-wider">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+                        Cerrar Ticket
+                    </button>
+</div>
+</div>
+</main>
+<!-- Bottom Tab Bar (Component-like structure) -->
+<nav class="flex border-t border-border-dark bg-surface-dark px-4 pb-6 pt-2">
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined">confirmation_number</span>
+<p class="text-[10px] font-medium leading-normal">Tickets</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-slate-500" href="#">
+<span class="material-symbols-outlined">chat_bubble</span>
+<p class="text-[10px] font-medium leading-normal">Chat</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-slate-500" href="#">
+<span class="material-symbols-outlined">group</span>
+<p class="text-[10px] font-medium leading-normal">Clientes</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-slate-500" href="#">
+<span class="material-symbols-outlined">settings</span>
+<p class="text-[10px] font-medium leading-normal">Ajustes</p>
+</a>
+</nav>
+<!-- Inbox Sidebar (Visual indicator for Desktop functionality) -->
+<!-- In mobile context, this is usually hidden or triggered by swipe -->
+<div class="hidden md:flex absolute left-0 top-0 h-full w-80 bg-surface-dark border-r border-border-dark flex-col z-20">
+<div class="p-4 border-b border-border-dark">
+<h3 class="text-xs font-bold text-slate-500 uppercase tracking-widest">Bandeja Prioritaria</h3>
+</div>
+<div class="flex-1 overflow-y-auto">
+<!-- Item 1: High Priority -->
+<div class="flex items-center gap-4 p-4 bg-primary/5 border-l-2 border-primary">
+<div class="relative">
+<div class="h-10 w-10 rounded-lg bg-surface-dark border border-border-dark flex items-center justify-center">
+<span class="material-symbols-outlined text-red-500">error</span>
+</div>
+<div class="absolute -top-1 -right-1 h-3 w-3 rounded-full bg-red-500 border-2 border-surface-dark"></div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between">
+<p class="text-sm font-bold text-white truncate">Error en firma</p>
+<span class="text-[10px] font-medium text-red-400">05m</span>
+</div>
+<p class="text-xs text-slate-400 truncate">Mariana Sifuentes</p>
+</div>
+</div>
+<!-- Item 2: Medium Priority -->
+<div class="flex items-center gap-4 p-4 border-b border-border-dark/30 opacity-70">
+<div class="relative">
+<div class="h-10 w-10 rounded-lg bg-surface-dark border border-border-dark flex items-center justify-center">
+<span class="material-symbols-outlined text-yellow-500">help</span>
+</div>
+<div class="absolute -top-1 -right-1 h-3 w-3 rounded-full bg-yellow-500 border-2 border-surface-dark"></div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between">
+<p class="text-sm font-bold text-slate-300 truncate">Duda Mobiliario</p>
+<span class="text-[10px] font-medium text-slate-500">1h</span>
+</div>
+<p class="text-xs text-slate-500 truncate">Juan Pérez</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body></html>

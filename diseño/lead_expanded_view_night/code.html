@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Lead Expanded View Night - Mariana Sifuentes</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#bef547",
+                        "background-light": "#f7f8f5",
+                        "background-dark": "#0D0D0D",
+                        "surface-dark": "#1A1A1A",
+                        "border-dark": "#262626",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "1.5rem",
+                        "xl": "2rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display antialiased pb-24">
+<!-- Top Header Navigation -->
+<nav class="sticky top-0 z-50 bg-background-dark/80 backdrop-blur-md border-b border-border-dark px-4 py-3">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2 text-[10px] uppercase tracking-widest text-primary/60 font-semibold">
+<span>Pipeline</span>
+<span class="material-symbols-outlined text-[12px]">chevron_right</span>
+<span>Lead Details</span>
+</div>
+<div class="flex items-center justify-between mt-1">
+<div class="flex items-center gap-3">
+<button class="flex items-center justify-center size-10 rounded-full bg-surface-dark border border-border-dark">
+<span class="material-symbols-outlined text-white">arrow_back</span>
+</button>
+<h1 class="text-xl font-bold tracking-tight">Mariana Sifuentes</h1>
+</div>
+<div class="px-3 py-1 bg-primary text-background-dark text-[10px] font-bold rounded-full uppercase tracking-wider">
+                    En Negociación
+                </div>
+</div>
+</div>
+</nav>
+<!-- Main Content Container -->
+<main class="p-4 flex flex-col gap-6">
+<!-- Profile & Context (Left Column equivalent) -->
+<section class="flex flex-col gap-4">
+<div class="bg-surface-dark rounded-xl p-5 border border-border-dark relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4">
+<div class="flex flex-col items-end">
+<span class="text-primary text-2xl font-bold">92%</span>
+<span class="text-[10px] text-white/40 uppercase tracking-tighter">Lead Score</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative">
+<div class="size-20 rounded-full border-2 border-primary p-1">
+<div class="size-full rounded-full bg-cover bg-center" data-alt="Portrait of Mariana Sifuentes smiling" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCh7CNzGfpCvl-HMevsCH39EhkrsG8uWUJROi2IfP5UuRKCuUdxts1p7OEbjis6RX38JTkxPhRE5xSJc0KSOqN0z5f4myz7drrWpwBERJZCNK495Vl6MsqUhhW9bYwcStXKwm9dSndYrbUNpueT4U49HtBRLdp-gKNWTYs8-hFUI0bDBtAL77G__PB0Pzy6ZF8l0N9lA-Oh_LRKSRcZIAvPt1_chQNUWNlAd2f4TASDAx_EmC-wdh402yKq3cFRTq9gdVuuIj-iFY4t')"></div>
+</div>
+<div class="absolute -bottom-1 -right-1 size-6 bg-primary rounded-full flex items-center justify-center border-2 border-surface-dark">
+<span class="material-symbols-outlined text-[14px] text-background-dark font-bold">verified</span>
+</div>
+</div>
+<div class="flex flex-col">
+<h2 class="text-lg font-semibold">Event Planner</h2>
+<p class="text-sm text-white/60">Posada Navideña - Villa Ferré</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-3 mt-6">
+<button class="flex items-center justify-center gap-2 h-12 bg-surface-dark border border-border-dark rounded-full hover:bg-border-dark transition-colors">
+<span class="material-symbols-outlined text-primary">chat</span>
+<span class="text-sm font-medium">WhatsApp</span>
+</button>
+<button class="flex items-center justify-center gap-2 h-12 bg-surface-dark border border-border-dark rounded-full hover:bg-border-dark transition-colors">
+<span class="material-symbols-outlined text-primary">call</span>
+<span class="text-sm font-medium">Llamar</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Action Strip -->
+<section class="flex overflow-x-auto no-scrollbar gap-3 -mx-4 px-4">
+<button class="flex-none px-6 h-11 bg-primary text-background-dark rounded-full font-bold text-xs uppercase tracking-wider whitespace-nowrap">
+                Generar Cotización
+            </button>
+<button class="flex-none px-6 h-11 bg-surface-dark border border-border-dark text-white rounded-full font-bold text-xs uppercase tracking-wider whitespace-nowrap">
+                Enviar Contrato
+            </button>
+<button class="flex-none px-6 h-11 bg-red-500/10 text-red-500 border border-red-500/20 rounded-full font-bold text-xs uppercase tracking-wider whitespace-nowrap">
+                Marcar como Perdido
+            </button>
+</section>
+<!-- Activity & Messaging (Center Column equivalent) -->
+<section class="bg-surface-dark rounded-xl border border-border-dark flex flex-col">
+<div class="flex border-b border-border-dark">
+<button class="flex-1 py-4 text-xs font-bold uppercase tracking-widest text-primary border-b-2 border-primary">Actividad</button>
+<button class="flex-1 py-4 text-xs font-bold uppercase tracking-widest text-white/40">Notas</button>
+<button class="flex-1 py-4 text-xs font-bold uppercase tracking-widest text-white/40">Archivos</button>
+</div>
+<div class="p-5 flex flex-col gap-6">
+<!-- Activity Timeline -->
+<div class="relative flex flex-col gap-6 before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-[2px] before:bg-border-dark">
+<!-- Event 1 -->
+<div class="flex gap-4 relative z-10">
+<div class="size-6 rounded-full bg-primary flex items-center justify-center ring-4 ring-surface-dark">
+<span class="material-symbols-outlined text-[14px] text-background-dark font-bold">mail</span>
+</div>
+<div class="flex flex-col gap-1">
+<p class="text-sm font-medium">Propuesta enviada</p>
+<p class="text-xs text-white/40">Hoy, 10:45 AM</p>
+</div>
+</div>
+<!-- Event 2 -->
+<div class="flex gap-4 relative z-10">
+<div class="size-6 rounded-full bg-surface-dark border-2 border-border-dark flex items-center justify-center ring-4 ring-surface-dark">
+<span class="material-symbols-outlined text-[14px] text-white/60">call</span>
+</div>
+<div class="flex flex-col gap-1">
+<p class="text-sm font-medium">Llamada de seguimiento</p>
+<p class="text-xs text-white/40">Ayer, 4:20 PM • Duración: 12 min</p>
+</div>
+</div>
+<!-- Event 3 -->
+<div class="flex gap-4 relative z-10">
+<div class="size-6 rounded-full bg-surface-dark border-2 border-border-dark flex items-center justify-center ring-4 ring-surface-dark">
+<span class="material-symbols-outlined text-[14px] text-white/60">chat</span>
+</div>
+<div class="flex flex-col gap-1">
+<p class="text-sm font-medium">Confirmación vía WhatsApp</p>
+<p class="text-xs text-white/40">12 Oct, 9:15 AM</p>
+</div>
+</div>
+</div>
+<!-- Notes Quick Access -->
+<div class="mt-4 p-4 rounded-lg bg-background-dark border border-border-dark">
+<div class="flex justify-between items-center mb-2">
+<h3 class="text-[10px] uppercase font-bold text-white/40 tracking-widest">Nota Interna</h3>
+<span class="material-symbols-outlined text-primary text-[18px]">edit_square</span>
+</div>
+<p class="text-xs italic text-white/80 leading-relaxed">
+                        "Cliente busca un concepto minimalista pero con iluminación neón. Interesada en el catering premium de 4 tiempos."
+                    </p>
+</div>
+</div>
+</section>
+<!-- Financials & Docs (Right Column equivalent) -->
+<section class="grid grid-cols-2 gap-4">
+<div class="bg-surface-dark rounded-xl p-5 border border-border-dark flex flex-col gap-1">
+<span class="text-[10px] uppercase font-bold text-white/40 tracking-widest">Deal Value</span>
+<span class="text-xl font-bold text-white">$101,300</span>
+<span class="text-[10px] text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">trending_up</span> +12% vs Est.
+                </span>
+</div>
+<div class="bg-surface-dark rounded-xl p-5 border border-border-dark flex flex-col gap-1">
+<span class="text-[10px] uppercase font-bold text-white/40 tracking-widest">Close Date</span>
+<span class="text-xl font-bold text-white">Nov 15</span>
+<span class="text-[10px] text-white/40 uppercase font-medium">22 Días Rest.</span>
+</div>
+</section>
+<!-- Documents List -->
+<section class="bg-surface-dark rounded-xl border border-border-dark p-5">
+<div class="flex justify-between items-center mb-4">
+<h3 class="text-sm font-bold uppercase tracking-widest">Documentos</h3>
+<span class="material-symbols-outlined text-primary">add_circle</span>
+</div>
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between p-3 bg-background-dark rounded-lg border border-border-dark">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-red-500">description</span>
+<div class="flex flex-col">
+<span class="text-xs font-semibold">Borrador_Contrato.pdf</span>
+<span class="text-[10px] text-white/40">V1.2 • 2.4 MB</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-white/40 text-[20px]">download</span>
+</div>
+<div class="flex items-center justify-between p-3 bg-background-dark rounded-lg border border-border-dark">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">receipt_long</span>
+<div class="flex flex-col">
+<span class="text-xs font-semibold">Factura_#882.pdf</span>
+<span class="text-[10px] text-white/40">Pendiente de firma</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-white/40 text-[20px]">visibility</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<div class="fixed bottom-0 left-0 right-0 z-50 bg-surface-dark border-t border-border-dark px-6 pb-6 pt-3 flex justify-between items-center">
+<a class="flex flex-col items-center gap-1 text-white/40" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] font-medium">Pipeline</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-white/40" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="text-[10px] font-medium">Eventos</span>
+</a>
+<div class="relative -top-6">
+<div class="size-14 bg-primary rounded-xl flex items-center justify-center shadow-lg shadow-primary/20 rotate-45 transform">
+<span class="text-background-dark font-black text-xl -rotate-45">RE</span>
+</div>
+</div>
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined fill-[1]">person</span>
+<span class="text-[10px] font-medium">Leads</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-white/40" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-medium">Ajustes</span>
+</a>
+</div>
+</body></html>

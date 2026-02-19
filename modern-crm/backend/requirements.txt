@@ -1,0 +1,14 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+pydantic
+pydantic-settings
+python-dotenv
+psycopg2-binary
+langchain
+langchain-openai
+langgraph
+requests
+passlib[bcrypt]
+alembic
+reportlab

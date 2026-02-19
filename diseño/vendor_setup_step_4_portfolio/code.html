@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Vendor Setup Step 4 Portfolio - Reservas.Events</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#6dec13",
+                        "background-light": "#f7f8f6",
+                        "background-dark": "#0D0D0D",
+                        "surface": "#1A1A1A",
+                        "border-muted": "#2f3928",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #2f3928;
+            border-radius: 10px;
+        }
+        .ios-safe-bottom {
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-white font-display selection:bg-primary/30">
+<!-- Mobile Container (Simulating iPhone Viewport) -->
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+<!-- Header -->
+<header class="sticky top-0 z-50 flex items-center justify-between bg-background-dark/80 backdrop-blur-md px-4 py-3 border-b border-border-muted/30">
+<button class="flex h-10 w-10 items-center justify-center rounded-full hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined text-white">arrow_back</span>
+</button>
+<div class="flex items-center gap-2">
+<div class="flex h-8 w-8 items-center justify-center rounded bg-primary shadow-[0_0_15px_rgba(109,236,19,0.4)]">
+<span class="text-black font-bold text-sm">RE</span>
+</div>
+</div>
+<div class="w-10"></div> <!-- Spacer for centering -->
+</header>
+<!-- Progress Indicator -->
+<div class="flex flex-col gap-3 p-4 bg-background-dark">
+<div class="flex items-center justify-between text-xs font-semibold uppercase tracking-wider">
+<span class="text-primary">Catálogo</span>
+<span class="text-white/40">Paso 4 de 5</span>
+</div>
+<div class="relative h-1.5 w-full overflow-hidden rounded-full bg-border-muted">
+<div class="absolute h-full w-4/5 rounded-full bg-primary shadow-[0_0_8px_rgba(109,236,19,0.5)]"></div>
+</div>
+<p class="text-white/60 text-xs font-normal">Configuración de Portafolio</p>
+</div>
+<!-- Main Content Area -->
+<main class="flex-1 px-4 pb-32">
+<h1 class="mt-4 text-2xl font-bold leading-tight tracking-tight text-white">
+                Crea tu primer Servicio o Paquete
+            </h1>
+<p class="mt-2 text-sm text-white/60">
+                Define los detalles de lo que ofreces para que tus clientes puedan empezar a reservar.
+            </p>
+<form class="mt-8 flex flex-col gap-6">
+<!-- Image Upload Zone -->
+<div class="flex flex-col gap-3">
+<label class="text-sm font-semibold text-white/80">Fotos del Servicio</label>
+<div class="flex flex-col items-center gap-4 rounded-xl border-2 border-dashed border-border-muted bg-surface/50 px-6 py-10 transition-all hover:border-primary/50">
+<div class="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
+<span class="material-symbols-outlined text-3xl">add_photo_alternate</span>
+</div>
+<div class="text-center">
+<p class="text-sm font-bold text-white">Subir fotos profesionales</p>
+<p class="mt-1 text-xs text-white/50">Arrastra y suelta o haz clic aquí</p>
+</div>
+<button class="mt-2 flex h-9 items-center justify-center rounded-lg bg-surface px-4 text-xs font-bold text-white border border-border-muted active:scale-95 transition-transform" type="button">
+                            Seleccionar Archivos
+                        </button>
+</div>
+</div>
+<!-- Service Title -->
+<div class="flex flex-col gap-2">
+<label class="text-sm font-semibold text-white/80" for="service-title">Título del Servicio</label>
+<input class="h-12 w-full rounded-lg border-border-muted bg-surface px-4 text-white placeholder:text-white/20 focus:border-primary focus:ring-1 focus:ring-primary transition-all" id="service-title" placeholder="Ej. Paquete Posada Todo Incluido" type="text"/>
+</div>
+<!-- Price Section -->
+<div class="flex flex-col gap-2">
+<label class="text-sm font-semibold text-white/80">Precio</label>
+<div class="flex gap-2">
+<div class="relative flex-1">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-white/40">$</span>
+<input class="h-12 w-full rounded-lg border-border-muted bg-surface pl-8 pr-4 text-white placeholder:text-white/20 focus:border-primary focus:ring-1 focus:ring-primary transition-all" placeholder="0.00" type="number"/>
+</div>
+<select class="h-12 rounded-lg border-border-muted bg-surface px-3 text-sm text-white focus:border-primary focus:ring-1 focus:ring-primary">
+<option>Total</option>
+<option>Por Persona</option>
+<option>Por Hora</option>
+</select>
+</div>
+</div>
+<!-- Description -->
+<div class="flex flex-col gap-2">
+<label class="text-sm font-semibold text-white/80" for="description">Descripción</label>
+<textarea class="w-full rounded-lg border-border-muted bg-surface p-4 text-white placeholder:text-white/20 focus:border-primary focus:ring-1 focus:ring-primary transition-all resize-none" id="description" placeholder="Describe qué incluye tu servicio, duración, y detalles importantes..." rows="4"></textarea>
+</div>
+<!-- Inclusions / Tags -->
+<div class="flex flex-col gap-3">
+<label class="text-sm font-semibold text-white/80">Inclusiones (Selecciona las que apliquen)</label>
+<div class="flex flex-wrap gap-2">
+<!-- Active Tag -->
+<button class="flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-bold text-black shadow-[0_0_10px_rgba(109,236,19,0.3)]" type="button">
+<span class="material-symbols-outlined text-sm leading-none">check</span>
+                            Catering
+                        </button>
+<!-- Inactive Tags -->
+<button class="rounded-full bg-surface border border-border-muted px-4 py-2 text-xs font-medium text-white/70 hover:border-white/30 transition-colors" type="button">
+                            Meseros
+                        </button>
+<button class="rounded-full bg-surface border border-border-muted px-4 py-2 text-xs font-medium text-white/70 hover:border-white/30 transition-colors" type="button">
+                            Música
+                        </button>
+<button class="rounded-full bg-surface border border-border-muted px-4 py-2 text-xs font-medium text-white/70 hover:border-white/30 transition-colors" type="button">
+                            Decoración
+                        </button>
+<button class="rounded-full bg-surface border border-border-muted px-4 py-2 text-xs font-medium text-white/70 hover:border-white/30 transition-colors" type="button">
+                            Limpieza
+                        </button>
+<button class="flex items-center gap-1 rounded-full bg-surface border border-dashed border-border-muted px-4 py-2 text-xs font-medium text-primary" type="button">
+<span class="material-symbols-outlined text-sm">add</span>
+                            Otro
+                        </button>
+</div>
+</div>
+</form>
+</main>
+<!-- Sticky Bottom Bar -->
+<footer class="fixed bottom-0 left-0 z-50 w-full border-t border-border-muted bg-background-dark/95 backdrop-blur-lg px-4 pt-4 pb-6 ios-safe-bottom">
+<div class="flex flex-col gap-3">
+<button class="flex h-12 w-full items-center justify-center rounded-xl bg-primary px-6 text-sm font-bold uppercase tracking-wide text-black shadow-[0_0_20px_rgba(109,236,19,0.4)] active:scale-[0.98] transition-all">
+                    Guardar y Continuar
+                </button>
+<button class="flex h-12 w-full items-center justify-center rounded-xl border border-border-muted bg-transparent px-6 text-sm font-bold uppercase tracking-wide text-white/80 hover:bg-white/5 active:scale-[0.98] transition-all">
+                    Guardar y Agregar Otro
+                </button>
+</div>
+</footer>
+<!-- Bottom Tab Bar (Navigation Component Reference) -->
+<!-- Note: Usually hidden during onboarding forms, but included for style consistency with provided components -->
+<nav class="hidden pointer-events-none fixed bottom-0 w-full flex gap-2 border-t border-border-muted bg-surface px-4 pb-3 pt-2 opacity-0">
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-white/50" href="#">
+<span class="material-symbols-outlined">home</span>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-white/50" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-white" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">work</span>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-white/50" href="#">
+<span class="material-symbols-outlined">person</span>
+</a>
+</nav>
+</div>
+</body></html>

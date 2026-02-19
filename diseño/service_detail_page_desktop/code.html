@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#bef547",
+                        "background-light": "#f7f8f5",
+                        "background-dark": "#1c2210",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<title>Service Detail Page</title>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white antialiased">
+<!-- Header Overlay (Sticky on scroll logic simulated by structure) -->
+<div class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between p-4 pointer-events-none">
+<button class="pointer-events-auto flex size-10 items-center justify-center rounded-full bg-black/40 text-white backdrop-blur-md">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<div class="flex gap-2 pointer-events-auto">
+<button class="flex size-10 items-center justify-center rounded-full bg-black/40 text-white backdrop-blur-md">
+<span class="material-symbols-outlined">share</span>
+</button>
+<button class="flex size-10 items-center justify-center rounded-full bg-black/40 text-white backdrop-blur-md">
+<span class="material-symbols-outlined">favorite</span>
+</button>
+</div>
+</div>
+<!-- Main Content Container -->
+<main class="pb-32">
+<!-- Hero Section -->
+<div class="relative h-[45vh] w-full overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-t from-background-dark to-transparent z-10"></div>
+<div class="h-full w-full bg-center bg-cover" data-alt="Luxurious resort pool area with tropical sunset vibes" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB_pvzmkzTarpRTd4cfdvlkfM-DIgkFASzLXIIdUGgfSwRTarhy8UL1Q7c7zHjb1jxFkVlmIG_p01Yow5bY9HqOieaxJuVA1dJ6xRHucs8QOddKm9nKMIZak1Kt2-oNGJWbZbiEQ1pkxM38ZIEace-ph31DphUoLEsHf9ycwaCycgbig_i4VBvwMDFD1dimJSR75RJL15tEa-NcZdVQlXHZAObqLkjnB8wFDbZWnzSy5PFFrpvv0nQqN1h7ihB74vq-u79i_VUhr8c8");'></div>
+<div class="absolute bottom-6 left-6 z-20">
+<span class="inline-block px-3 py-1 bg-primary text-background-dark text-xs font-bold rounded-full mb-2">PREMIUM</span>
+<h1 class="text-3xl font-black tracking-tight text-white uppercase italic">Resort Paraíso</h1>
+<div class="flex items-center gap-1 mt-1 text-primary">
+<span class="material-symbols-outlined text-sm">location_on</span>
+<span class="text-sm font-medium text-white/90">Costa del Sol, España</span>
+</div>
+</div>
+</div>
+<!-- Media Gallery Carousel -->
+<div class="flex overflow-x-auto gap-3 px-4 py-6 scrollbar-hide">
+<div class="min-w-[160px] h-24 rounded-lg overflow-hidden shrink-0 border border-white/10">
+<div class="w-full h-full bg-center bg-cover" data-alt="Close up of a luxury hotel suite bedroom" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB9Dt_VeojLjfG5qDC_hQGKjkEGPmyDjARUrkYrLX8EkujBs6mnI0EH6YcJvVH3ANf9LppxG3Jlw10L9dNMT7fKAIiouA9o90yrv7kn2bh7inPA7H3wlXqb7Z-l5-sZyxMl03FUtH_FkDd1hLs56uQPNwj2QzpEkil2AhWU12MMYGE19ywE0gH53i20xFNXDX3qnj7zTY9cK_NuKNuZolYvz1H80TAWpaegODc1wRBE4TGFHhlrHPoQcFUVtJOsra8KHJDvtMI3h6d9");'></div>
+</div>
+<div class="min-w-[160px] h-24 rounded-lg overflow-hidden shrink-0 border border-white/10">
+<div class="w-full h-full bg-center bg-cover" data-alt="Modern hotel lobby with elegant lighting" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA__Y1kj2WQHul44oPt95ZRT3e2RWZ96xm5VUCM51LXZ9jNhPb_aWieOyNKD930QIbAmw4A2Wg_jERzFUXjvOPgwaX5E94G28S1zxIpDCo8urvyhTjABxhJlMFwiHfwDxLv49BAruYBMKk6S7QAbn9y2WTXRLarpgY6T3pOSl2fZLt-8cBWlw2S_3pkAhCpw79I1KQWCw2rxbffXWu56o51gSn7seXLtrHwolI3rPww5vJfsKRbhZrOh3mMHLgxsOs-fS4nbwWTMA0X");'></div>
+</div>
+<div class="min-w-[160px] h-24 rounded-lg overflow-hidden shrink-0 border border-white/10">
+<div class="w-full h-full bg-center bg-cover" data-alt="Spa treatment room with candles and relaxing atmosphere" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBzLjcWM0x2CPs6ohUzqMp66AUgTRh2wFgJxWoogBdp1Ovl4brR3VKW4KyRUj0m7-StxwednCXWggNS-gh0OU6vHOUyT_cdZ9jT-CObOGO_QEW9nOzu7a2OndwcYexTOOq54qMh6ROSdNiUMcqhgKLLSIyqb3usQZVeMShf1_suoR1iT1sEd26ygZ6plVK7GcGRi3rpc6xsYeLhwA9ooLY7bRuuPlbj2dsJq4iIk694sSr7wZXio74wZQsTcM3thxv9Kf3RgdcCiFzv");'></div>
+</div>
+</div>
+<!-- Rating Summary -->
+<div class="px-4 pb-8 border-b border-white/5">
+<div class="flex items-end gap-4">
+<div class="flex flex-col">
+<p class="text-primary text-5xl font-black leading-none italic">4.9</p>
+<div class="flex gap-0.5 mt-1">
+<span class="material-symbols-outlined text-primary fill-current text-[18px]">star</span>
+<span class="material-symbols-outlined text-primary fill-current text-[18px]">star</span>
+<span class="material-symbols-outlined text-primary fill-current text-[18px]">star</span>
+<span class="material-symbols-outlined text-primary fill-current text-[18px]">star</span>
+<span class="material-symbols-outlined text-primary fill-current text-[18px]">star</span>
+</div>
+</div>
+<div class="flex-1 space-y-1">
+<div class="flex items-center gap-2">
+<div class="h-1.5 flex-1 bg-white/10 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[92%]"></div>
+</div>
+<span class="text-[10px] text-white/50 w-8">92%</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="h-1.5 flex-1 bg-white/10 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[5%]"></div>
+</div>
+<span class="text-[10px] text-white/50 w-8">5%</span>
+</div>
+<p class="text-xs text-white/60 font-medium">Basado en 342 reseñas verificadas</p>
+</div>
+</div>
+</div>
+<!-- Section: Description -->
+<div class="px-4 py-8">
+<h2 class="text-xl font-bold mb-3">Detalles del Servicio</h2>
+<p class="text-white/70 leading-relaxed text-sm">
+                Disfruta de una experiencia inigualable en nuestro Resort Paraíso. Ofrecemos acceso exclusivo a zonas privadas, servicio de catering premium y atención personalizada las 24 horas. Diseñado para aquellos que buscan el máximo confort y privacidad.
+            </p>
+</div>
+<!-- Section: What's Included -->
+<div class="px-4 py-8 bg-white/5 rounded-xl mx-4">
+<h2 class="text-lg font-bold mb-6 italic uppercase tracking-wider">¿Qué incluye?</h2>
+<div class="grid grid-cols-1 gap-4">
+<div class="flex items-center gap-3">
+<div class="flex size-8 items-center justify-center rounded-lg bg-primary/20 text-primary">
+<span class="material-symbols-outlined text-[20px]">wifi</span>
+</div>
+<span class="text-sm font-medium">WiFi de alta velocidad</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex size-8 items-center justify-center rounded-lg bg-primary/20 text-primary">
+<span class="material-symbols-outlined text-[20px]">local_bar</span>
+</div>
+<span class="text-sm font-medium">Barra libre premium</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex size-8 items-center justify-center rounded-lg bg-primary/20 text-primary">
+<span class="material-symbols-outlined text-[20px]">pool</span>
+</div>
+<span class="text-sm font-medium">Acceso a piscina privada</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex size-8 items-center justify-center rounded-lg bg-primary/20 text-primary">
+<span class="material-symbols-outlined text-[20px]">health_and_safety</span>
+</div>
+<span class="text-sm font-medium">Seguro de cancelación</span>
+</div>
+</div>
+</div>
+<!-- Section: Booking Controls (Mobile Flow) -->
+<div class="px-4 py-10 space-y-8">
+<h2 class="text-xl font-bold mb-4">Configura tu reserva</h2>
+<!-- Date Selection UI -->
+<div class="space-y-4">
+<label class="text-xs font-bold uppercase text-white/40 tracking-widest">Fecha de la experiencia</label>
+<div class="grid grid-cols-4 gap-2">
+<button class="flex flex-col items-center justify-center py-4 rounded-xl border border-white/10 bg-white/5">
+<span class="text-[10px] text-white/50 uppercase">Lun</span>
+<span class="text-lg font-bold">12</span>
+</button>
+<button class="flex flex-col items-center justify-center py-4 rounded-xl border-2 border-primary bg-primary/10">
+<span class="text-[10px] text-primary uppercase font-bold">Mar</span>
+<span class="text-lg font-bold text-primary">13</span>
+</button>
+<button class="flex flex-col items-center justify-center py-4 rounded-xl border border-white/10 bg-white/5">
+<span class="text-[10px] text-white/50 uppercase">Mie</span>
+<span class="text-lg font-bold">14</span>
+</button>
+<button class="flex flex-col items-center justify-center py-4 rounded-xl border border-white/10 bg-white/5">
+<span class="text-[10px] text-white/50 uppercase">Jue</span>
+<span class="text-lg font-bold">15</span>
+</button>
+</div>
+</div>
+<!-- Guest Selector -->
+<div class="space-y-4">
+<label class="text-xs font-bold uppercase text-white/40 tracking-widest">Número de invitados</label>
+<div class="flex items-center justify-between p-4 rounded-xl bg-white/5 border border-white/10">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-white/60">group</span>
+<span class="font-bold">2 Adultos</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="size-8 rounded-full border border-white/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-sm">remove</span>
+</button>
+<span class="font-bold">02</span>
+<button class="size-8 rounded-full bg-primary text-background-dark flex items-center justify-center">
+<span class="material-symbols-outlined text-sm">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Extras Dropdown -->
+<div class="space-y-4">
+<label class="text-xs font-bold uppercase text-white/40 tracking-widest">Servicios Extra</label>
+<div class="flex items-center justify-between p-4 rounded-xl bg-white/5 border border-white/10">
+<span class="text-sm font-medium">Añadir transporte VIP</span>
+<span class="material-symbols-outlined text-white/40">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Reviews Section -->
+<div class="px-4 py-8">
+<h2 class="text-xl font-bold mb-6">Reseñas de Clientes</h2>
+<div class="space-y-6">
+<!-- Review 1 -->
+<div class="space-y-3 p-4 rounded-xl bg-white/5 border border-white/5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold">JD</div>
+<div>
+<p class="text-sm font-bold">Juan Delgado</p>
+<p class="text-[10px] text-white/40">Hace 2 días</p>
+</div>
+</div>
+<div class="flex text-primary">
+<span class="material-symbols-outlined text-xs fill-current">star</span>
+<span class="material-symbols-outlined text-xs fill-current">star</span>
+<span class="material-symbols-outlined text-xs fill-current">star</span>
+<span class="material-symbols-outlined text-xs fill-current">star</span>
+<span class="material-symbols-outlined text-xs fill-current">star</span>
+</div>
+</div>
+<p class="text-sm text-white/70 italic">"Una experiencia increíble. La atención fue impecable desde el primer minuto. Volveremos sin duda."</p>
+</div>
+<!-- Review 2 -->
+<div class="space-y-3 p-4 rounded-xl bg-white/5 border border-white/5 opacity-80">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-slate-700 flex items-center justify-center text-white font-bold">MC</div>
+<div>
+<p class="text-sm font-bold">Marta Castro</p>
+<p class="text-[10px] text-white/40">Hace 1 semana</p>
+</div>
+</div>
+<div class="flex text-primary">
+<span class="material-symbols-outlined text-xs fill-current">star</span>
+<span class="material-symbols-outlined text-xs fill-current">star</span>
+<span class="material-symbols-outlined text-xs fill-current">star</span>
+<span class="material-symbols-outlined text-xs fill-current">star</span>
+<span class="material-symbols-outlined text-xs">star</span>
+</div>
+</div>
+<p class="text-sm text-white/70 italic">"Muy buena ubicación y servicios. El cocktail bar es de los mejores que he probado."</p>
+</div>
+</div>
+<button class="w-full mt-6 py-3 text-sm font-bold text-primary border border-primary/30 rounded-xl">Leer todas las reseñas</button>
+</div>
+</main>
+<!-- Sticky Bottom Booking Bar -->
+<div class="fixed bottom-0 left-0 right-0 z-[60] p-4 bg-background-dark/80 backdrop-blur-xl border-t border-white/10 pb-8">
+<div class="flex items-center justify-between gap-4 max-w-lg mx-auto">
+<div class="flex flex-col">
+<p class="text-[10px] font-bold text-white/40 uppercase tracking-widest">Total Estimado</p>
+<div class="flex items-baseline gap-1">
+<span class="text-2xl font-black italic text-primary">240€</span>
+<span class="text-xs text-white/60">/noche</span>
+</div>
+</div>
+<button class="flex-1 bg-primary text-background-dark font-black tracking-tighter text-lg py-4 rounded-xl shadow-[0_0_20px_rgba(190,245,71,0.3)] active:scale-[0.98] transition-all uppercase italic">
+                Reservar Ahora
+            </button>
+</div>
+</div>
+</body></html>

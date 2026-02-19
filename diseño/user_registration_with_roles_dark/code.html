@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#bef547",
+                        "background-light": "#f7f8f5",
+                        "background-dark": "#12140e",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Manrope', sans-serif;
+        }
+        .glow-active {
+            box-shadow: 0 0 15px rgba(191, 245, 71, 0.3);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white min-h-screen flex flex-col font-display">
+<!-- Desktop Split Screen Layout -->
+<div class="flex flex-col lg:flex-row min-h-screen w-full">
+<!-- Left Side: Immersive Hero (Hidden on small mobile, visible on tablet/desktop) -->
+<div class="relative hidden lg:flex lg:w-1/2 flex-col justify-center items-center p-12 overflow-hidden">
+<div class="absolute inset-0 z-0">
+<div class="absolute inset-0 bg-black/50 z-10"></div>
+<img alt="High-end luxury event venue in Saltillo" class="w-full h-full object-cover" data-alt="Luxurious ballroom with elegant lighting and decor" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhZRcMCYmXl6ixEImmGYH3GnhOyp3Bht_tI52Dw8nYddS57IyNt9F6jhpaaPHKuqRbq4fz9O-45OhG2EdYF90t5-g84RrPLzNKinVgZCJDHjnbQjeEryNNQEzmcLOwdi5p7N8B_9S6tYv7Z8PMRYyCW-54TMSLYnD6r9mfErH0VJJu-G4hVKnI5BB_kaUMQ8bSMu2eet3QHkDCU08YX9FKW556ORI_dH4immhhBJYfLbz_UH8hx9ZDRiXlU0i50UEK_i60UFp7c3od"/>
+</div>
+<div class="relative z-20 max-w-xl">
+<div class="flex items-center gap-2 mb-8">
+<span class="material-symbols-outlined text-primary text-4xl">celebration</span>
+<span class="text-2xl font-extrabold tracking-tight text-white">Reservas.Events</span>
+</div>
+<h1 class="text-5xl lg:text-6xl font-extrabold text-white leading-tight mb-6">
+                    Únete a la red de eventos más exclusiva de <span class="text-primary">Saltillo</span>
+</h1>
+<p class="text-lg text-slate-200 font-medium max-w-md">
+                    Conectamos los mejores recintos y proveedores con clientes que buscan experiencias inolvidables.
+                </p>
+</div>
+</div>
+<!-- Right Side: Registration Form -->
+<div class="flex-1 flex flex-col items-center justify-center p-6 lg:p-12 bg-background-light dark:bg-background-dark">
+<!-- Mobile Header (Visible on small screens) -->
+<div class="flex lg:hidden items-center justify-between w-full mb-8">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">celebration</span>
+<span class="font-bold text-xl">Reservas.Events</span>
+</div>
+<button class="p-2 rounded-full bg-slate-200 dark:bg-white/10">
+<span class="material-symbols-outlined text-xl">dark_mode</span>
+</button>
+</div>
+<!-- Desktop Theme Toggle -->
+<div class="hidden lg:block absolute top-8 right-8">
+<button class="flex items-center gap-2 px-4 py-2 rounded-full bg-slate-200 dark:bg-white/10 hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-xl">light_mode</span>
+<span class="text-sm font-semibold">Modo Claro</span>
+</button>
+</div>
+<div class="w-full max-w-md space-y-8">
+<div class="text-center lg:text-left">
+<h2 class="text-3xl font-extrabold tracking-tight mb-2">Crea tu Cuenta</h2>
+<p class="text-slate-500 dark:text-slate-400">Elige tu rol para comenzar tu experiencia personalizada.</p>
+</div>
+<!-- Role Selection Grid -->
+<div class="grid grid-cols-1 gap-4">
+<!-- Cliente Role (Active State Example) -->
+<div class="relative group cursor-pointer p-5 rounded-xl border-2 border-primary bg-primary/5 glow-active transition-all">
+<div class="flex items-start gap-4">
+<div class="p-3 rounded-lg bg-primary text-black">
+<span class="material-symbols-outlined">celebration</span>
+</div>
+<div class="flex-1">
+<h3 class="font-bold text-lg leading-none mb-1">Cliente</h3>
+<p class="text-sm text-slate-500 dark:text-slate-400">Busco servicios para mi evento</p>
+</div>
+<div class="flex items-center h-full">
+<span class="material-symbols-outlined text-primary">check_circle</span>
+</div>
+</div>
+</div>
+<!-- Proveedor Role -->
+<div class="relative group cursor-pointer p-5 rounded-xl border-2 border-slate-200 dark:border-white/5 bg-white dark:bg-white/5 hover:border-primary/50 transition-all">
+<div class="flex items-start gap-4">
+<div class="p-3 rounded-lg bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-white group-hover:bg-primary group-hover:text-black transition-colors">
+<span class="material-symbols-outlined">storefront</span>
+</div>
+<div class="flex-1">
+<h3 class="font-bold text-lg leading-none mb-1">Proveedor</h3>
+<p class="text-sm text-slate-500 dark:text-slate-400">Quiero vender mis servicios/recintos</p>
+</div>
+</div>
+</div>
+<!-- Afiliado Role -->
+<div class="relative group cursor-pointer p-5 rounded-xl border-2 border-slate-200 dark:border-white/5 bg-white dark:bg-white/5 hover:border-primary/50 transition-all">
+<div class="flex items-start gap-4">
+<div class="p-3 rounded-lg bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-white group-hover:bg-primary group-hover:text-black transition-colors">
+<span class="material-symbols-outlined">handshake</span>
+</div>
+<div class="flex-1">
+<h3 class="font-bold text-lg leading-none mb-1">Afiliado</h3>
+<p class="text-sm text-slate-500 dark:text-slate-400">Quiero ganar comisiones refiriendo</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Form Fields -->
+<form class="space-y-4 pt-4">
+<div class="space-y-1">
+<label class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 ml-1">Nombre Completo</label>
+<input class="w-full bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-lg px-4 py-3 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all placeholder:text-slate-400 dark:placeholder:text-slate-600" placeholder="Ej. Juan Pérez" type="text"/>
+</div>
+<div class="space-y-1">
+<label class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 ml-1">Correo Electrónico</label>
+<input class="w-full bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-lg px-4 py-3 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all placeholder:text-slate-400 dark:placeholder:text-slate-600" placeholder="nombre@ejemplo.com" type="email"/>
+</div>
+<div class="space-y-1 relative">
+<label class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 ml-1">Contraseña</label>
+<input class="w-full bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-lg px-4 py-3 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all placeholder:text-slate-400 dark:placeholder:text-slate-600" placeholder="••••••••" type="password"/>
+<button class="absolute right-3 top-9 text-slate-400" type="button">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</div>
+<button class="w-full bg-primary text-black font-extrabold py-4 rounded-lg shadow-lg hover:brightness-110 active:scale-[0.98] transition-all uppercase tracking-widest text-sm mt-6" type="submit">
+                        Empezar Ahora
+                    </button>
+</form>
+<p class="text-center text-sm text-slate-500 dark:text-slate-400">
+                    ¿Ya tienes una cuenta? 
+                    <a class="text-primary font-bold hover:underline" href="#">Inicia sesión</a>
+</p>
+</div>
+<!-- Footer for Mobile -->
+<div class="mt-12 lg:hidden text-center text-xs text-slate-500">
+<p>© 2024 Reservas.Events Saltillo. Todos los derechos reservados.</p>
+</div>
+</div>
+</div>
+</body></html>

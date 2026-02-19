@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#bef547",
+                        "background-light": "#ffffff",
+                        "background-dark": "#1c2210",
+                        "charcoal": "#1A1A1A",
+                        "soft-gray": "#F8F8F8"
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Manrope', sans-serif;
+        }
+        .neon-glow:focus {
+            box-shadow: 0 0 0 2px #bef547;
+            border-color: #bef547;
+        }
+        .luxury-overlay {
+            background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,1) 100%);
+        }
+        .btn-gradient {
+            background: linear-gradient(135deg, #bef547 0%, #a3d43b 100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-charcoal dark:text-slate-100 min-h-screen flex flex-col">
+<!-- Top Navigation Bar -->
+<div class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between p-6 bg-transparent">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-charcoal text-[20px] font-bold">event</span>
+</div>
+<span class="text-charcoal font-bold tracking-tight text-lg">RESERVAS<span class="text-primary-700">.</span></span>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-soft-gray border border-slate-100 text-charcoal shadow-sm">
+<span class="material-symbols-outlined text-[22px]">dark_mode</span>
+</button>
+</div>
+<!-- Hero Visual Section -->
+<div class="relative w-full h-[38vh] overflow-hidden">
+<img alt="Luxury Event Venue" class="w-full h-full object-cover" data-alt="Modern high-end luxury event venue lounge" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3Ly3bwX4KM3LaksObvOmmxhYDqyvovuwSodUmAk_cXEFXM5MGgwETC1J97ZlFm9aCpydV8JylOHz1s9LI2pznACAlvCKEgEyJ46AIm49XLfSb9pl5gYO_jP3lZLSQ0yXXDhlE73q1HAuZuHyhMoa8kRFE5ObgHMSUUVAxl7ZP_jGFKtJQyscLrRPvabamH9fAFNuMUX5TVF5Q1qhL0nxbT2WazTwyAgDxX-yFXbQ5XK1zot7ZA0P0t08a8XMokTV8Trv5yLmL0mFv"/>
+<div class="absolute inset-0 luxury-overlay"></div>
+</div>
+<!-- Main Content / Form Area -->
+<div class="flex-1 px-8 pb-12 -mt-16 relative z-10 flex flex-col">
+<!-- Logo & Greeting -->
+<div class="mb-8 text-center sm:text-left">
+<div class="inline-block p-1 mb-4 rounded-xl bg-gradient-to-tr from-primary to-white shadow-sm">
+<div class="bg-white rounded-lg p-3">
+<span class="material-symbols-outlined text-3xl text-charcoal">diamond</span>
+</div>
+</div>
+<h1 class="text-3xl font-extrabold text-charcoal tracking-tight">Bienvenido</h1>
+<p class="text-slate-500 mt-2 font-medium">Inicia sesión para gestionar tus eventos de lujo</p>
+</div>
+<!-- Login Form -->
+<div class="space-y-5">
+<div class="space-y-2">
+<label class="text-xs font-bold uppercase tracking-widest text-slate-400 ml-1">Correo Electrónico</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-[20px]">mail</span>
+<input class="w-full h-14 pl-12 pr-4 bg-soft-gray border border-slate-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all text-charcoal font-medium placeholder:text-slate-400" placeholder="nombre@empresa.com" type="email"/>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between items-center px-1">
+<label class="text-xs font-bold uppercase tracking-widest text-slate-400">Contraseña</label>
+<a class="text-xs font-bold text-charcoal hover:text-primary-700 transition-colors" href="#">¿Olvidaste la contraseña?</a>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-[20px]">lock</span>
+<input class="w-full h-14 pl-12 pr-12 bg-soft-gray border border-slate-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all text-charcoal font-medium placeholder:text-slate-400" placeholder="••••••••" type="password"/>
+<button class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</div>
+</div>
+<button class="w-full h-14 btn-gradient rounded-xl text-charcoal font-extrabold text-sm uppercase tracking-widest shadow-lg shadow-primary/20 active:scale-[0.98] transition-all mt-4">
+                Iniciar Sesión
+            </button>
+</div>
+<!-- Social Login / Separator -->
+<div class="mt-8 flex items-center gap-4">
+<div class="h-[1px] flex-1 bg-slate-100"></div>
+<span class="text-xs font-bold text-slate-400 uppercase tracking-widest">O continuar con</span>
+<div class="h-[1px] flex-1 bg-slate-100"></div>
+</div>
+<div class="mt-6 grid grid-cols-2 gap-4">
+<button class="flex items-center justify-center gap-2 h-12 bg-white border border-slate-100 rounded-xl hover:bg-soft-gray transition-colors">
+<img alt="Google" class="w-5 h-5" data-alt="Google colorful logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-SDs58-vki15XskeK_Gm-omE-PcIBcNoXBrluJ87g34sXZOk7kdXS9Aw9H3OrZmBR7Gch2PlTMyQ3uKLddvPpEG9HWLGDj7n7_f9aYqqADnpuEtcI2x1siIjazr2jSzO9prluSPauoqtP0Zq9Ib5PfutbXzMBkWs3Nv6zXjVktIEbFxI-TbksXLn581Zupbwq9ejk9PjVVfMmvWs33EIw1LH4orBXeJ4NXyGxRjhx1EjsnQgdArWVkFa8Q-LnhZsj5Z0EFx1gqMe5"/>
+<span class="text-sm font-bold text-charcoal">Google</span>
+</button>
+<button class="flex items-center justify-center gap-2 h-12 bg-white border border-slate-100 rounded-xl hover:bg-soft-gray transition-colors">
+<span class="material-symbols-outlined text-[20px] text-charcoal">ios</span>
+<span class="text-sm font-bold text-charcoal">Apple</span>
+</button>
+</div>
+<!-- Footer -->
+<div class="mt-auto pt-10 text-center">
+<p class="text-slate-500 font-medium text-sm">
+                ¿No tienes una cuenta? 
+                <a class="text-charcoal font-extrabold hover:underline underline-offset-4 decoration-primary decoration-2" href="#">Registrarse</a>
+</p>
+</div>
+</div>
+<!-- Safety Padding for Bottom Notch -->
+<div class="h-6 w-full"></div>
+</body></html>

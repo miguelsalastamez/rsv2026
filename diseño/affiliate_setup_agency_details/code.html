@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Affiliate Setup - Agency Details</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#bef547",
+                        "background-light": "#f7f8f5",
+                        "background-dark": "#0D0D0D",
+                        "neutral-dark": "#1A1D14",
+                        "neutral-muted": "#343928",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Manrope', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .neon-glow {
+            box-shadow: 0 0 15px rgba(190, 245, 71, 0.3);
+        }
+        .step-active {
+            color: #bef547;
+            border-bottom: 2px solid #bef547;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white min-h-screen flex flex-col">
+<!-- Header -->
+<header class="sticky top-0 z-50 flex items-center justify-between px-6 py-4 bg-background-dark/80 backdrop-blur-md border-b border-neutral-muted/30">
+<div class="flex items-center gap-3">
+<div class="size-10 bg-primary rounded-lg flex items-center justify-center neon-glow">
+<span class="text-background-dark font-extrabold text-xl tracking-tighter">RE</span>
+</div>
+<span class="text-sm font-bold tracking-widest uppercase text-primary/80">Affiliates</span>
+</div>
+<button class="text-sm font-semibold text-primary hover:text-white transition-colors">
+            Salir
+        </button>
+</header>
+<!-- Progress Stepper -->
+<nav class="flex w-full border-b border-neutral-muted/20 bg-neutral-dark/40">
+<div class="flex-1 py-3 text-center border-b-2 border-primary">
+<span class="material-symbols-outlined text-primary text-xl block">business_center</span>
+<span class="text-[10px] font-bold uppercase tracking-tight text-primary">Agencia</span>
+</div>
+<div class="flex-1 py-3 text-center border-b-2 border-transparent opacity-40">
+<span class="material-symbols-outlined text-white text-xl block">campaign</span>
+<span class="text-[10px] font-bold uppercase tracking-tight text-white">Canales</span>
+</div>
+<div class="flex-1 py-3 text-center border-b-2 border-transparent opacity-40">
+<span class="material-symbols-outlined text-white text-xl block">account_balance</span>
+<span class="text-[10px] font-bold uppercase tracking-tight text-white">Banca</span>
+</div>
+</nav>
+<main class="flex-1 px-6 py-8 overflow-y-auto">
+<!-- Hero Section -->
+<section class="mb-8">
+<h1 class="text-3xl font-extrabold tracking-tight text-white leading-tight">
+                Únete como <span class="text-primary italic">Socio Afiliado</span>
+</h1>
+<p class="mt-2 text-slate-400 font-medium">
+                Comienza a referir clientes y ganar comisiones por cada evento gestionado.
+            </p>
+</section>
+<!-- Form Area -->
+<form class="space-y-6">
+<!-- Field 1 -->
+<div class="space-y-2">
+<label class="block text-sm font-bold text-slate-300 uppercase tracking-wider" for="agency-name">
+                    Nombre de la Agencia o Comercial
+                </label>
+<input class="w-full bg-neutral-dark border-neutral-muted text-white rounded-xl py-4 px-4 focus:ring-2 focus:ring-primary focus:border-primary placeholder:text-slate-600 transition-all outline-none" id="agency-name" placeholder="Ej. Eventos Elite S.A." type="text"/>
+</div>
+<!-- Field 2 -->
+<div class="space-y-2">
+<label class="block text-sm font-bold text-slate-300 uppercase tracking-wider" for="web-social">
+                    Sitio Web o Redes Sociales
+                </label>
+<div class="relative">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-slate-500 text-lg">link</span>
+<input class="w-full bg-neutral-dark border-neutral-muted text-white rounded-xl py-4 pl-12 pr-4 focus:ring-2 focus:ring-primary focus:border-primary placeholder:text-slate-600 transition-all outline-none" id="web-social" placeholder="https://instagram.com/tuagencia" type="url"/>
+</div>
+</div>
+<!-- Field 3 -->
+<div class="space-y-2">
+<div class="flex items-center justify-between">
+<label class="block text-sm font-bold text-slate-300 uppercase tracking-wider" for="plan">
+                        Plan de Promoción
+                    </label>
+<span class="material-symbols-outlined text-primary text-base cursor-help">info</span>
+</div>
+<textarea class="w-full bg-neutral-dark border-neutral-muted text-white rounded-xl py-4 px-4 focus:ring-2 focus:ring-primary focus:border-primary placeholder:text-slate-600 transition-all outline-none resize-none" id="plan" placeholder="¿Cómo planeas promocionar nuestros servicios a tus clientes?" rows="4"></textarea>
+</div>
+<!-- Promotion Info Box -->
+<div class="bg-primary/5 border border-primary/20 rounded-xl p-4 flex gap-4">
+<span class="material-symbols-outlined text-primary">verified_user</span>
+<p class="text-xs text-slate-300 leading-relaxed">
+                    Tu información será revisada por nuestro equipo de calidad para asegurar la mejor experiencia para los referidos.
+                </p>
+</div>
+</form>
+</main>
+<!-- Bottom Navigation / Actions -->
+<footer class="p-6 bg-background-dark border-t border-neutral-muted/30">
+<div class="flex items-center justify-between mb-4">
+<div class="flex gap-1.5">
+<div class="h-1.5 w-6 rounded-full bg-primary"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-neutral-muted"></div>
+<div class="h-1.5 w-1.5 rounded-full bg-neutral-muted"></div>
+</div>
+<span class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Paso 1 de 3</span>
+</div>
+<button class="w-full bg-primary text-background-dark font-extrabold py-4 rounded-xl flex items-center justify-center gap-2 hover:brightness-110 active:scale-[0.98] transition-all neon-glow">
+            CONTINUAR
+            <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</footer>
+<!-- Tab Bar for Mobile Experience -->
+<div class="flex gap-2 border-t border-neutral-muted/40 bg-neutral-dark px-4 pb-6 pt-2">
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-primary" href="#">
+<div class="flex h-8 items-center justify-center material-symbols-outlined">home</div>
+<span class="text-[10px] font-bold">Inicio</span>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-slate-500" href="#">
+<div class="flex h-8 items-center justify-center material-symbols-outlined">group</div>
+<span class="text-[10px] font-bold">Afiliados</span>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-slate-500" href="#">
+<div class="flex h-8 items-center justify-center material-symbols-outlined">monitoring</div>
+<span class="text-[10px] font-bold">Ingresos</span>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-slate-500" href="#">
+<div class="flex h-8 items-center justify-center material-symbols-outlined">settings</div>
+<span class="text-[10px] font-bold">Ajustes</span>
+</a>
+</div>
+</body></html>

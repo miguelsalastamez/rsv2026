@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Reserva Confirmada - Reservas.Events</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#bef547",
+                        "background-light": "#f7f8f5",
+                        "background-dark": "#0D0D0D",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .neon-glow {
+            box-shadow: 0 0 20px rgba(191, 245, 71, 0.4);
+        }
+        .neon-text-glow {
+            text-shadow: 0 0 12px rgba(191, 245, 71, 0.6);
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-display selection:bg-primary selection:text-black">
+<!-- Header -->
+<header class="sticky top-0 z-50 px-6 py-4 flex items-center justify-between bg-background-dark/80 backdrop-blur-md">
+<div class="size-10 bg-primary rounded-lg flex items-center justify-center shadow-[0_0_15px_rgba(191,245,71,0.5)]">
+<span class="text-black font-extrabold text-xl tracking-tighter">RE</span>
+</div>
+<div class="flex gap-4">
+<button class="text-slate-100/60 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">share</span>
+</button>
+<button class="text-slate-100/60 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+</header>
+<main class="flex-1 px-6 pb-32 flex flex-col items-center max-w-md mx-auto w-full">
+<!-- Hero Celebration -->
+<div class="mt-8 mb-10 flex flex-col items-center text-center">
+<div class="relative mb-8">
+<div class="absolute inset-0 bg-primary/20 blur-3xl rounded-full scale-150"></div>
+<div class="relative size-24 bg-primary rounded-full flex items-center justify-center neon-glow">
+<span class="material-symbols-outlined text-black text-5xl font-bold">check_circle</span>
+</div>
+</div>
+<h1 class="text-3xl font-extrabold tracking-tight mb-4 text-white">
+                ¡Tu reserva está confirmada!
+            </h1>
+<p class="text-slate-400 leading-relaxed px-2">
+                Felicidades, <span class="text-white font-semibold">Carlos</span>. El anticipo ha sido procesado con éxito y la fecha para tu evento en <span class="text-primary">Villa Ferré (15 Dic 2024)</span> ya está reservada.
+            </p>
+</div>
+<!-- Timeline -->
+<div class="w-full glass-panel rounded-xl p-6 mb-8">
+<h3 class="text-sm font-bold uppercase tracking-widest text-slate-500 mb-6">Próximos Pasos</h3>
+<div class="space-y-0">
+<!-- Step 1: Completed -->
+<div class="flex gap-4 min-h-[60px]">
+<div class="flex flex-col items-center">
+<div class="size-6 rounded-full bg-primary flex items-center justify-center neon-glow">
+<span class="material-symbols-outlined text-[14px] text-black font-bold">check</span>
+</div>
+<div class="w-0.5 h-full bg-primary/30 my-1"></div>
+</div>
+<div class="pb-6">
+<p class="text-white font-semibold leading-none mb-1">Pago Recibido</p>
+<p class="text-slate-500 text-sm">Transacción completada con éxito</p>
+</div>
+</div>
+<!-- Step 2: Completed -->
+<div class="flex gap-4 min-h-[60px]">
+<div class="flex flex-col items-center">
+<div class="size-6 rounded-full bg-primary flex items-center justify-center neon-glow">
+<span class="material-symbols-outlined text-[14px] text-black font-bold">check</span>
+</div>
+<div class="w-0.5 h-full bg-primary/30 my-1"></div>
+</div>
+<div class="pb-6">
+<p class="text-white font-semibold leading-none mb-1">Contrato Firmado</p>
+<p class="text-slate-500 text-sm">Documentación legal validada</p>
+</div>
+</div>
+<!-- Step 3: In Progress -->
+<div class="flex gap-4 min-h-[60px]">
+<div class="flex flex-col items-center">
+<div class="size-6 rounded-full border-2 border-primary flex items-center justify-center relative">
+<div class="absolute inset-0 bg-primary/20 rounded-full animate-pulse"></div>
+<div class="size-2 bg-primary rounded-full"></div>
+</div>
+<div class="w-0.5 h-full bg-slate-800 my-1"></div>
+</div>
+<div class="pb-6">
+<p class="text-primary font-bold leading-none mb-1 neon-text-glow">Asignación de Planner</p>
+<p class="text-slate-400 text-sm font-medium">Buscando al mejor experto para ti...</p>
+</div>
+</div>
+<!-- Step 4: Upcoming -->
+<div class="flex gap-4">
+<div class="flex flex-col items-center">
+<div class="size-6 rounded-full bg-slate-800 flex items-center justify-center">
+<div class="size-2 bg-slate-600 rounded-full"></div>
+</div>
+</div>
+<div>
+<p class="text-slate-500 font-medium leading-none mb-1">Detalles Finales</p>
+<p class="text-slate-600 text-sm italic">Próximamente</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Utility Actions -->
+<div class="w-full space-y-4">
+<button class="w-full py-4 bg-primary text-black font-extrabold rounded-full flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-95 transition-all shadow-lg neon-glow">
+<span class="material-symbols-outlined">event_note</span>
+                Ver Mi Itinerario
+            </button>
+<button class="w-full py-4 border border-slate-700 text-slate-200 font-bold rounded-full flex items-center justify-center gap-2 hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined">download</span>
+                Descargar Recibo de Pago
+            </button>
+</div>
+</main>
+<!-- Footer Floating Contact -->
+<footer class="fixed bottom-8 left-0 right-0 px-6 flex justify-center pointer-events-none">
+<div class="max-w-md w-full flex justify-end pointer-events-auto">
+<a class="bg-primary/10 border border-primary/20 backdrop-blur-lg rounded-full py-3 px-6 flex items-center gap-3 shadow-2xl group active:scale-95 transition-all" href="#">
+<div class="flex flex-col items-end">
+<span class="text-[10px] uppercase tracking-tighter text-slate-400 font-bold leading-none">¿Tienes dudas?</span>
+<span class="text-white text-xs font-bold">Asesoría Vía WhatsApp</span>
+</div>
+<div class="size-10 bg-primary rounded-full flex items-center justify-center shadow-[0_0_15px_rgba(191,245,71,0.4)]">
+<svg class="size-6 text-black fill-current" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.414 0 .004 5.412.001 12.048c0 2.12.554 4.189 1.605 6.01L0 24l6.117-1.605a11.845 11.845 0 005.93 1.587h.005c6.634 0 12.045-5.412 12.048-12.048a11.8 11.8 0 00-3.473-8.52z"></path>
+</svg>
+</div>
+</a>
+</div>
+</footer>
+<!-- Bottom Nav Bar Mobile (iOS Style) -->
+<nav class="fixed bottom-0 w-full glass-panel border-t-0 rounded-t-xl px-4 pb-6 pt-2 flex items-center justify-around z-40">
+<a class="flex flex-col items-center gap-1 text-slate-500" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-medium">Inicio</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined font-fill">calendar_month</span>
+<span class="text-[10px] font-bold">Eventos</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-500" href="#">
+<span class="material-symbols-outlined">credit_card</span>
+<span class="text-[10px] font-medium">Pagos</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-500" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-medium">Perfil</span>
+</a>
+</nav>
+</body></html>

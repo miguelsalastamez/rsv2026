@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Affiliate Sales Tracking - Reservas.Events</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#bcf906",
+                        "background-light": "#f8f8f5",
+                        "background-dark": "#0D0D0D",
+                        "card-dark": "#1A1A1A",
+                        "border-dark": "#262626"
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .neon-glow {
+            box-shadow: 0 0 15px rgba(188, 249, 6, 0.3);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 0px;
+            display: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white antialiased font-display">
+<!-- Main Container (Mobile Viewport) -->
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden pb-24">
+<!-- Header -->
+<header class="sticky top-0 z-20 flex items-center justify-between bg-background-dark/80 backdrop-blur-md px-6 py-4 border-b border-border-dark">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-lg bg-primary flex items-center justify-center shadow-[0_0_12px_rgba(188,249,6,0.5)]">
+<span class="material-symbols-outlined text-background-dark font-bold">query_stats</span>
+</div>
+<div>
+<h1 class="text-sm font-bold uppercase tracking-widest text-primary">Reservas.Events</h1>
+<p class="text-xs text-slate-400">Panel de Afiliado</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="relative size-10 flex items-center justify-center rounded-full bg-card-dark border border-border-dark">
+<span class="material-symbols-outlined text-slate-300">notifications</span>
+<span class="absolute top-2.5 right-2.5 size-2 bg-primary rounded-full ring-2 ring-background-dark"></span>
+</button>
+<div class="size-10 rounded-full bg-cover bg-center border border-primary/50" data-alt="User profile avatar photo" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC4wurWli93XUTIPfb17n1Q_IJ74NNJGUsynFJaASc9UsfACSH8alXCRUORlvY81eetTV-pmIPuKIhrRCCt6zHiw2FnPQ-jitCkYSDfLC_c3o4CBxcpBH8ISU6Jst8kPpnIn9tjNrIeMjMnq8bZjJ7ERdR2qu3KHbgQoaglGuPKn8LqkhFNpKktYG9qNnRB1NU_NPd4OhmyO92qBMt6no3jtlvLCj35P4rOyiEEXvOACnSwPv8JKvSw4qwfhBmGS9jYyncHYIJv_Uee')"></div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 space-y-8 p-6">
+<!-- Quick Actions / KPI Row -->
+<section class="grid grid-cols-2 gap-4">
+<div class="col-span-2 p-6 rounded-xl bg-card-dark border border-border-dark relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-7xl text-primary">payments</span>
+</div>
+<p class="text-slate-400 text-sm font-medium mb-1">Comisiones Acumuladas</p>
+<h2 class="text-4xl font-bold text-primary tracking-tight">$45,000</h2>
+<div class="mt-4 flex items-center gap-2">
+<span class="flex items-center text-xs font-bold text-emerald-400 bg-emerald-400/10 px-2 py-1 rounded-full">
+<span class="material-symbols-outlined text-sm mr-1">trending_up</span> +8.2%
+                        </span>
+<span class="text-xs text-slate-500 italic">vs mes anterior</span>
+</div>
+</div>
+<div class="p-4 rounded-xl bg-card-dark border border-border-dark">
+<p class="text-slate-400 text-xs font-medium mb-1">Ventas Totales</p>
+<h3 class="text-xl font-bold text-white">$1.2M</h3>
+<p class="text-[10px] text-emerald-400 mt-1 font-semibold">+12.5%</p>
+</div>
+<div class="p-4 rounded-xl bg-card-dark border border-border-dark">
+<p class="text-slate-400 text-xs font-medium mb-1">Clicks en Link</p>
+<h3 class="text-xl font-bold text-white">1,250</h3>
+<p class="text-[10px] text-emerald-400 mt-1 font-semibold">+15%</p>
+</div>
+</section>
+<!-- Chart Section -->
+<section class="space-y-4">
+<div class="flex items-center justify-between">
+<h3 class="text-lg font-bold tracking-tight">Tendencia de Reservas</h3>
+<select class="bg-card-dark border-none text-xs text-slate-400 rounded-lg focus:ring-primary">
+<option>Últimos 3 meses</option>
+<option>Último mes</option>
+</select>
+</div>
+<div class="rounded-xl bg-card-dark border border-border-dark p-4">
+<div class="flex items-end justify-between h-40 gap-2 mb-4 px-2">
+<!-- Simplified Visual Representation of a Line Chart Area -->
+<div class="relative w-full h-full">
+<svg class="w-full h-full overflow-visible" preserveaspectratio="none" viewbox="0 0 400 150">
+<defs>
+<lineargradient id="chartGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#bcf906" stop-opacity="0.3"></stop>
+<stop offset="100%" stop-color="#bcf906" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<path d="M0,120 Q50,110 80,70 T160,90 T240,40 T320,60 T400,20 L400,150 L0,150 Z" fill="url(#chartGradient)"></path>
+<path d="M0,120 Q50,110 80,70 T160,90 T240,40 T320,60 T400,20" fill="none" stroke="#bcf906" stroke-linecap="round" stroke-width="3"></path>
+<!-- Points -->
+<circle class="neon-glow" cx="80" cy="70" fill="#bcf906" r="4"></circle>
+<circle class="neon-glow" cx="240" cy="40" fill="#bcf906" r="4"></circle>
+<circle class="neon-glow" cx="400" cy="20" fill="#bcf906" r="4"></circle>
+</svg>
+</div>
+</div>
+<div class="flex justify-between px-2">
+<p class="text-[10px] font-bold text-slate-500 uppercase">Enero</p>
+<p class="text-[10px] font-bold text-slate-500 uppercase">Febrero</p>
+<p class="text-[10px] font-bold text-slate-500 uppercase text-primary">Marzo</p>
+</div>
+</div>
+</section>
+<!-- Referral Table / List -->
+<section class="space-y-4">
+<div class="flex items-center justify-between">
+<h3 class="text-lg font-bold tracking-tight">Historial de Referidos</h3>
+<button class="text-primary text-xs font-semibold flex items-center gap-1">
+                        Ver Todo <span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+<div class="space-y-3">
+<!-- Referral Item -->
+<div class="flex items-center justify-between p-4 rounded-xl bg-card-dark border border-border-dark hover:border-primary/30 transition-colors">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-slate-800 flex items-center justify-center border border-border-dark">
+<span class="material-symbols-outlined text-slate-400">person</span>
+</div>
+<div>
+<p class="font-semibold text-sm">Alejandro Ruiz</p>
+<p class="text-[11px] text-slate-500">14 Mar, 2024 • Evento Corporativo</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-primary font-bold text-sm">+$1,250.00</p>
+<span class="inline-block text-[9px] uppercase tracking-tighter font-bold text-emerald-400 bg-emerald-400/10 px-1.5 py-0.5 rounded">Confirmada</span>
+</div>
+</div>
+<!-- Referral Item -->
+<div class="flex items-center justify-between p-4 rounded-xl bg-card-dark border border-border-dark hover:border-primary/30 transition-colors">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-slate-800 flex items-center justify-center border border-border-dark">
+<span class="material-symbols-outlined text-slate-400">person</span>
+</div>
+<div>
+<p class="font-semibold text-sm">Mariana Costa</p>
+<p class="text-[11px] text-slate-500">12 Mar, 2024 • Boda Quinta</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-slate-300 font-bold text-sm">+$850.00</p>
+<span class="inline-block text-[9px] uppercase tracking-tighter font-bold text-amber-400 bg-amber-400/10 px-1.5 py-0.5 rounded">Pendiente</span>
+</div>
+</div>
+<!-- Referral Item -->
+<div class="flex items-center justify-between p-4 rounded-xl bg-card-dark border border-border-dark hover:border-primary/30 transition-colors">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-slate-800 flex items-center justify-center border border-border-dark">
+<span class="material-symbols-outlined text-slate-400">person</span>
+</div>
+<div>
+<p class="font-semibold text-sm">Julian Domenech</p>
+<p class="text-[11px] text-slate-500">10 Mar, 2024 • Fiesta VIP</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-primary font-bold text-sm">+$2,100.00</p>
+<span class="inline-block text-[9px] uppercase tracking-tighter font-bold text-emerald-400 bg-emerald-400/10 px-1.5 py-0.5 rounded">Confirmada</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Floating Action Button Area (Withdraw Funds) -->
+<div class="fixed bottom-24 left-0 w-full px-6 pointer-events-none">
+<button class="pointer-events-auto w-full h-14 bg-primary rounded-xl flex items-center justify-center gap-2 text-background-dark font-bold text-lg shadow-[0_8px_30px_rgb(188,249,6,0.2)] active:scale-[0.98] transition-transform neon-glow">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+                Retirar Fondos
+            </button>
+</div>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 z-30 w-full bg-background-dark/90 backdrop-blur-xl border-t border-border-dark px-2 pb-6 pt-2">
+<div class="flex items-center justify-around max-w-md mx-auto">
+<a class="flex flex-col items-center gap-1 p-2 text-slate-500" href="#">
+<span class="material-symbols-outlined text-2xl">home</span>
+<span class="text-[10px] font-medium uppercase tracking-wider">Inicio</span>
+</a>
+<a class="flex flex-col items-center gap-1 p-2 text-primary" href="#">
+<span class="material-symbols-outlined text-2xl fill-[1]">bar_chart</span>
+<span class="text-[10px] font-medium uppercase tracking-wider">Ventas</span>
+</a>
+<a class="flex flex-col items-center gap-1 p-2 text-slate-500" href="#">
+<span class="material-symbols-outlined text-2xl">construction</span>
+<span class="text-[10px] font-medium uppercase tracking-wider">Herramientas</span>
+</a>
+<a class="flex flex-col items-center gap-1 p-2 text-slate-500" href="#">
+<span class="material-symbols-outlined text-2xl">payments</span>
+<span class="text-[10px] font-medium uppercase tracking-wider">Pagos</span>
+</a>
+</div>
+</nav>
+</div>
+</body></html>

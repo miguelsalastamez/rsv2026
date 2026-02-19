@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Reservas.Events | Marketplace Home</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#BFF549",
+                        "background-light": "#f7f8f5",
+                        "background-dark": "#0D0D0D",
+                        "surface": "#1A1A1A",
+                        "border-muted": "#2D2D2D"
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer utilities {
+            .no-scrollbar::-webkit-scrollbar { display: none; }
+            .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+            .glass-effect {
+                background: rgba(13, 13, 13, 0.85);
+                backdrop-filter: blur(16px);
+                -webkit-backdrop-filter: blur(16px);
+            }
+            .neon-shadow {
+                box-shadow: 0 0 15px rgba(191, 245, 73, 0.4);
+            }
+            .neon-border {
+                border: 2px solid #BFF549;
+            }
+        }
+    </style>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-dark font-display text-white antialiased min-h-screen">
+<nav class="sticky top-0 z-50 flex items-center justify-between px-6 py-4 bg-background-dark border-b border-border-muted/50">
+<div class="flex items-center gap-3">
+<div class="relative flex items-center justify-center w-9 h-9 bg-transparent neon-border rounded-lg neon-shadow shrink-0">
+<span class="text-primary font-extrabold text-[13px] tracking-tighter leading-none">RE</span>
+</div>
+<div class="flex flex-col leading-none">
+<span class="text-lg font-bold tracking-tight text-white lowercase">reservas<span class="text-primary">.</span>events</span>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="bg-primary text-background-dark px-4 py-2 rounded-full text-[10px] font-black uppercase tracking-wider hover:scale-105 transition-transform">
+                Registrarse
+            </button>
+<button class="text-white p-1">
+<span class="material-symbols-outlined text-3xl">menu</span>
+</button>
+</div>
+</nav>
+<main>
+<section class="relative min-h-[500px] w-full flex flex-col items-center justify-center px-6 overflow-hidden">
+<div class="absolute inset-0 z-0">
+<div class="absolute inset-0 bg-gradient-to-b from-background-dark/30 via-background-dark/70 to-background-dark z-10"></div>
+<img alt="Event Hero" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCN1GJw7kjCNCY3lisiBF-P7Edp3dWucxCISD_3r3BaweEbDm-_z1Nf9DXNbPmjxEG642BvkOYlzekkyqLatZa6Qx-dDzQMvJ4nsTL3SU23mzOXH7xlTXziQbi4CvLfJgv_0alglhP_u2GH4E4sDA_ppnXnAhyGzFcDN3ajy9AS2YGfMWvbh_g-2giw-1pmW-cDaYrxIe7r_j_EaebTG4BmX7F8fK2xHDIy4JIUyzWma4Wj0Cd1QLiZyn2DjCefLFV_at_qKhb3RHRG"/>
+</div>
+<div class="relative z-20 text-center max-w-2xl mb-8">
+<h1 class="text-4xl md:text-6xl font-extrabold text-white leading-[1.1] mb-4 tracking-tight">
+                    Encuentra el lugar <span class="text-primary">perfecto</span> para tu evento
+                </h1>
+<p class="text-white/80 text-lg font-medium">Los mejores espacios en Saltillo con un toque premium.</p>
+</div>
+<div class="relative z-30 w-full max-w-4xl">
+<div class="bg-surface/95 backdrop-blur-2xl border border-white/10 p-2 rounded-2xl shadow-2xl flex flex-col md:flex-row items-stretch gap-1">
+<div class="flex-1 flex flex-col px-5 py-3 hover:bg-white/5 rounded-xl transition-colors cursor-pointer border-b md:border-b-0 md:border-r border-white/5">
+<span class="text-[10px] font-black text-primary uppercase tracking-[0.15em] mb-1">¿Dónde?</span>
+<input class="bg-transparent border-0 p-0 text-white placeholder:text-white/40 focus:ring-0 font-semibold text-sm" placeholder="Saltillo, Coah" type="text" value="Saltillo, Coah"/>
+</div>
+<div class="flex-1 flex flex-col px-5 py-3 hover:bg-white/5 rounded-xl transition-colors cursor-pointer border-b md:border-b-0 md:border-r border-white/5">
+<span class="text-[10px] font-black text-primary uppercase tracking-[0.15em] mb-1">¿Cuándo?</span>
+<input class="bg-transparent border-0 p-0 text-white placeholder:text-white/40 focus:ring-0 font-semibold text-sm" placeholder="Seleccionar fechas" type="text"/>
+</div>
+<div class="flex-1 flex flex-col px-5 py-3 hover:bg-white/5 rounded-xl transition-colors cursor-pointer">
+<span class="text-[10px] font-black text-primary uppercase tracking-[0.15em] mb-1">¿Invitados?</span>
+<input class="bg-transparent border-0 p-0 text-white placeholder:text-white/40 focus:ring-0 font-semibold text-sm" placeholder="¿Cuántos asisten?" type="text"/>
+</div>
+<button class="bg-primary text-background-dark px-10 py-4 rounded-xl font-black text-xs tracking-[0.2em] hover:brightness-110 transition-all flex items-center justify-center gap-2 mt-2 md:mt-0 shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-xl">search</span>
+                        BUSCAR
+                    </button>
+</div>
+</div>
+</section>
+<div class="px-6 py-6 overflow-x-auto no-scrollbar flex items-center gap-10 bg-background-dark border-b border-white/5">
+<div class="flex flex-col items-center gap-2 shrink-0 group cursor-pointer border-b-2 border-primary pb-3">
+<span class="material-symbols-outlined text-primary text-2xl">domain</span>
+<span class="text-[10px] font-black text-white uppercase tracking-widest">Salones</span>
+</div>
+<div class="flex flex-col items-center gap-2 shrink-0 group cursor-pointer border-b-2 border-transparent hover:border-white/20 pb-3 transition-all">
+<span class="material-symbols-outlined text-white/50 group-hover:text-white text-2xl">nature_people</span>
+<span class="text-[10px] font-black text-white/50 group-hover:text-white uppercase tracking-widest">Quintas</span>
+</div>
+<div class="flex flex-col items-center gap-2 shrink-0 group cursor-pointer border-b-2 border-transparent hover:border-white/20 pb-3 transition-all">
+<span class="material-symbols-outlined text-white/50 group-hover:text-white text-2xl">deck</span>
+<span class="text-[10px] font-black text-white/50 group-hover:text-white uppercase tracking-widest">Terrazas</span>
+</div>
+<div class="flex flex-col items-center gap-2 shrink-0 group cursor-pointer border-b-2 border-transparent hover:border-white/20 pb-3 transition-all">
+<span class="material-symbols-outlined text-white/50 group-hover:text-white text-2xl">nightlife</span>
+<span class="text-[10px] font-black text-white/50 group-hover:text-white uppercase tracking-widest">Antros</span>
+</div>
+<div class="flex flex-col items-center gap-2 shrink-0 group cursor-pointer border-b-2 border-transparent hover:border-white/20 pb-3 transition-all">
+<span class="material-symbols-outlined text-white/50 group-hover:text-white text-2xl">castle</span>
+<span class="text-[10px] font-black text-white/50 group-hover:text-white uppercase tracking-widest">Ex-Haciendas</span>
+</div>
+<div class="flex flex-col items-center gap-2 shrink-0 group cursor-pointer border-b-2 border-transparent hover:border-white/20 pb-3 transition-all">
+<span class="material-symbols-outlined text-white/50 group-hover:text-white text-2xl">museum</span>
+<span class="text-[10px] font-black text-white/50 group-hover:text-white uppercase tracking-widest">Galerías</span>
+</div>
+</div>
+<section class="px-6 py-12 max-w-7xl mx-auto">
+<div class="flex items-end justify-between mb-8">
+<div>
+<h2 class="text-2xl md:text-3xl font-extrabold text-white tracking-tight">Top Salones en Saltillo</h2>
+<p class="text-white/40 text-sm mt-1">Los favoritos de la comunidad este mes</p>
+</div>
+<button class="text-primary text-xs font-black uppercase tracking-widest flex items-center gap-1 hover:opacity-80 transition-opacity">
+                    Ver todos
+                    <span class="material-symbols-outlined text-lg">chevron_right</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+<div class="group cursor-pointer">
+<div class="relative aspect-[4/3] rounded-2xl overflow-hidden mb-5">
+<img alt="Venue 1" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDW3t2-5_b03rmcJQ9ApKHz08gGpExqUPvdxdxupbenTI78xUzfHDnL9Rgslxoyf2ZCTEBpz-gx2yqCjRMMyovU1WAv5_gQdMBL4KueblT2XRLPvjRWtTNI1A1gfUZPdMye9oWoAUC2Rz8UN_fq762xQGwnrJ_9k42q9ZlzW-EvpsyQ_m_2hRmx7VNlL5TOSvGJzbP0bbUQkTrwKW-raYeMbtrH08-yorAQesyo1_PxzaoJqk5F04_ukjq9tlYvU5lGaH2cIH6n0XwZ"/>
+<div class="absolute top-4 right-4 bg-background-dark/90 backdrop-blur-md px-3 py-1.5 rounded-full flex items-center gap-1 border border-white/10">
+<span class="material-symbols-outlined text-primary text-sm fill-1">star</span>
+<span class="text-xs font-bold text-white">4.9</span>
+</div>
+<div class="absolute bottom-4 left-4 bg-primary text-background-dark px-3 py-1 rounded-lg text-[10px] font-black uppercase tracking-[0.15em]">
+                            RECOMENDADO
+                        </div>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h3 class="text-lg font-bold text-white group-hover:text-primary transition-colors">Hacienda El Mirador</h3>
+<p class="text-white/50 text-sm flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-base text-primary/60">location_on</span>
+                                Zona Norte, Saltillo
+                            </p>
+</div>
+<div class="text-right">
+<span class="block text-primary font-black text-xl">$12,500</span>
+<span class="text-[10px] text-white/30 uppercase font-bold tracking-widest">Precio base</span>
+</div>
+</div>
+</div>
+<div class="group cursor-pointer">
+<div class="relative aspect-[4/3] rounded-2xl overflow-hidden mb-5">
+<img alt="Venue 2" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYVrYAdSLUk2x3OYxD9Xu1QdCNEK0QbKulfS5MCkReAgTazxJP9ghqFb3_ASM-sdIbVTak4zt9875DnXnilBJnPPg8BtrN1ZvWYlIezdUNk79T65qiWRFOWxW6GAYpE9WvqJ1nXwouV4otEmI8o22ncl65rOd8ElTb-e7Wqnq7P1e0ZGWuT_n0Ptdu4kEMIlD8t7JvrimnoEINuLqAHRK2fmDIsq3_cNubJ24JKjFHJbpoTbEqLnsnWdJ7VYOu3NUDGyxrdiPNymGd"/>
+<div class="absolute top-4 right-4 bg-background-dark/90 backdrop-blur-md px-3 py-1.5 rounded-full flex items-center gap-1 border border-white/10">
+<span class="material-symbols-outlined text-primary text-sm fill-1">star</span>
+<span class="text-xs font-bold text-white">4.8</span>
+</div>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h3 class="text-lg font-bold text-white group-hover:text-primary transition-colors">Terraza Sol &amp; Luna</h3>
+<p class="text-white/50 text-sm flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-base text-primary/60">location_on</span>
+                                Blvd. Venustiano Carranza
+                            </p>
+</div>
+<div class="text-right">
+<span class="block text-primary font-black text-xl">$8,900</span>
+<span class="text-[10px] text-white/30 uppercase font-bold tracking-widest">Precio base</span>
+</div>
+</div>
+</div>
+<div class="group cursor-pointer">
+<div class="relative aspect-[4/3] rounded-2xl overflow-hidden mb-5">
+<img alt="Venue 3" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDp2xhyLe90fO5I4D4cirfBjy9o9Bft-Nk5PqXPyb1nIOs49FFT8egtVN6Ru_83KUVlviDjZ-3n0rJCcBiwi-Tvf08Y-lK8FVxhdDe7S9YTHzPdDRJgwRT55cYu_Kv5Fl4Nn6LdFUDIzTJDGE066jUOxE8y-SxeUFE1P44glU1y6JI_8RWNIzU0vX43jMt0v4vk1dSeNL1krc9EYz1s1F0OThZEQwZxa6YTsIRCWiAcGe-spTKz4tN84UfCBc-xOH6fL4lg4L7I0PW0"/>
+<div class="absolute top-4 right-4 bg-background-dark/90 backdrop-blur-md px-3 py-1.5 rounded-full flex items-center gap-1 border border-white/10">
+<span class="material-symbols-outlined text-primary text-sm fill-1">star</span>
+<span class="text-xs font-bold text-white">5.0</span>
+</div>
+<div class="absolute bottom-4 left-4 bg-primary text-background-dark px-3 py-1 rounded-lg text-[10px] font-black uppercase tracking-[0.15em]">
+                            LUJO
+                        </div>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h3 class="text-lg font-bold text-white group-hover:text-primary transition-colors">Grand Ballroom Royale</h3>
+<p class="text-white/50 text-sm flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-base text-primary/60">location_on</span>
+                                Centro Histórico
+                            </p>
+</div>
+<div class="text-right">
+<span class="block text-primary font-black text-xl">$24,000</span>
+<span class="text-[10px] text-white/30 uppercase font-bold tracking-widest">Precio base</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="mx-6 my-16 max-w-7xl lg:mx-auto bg-primary rounded-[2.5rem] p-10 md:p-20 flex flex-col items-center text-center">
+<h2 class="text-background-dark text-3xl md:text-5xl font-black mb-8 max-w-3xl leading-[1.1] tracking-tight">
+                ¿Eres dueño de un espacio premium? Comienza a recibir reservas hoy.
+            </h2>
+<div class="flex flex-col sm:flex-row gap-5">
+<button class="bg-background-dark text-primary px-12 py-5 rounded-full font-black uppercase text-xs tracking-widest hover:scale-105 transition-transform shadow-xl">
+                    Dar de alta mi espacio
+                </button>
+<button class="border-2 border-background-dark text-background-dark px-12 py-5 rounded-full font-black uppercase text-xs tracking-widest hover:bg-background-dark hover:text-primary transition-all">
+                    Ver planes y precios
+                </button>
+</div>
+</section>
+</main>
+<div class="fixed bottom-0 left-0 right-0 z-50 md:hidden glass-effect border-t border-white/5 px-8 pb-8 pt-4 flex items-center justify-between">
+<a class="flex flex-col items-center gap-1.5 text-primary" href="#">
+<span class="material-symbols-outlined text-2xl">search</span>
+<span class="text-[9px] font-black uppercase tracking-[0.2em]">Explorar</span>
+</a>
+<a class="flex flex-col items-center gap-1.5 text-white/40" href="#">
+<span class="material-symbols-outlined text-2xl">favorite</span>
+<span class="text-[9px] font-black uppercase tracking-[0.2em]">Deseos</span>
+</a>
+<a class="flex flex-col items-center gap-1.5 text-white/40" href="#">
+<span class="material-symbols-outlined text-2xl">calendar_month</span>
+<span class="text-[9px] font-black uppercase tracking-[0.2em]">Eventos</span>
+</a>
+<a class="flex flex-col items-center gap-1.5 text-white/40" href="#">
+<span class="material-symbols-outlined text-2xl">account_circle</span>
+<span class="text-[9px] font-black uppercase tracking-[0.2em]">Perfil</span>
+</a>
+</div>
+<button class="fixed bottom-28 right-6 z-40 bg-background-dark border border-white/10 text-white px-6 py-3.5 rounded-full flex items-center gap-2 shadow-2xl hover:bg-surface transition-colors md:bottom-12">
+<span class="material-symbols-outlined text-primary text-xl">map</span>
+<span class="text-xs font-black uppercase tracking-widest">Mapa</span>
+</button>
+<footer class="px-6 pt-16 pb-36 md:pb-16 border-t border-white/5 text-white/40 bg-background-dark">
+<div class="max-w-7xl mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-center gap-10 mb-12">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 border border-white/20 rounded-lg flex items-center justify-center">
+<span class="text-[10px] font-black text-white/40 uppercase">RE</span>
+</div>
+<span class="text-sm font-black uppercase tracking-[0.2em] text-white/60">Reservas.Events</span>
+</div>
+<div class="flex flex-wrap justify-center gap-8 text-[10px] font-black uppercase tracking-widest">
+<a class="hover:text-primary transition-colors" href="#">Términos</a>
+<a class="hover:text-primary transition-colors" href="#">Privacidad</a>
+<a class="hover:text-primary transition-colors" href="#">Contacto</a>
+<a class="hover:text-primary transition-colors" href="#">Proveedores</a>
+</div>
+</div>
+<div class="text-center text-[10px] font-medium uppercase tracking-[0.2em] text-white/20">
+                © 2024 Reservas.Events Saltillo. Elevando tus celebraciones.
+            </div>
+</div>
+</footer>
+
+</body></html>

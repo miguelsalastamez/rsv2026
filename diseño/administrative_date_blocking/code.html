@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#a1f547",
+                        "background-light": "#f7f8f5",
+                        "background-dark": "#0D0D0D",
+                        "card-dark": "#181818",
+                        "border-dark": "#2A2A2A"
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .blocked-stripes {
+            background: repeating-linear-gradient(
+                45deg,
+                rgba(255, 77, 77, 0.1),
+                rgba(255, 77, 77, 0.1) 10px,
+                rgba(255, 77, 77, 0.2) 10px,
+                rgba(255, 77, 77, 0.2) 20px
+            );
+            border: 1px solid rgba(255, 77, 77, 0.4);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white min-h-screen flex flex-col font-display">
+<!-- Header -->
+<header class="sticky top-0 z-50 flex items-center justify-between px-6 py-4 bg-background-dark/80 backdrop-blur-md border-b border-border-dark">
+<h1 class="text-xl font-bold tracking-tight">Bloquear Disponibilidad</h1>
+<button class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-card-dark transition-colors">
+<span class="material-symbols-outlined text-white">close</span>
+</button>
+</header>
+<main class="flex-1 overflow-y-auto pb-32">
+<div class="px-6 py-6 space-y-8 max-w-md mx-auto">
+<!-- Service Selection -->
+<section class="space-y-3">
+<label class="block text-sm font-semibold text-slate-400 uppercase tracking-wider">Servicio o Salón</label>
+<div class="relative">
+<select class="w-full bg-card-dark border-border-dark rounded-xl py-4 px-4 text-white appearance-none focus:ring-2 focus:ring-primary focus:border-transparent">
+<option>Seleccionar servicios (ej. Villa Ferré)</option>
+<option>Villa Ferré - Salón Principal</option>
+<option>Villa Toscana</option>
+<option>Todos los Salones</option>
+</select>
+<div class="absolute inset-y-0 right-4 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-slate-500">expand_more</span>
+</div>
+</div>
+<div class="flex flex-wrap gap-2 pt-1">
+<span class="inline-flex items-center gap-1 bg-primary/20 text-primary px-3 py-1 rounded-full text-xs font-medium border border-primary/30">
+                        Villa Ferré <span class="material-symbols-outlined text-xs">close</span>
+</span>
+</div>
+</section>
+<!-- Date Range -->
+<section class="space-y-3">
+<label class="block text-sm font-semibold text-slate-400 uppercase tracking-wider">Rango de Fechas</label>
+<div class="grid grid-cols-2 gap-4">
+<div class="relative">
+<input class="w-full bg-card-dark border-border-dark rounded-xl py-4 px-4 text-white focus:ring-2 focus:ring-primary" type="text" value="12 Nov 2024"/>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 text-sm">calendar_today</span>
+</div>
+<div class="relative">
+<input class="w-full bg-card-dark border-border-dark rounded-xl py-4 px-4 text-white focus:ring-2 focus:ring-primary" type="text" value="14 Nov 2024"/>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 text-sm">calendar_today</span>
+</div>
+</div>
+</section>
+<!-- Reason & Note -->
+<section class="space-y-4">
+<div class="space-y-3">
+<label class="block text-sm font-semibold text-slate-400 uppercase tracking-wider">Motivo del Bloqueo</label>
+<div class="relative">
+<select class="w-full bg-card-dark border-border-dark rounded-xl py-4 px-4 text-white appearance-none focus:ring-2 focus:ring-primary">
+<option>Mantenimiento</option>
+<option>Evento Privado Interno</option>
+<option>Día Festivo</option>
+<option>Otro</option>
+</select>
+<div class="absolute inset-y-0 right-4 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-slate-500">expand_more</span>
+</div>
+</div>
+</div>
+<div class="space-y-3">
+<label class="block text-sm font-semibold text-slate-400 uppercase tracking-wider">Nota Interna</label>
+<textarea class="w-full bg-card-dark border-border-dark rounded-xl py-4 px-4 text-white focus:ring-2 focus:ring-primary placeholder:text-slate-600 resize-none" placeholder="Detalles visibles solo para el staff..." rows="3"></textarea>
+</div>
+</section>
+<!-- Preview Calendar -->
+<section class="space-y-4">
+<label class="block text-sm font-semibold text-slate-400 uppercase tracking-wider text-center">Vista Previa Noviembre</label>
+<div class="bg-card-dark rounded-2xl p-4 border border-border-dark">
+<div class="grid grid-cols-7 gap-1 text-center text-[10px] font-bold text-slate-500 mb-2">
+<span>LU</span><span>MA</span><span>MI</span><span>JU</span><span>VI</span><span>SA</span><span>DO</span>
+</div>
+<div class="grid grid-cols-7 gap-1">
+<!-- Simplified Calendar Mockup -->
+<div class="h-10 flex items-center justify-center text-xs text-slate-600">28</div>
+<div class="h-10 flex items-center justify-center text-xs text-slate-600">29</div>
+<div class="h-10 flex items-center justify-center text-xs text-slate-600">30</div>
+<div class="h-10 flex items-center justify-center text-xs text-slate-600">31</div>
+<div class="h-10 flex items-center justify-center text-xs">1</div>
+<div class="h-10 flex items-center justify-center text-xs">2</div>
+<div class="h-10 flex items-center justify-center text-xs">3</div>
+<div class="h-10 flex items-center justify-center text-xs">4</div>
+<div class="h-10 flex items-center justify-center text-xs">5</div>
+<div class="h-10 flex items-center justify-center text-xs">6</div>
+<div class="h-10 flex items-center justify-center text-xs">7</div>
+<div class="h-10 flex items-center justify-center text-xs">8</div>
+<div class="h-10 flex items-center justify-center text-xs">9</div>
+<div class="h-10 flex items-center justify-center text-xs">10</div>
+<div class="h-10 flex items-center justify-center text-xs">11</div>
+<!-- Blocked Range -->
+<div class="h-10 flex items-center justify-center text-xs blocked-stripes rounded-l-lg text-white font-bold">12</div>
+<div class="h-10 flex items-center justify-center text-xs blocked-stripes text-white font-bold">13</div>
+<div class="h-10 flex items-center justify-center text-xs blocked-stripes rounded-r-lg text-white font-bold">14</div>
+<!-- Continued -->
+<div class="h-10 flex items-center justify-center text-xs">15</div>
+<div class="h-10 flex items-center justify-center text-xs">16</div>
+<div class="h-10 flex items-center justify-center text-xs">17</div>
+<div class="h-10 flex items-center justify-center text-xs">18</div>
+</div>
+</div>
+</section>
+<!-- Recent Blocks -->
+<section class="space-y-4 pb-8">
+<div class="flex items-center justify-between">
+<label class="block text-sm font-semibold text-slate-400 uppercase tracking-wider">Bloqueos Recientes</label>
+<button class="text-primary text-xs font-semibold">Ver todos</button>
+</div>
+<div class="space-y-3">
+<!-- Recent Block Item 1 -->
+<div class="flex items-center gap-4 bg-card-dark p-4 rounded-xl border border-border-dark">
+<div class="w-10 h-10 rounded-lg bg-red-500/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-red-400">handyman</span>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="text-sm font-semibold truncate">Villa Toscana</h4>
+<p class="text-xs text-slate-500 truncate">Mantenimiento • 12 Nov - 14 Nov</p>
+</div>
+<button class="material-symbols-outlined text-slate-500 hover:text-white">more_vert</button>
+</div>
+<!-- Recent Block Item 2 -->
+<div class="flex items-center gap-4 bg-card-dark p-4 rounded-xl border border-border-dark">
+<div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary">lock</span>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="text-sm font-semibold truncate">Salón Principal Ferré</h4>
+<p class="text-xs text-slate-500 truncate">Evento Privado • 20 Nov</p>
+</div>
+<button class="material-symbols-outlined text-slate-500 hover:text-white">more_vert</button>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Bottom Navigation / CTA -->
+<div class="fixed bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-background-dark via-background-dark to-transparent">
+<button class="w-full bg-primary hover:bg-primary/90 text-black font-bold py-4 px-6 rounded-xl flex items-center justify-center gap-3 shadow-[0_0_20px_rgba(161,245,71,0.3)] transition-all active:scale-95">
+<span class="material-symbols-outlined font-bold">lock</span>
+<span>CONFIRMAR BLOQUEO</span>
+</button>
+</div>
+<!-- Bottom Nav Placeholder for iOS Context -->
+<nav class="fixed bottom-0 left-0 right-0 hidden md:flex items-center justify-around bg-card-dark border-t border-border-dark py-3 px-6 safe-area-bottom">
+<a class="flex flex-col items-center gap-1 text-slate-500" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px]">Dashboard</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined">event_busy</span>
+<span class="text-[10px]">Bloqueos</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-500" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px]">Ajustes</span>
+</a>
+</nav>
+</body></html>

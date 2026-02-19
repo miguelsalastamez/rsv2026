@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#BFF549",
+                        "background-dark": "#0D0D0D",
+                        "surface": "#141414",
+                        "surface-accent": "#1C1C1C",
+                        "border-muted": "#262626",
+                    },
+                    fontFamily: {
+                        "sans": ["Inter", "sans-serif"]
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #0D0D0D;
+            -webkit-tap-highlight-color: transparent;
+        }::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0D0D0D;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #262626;
+            border-radius: 10px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-white antialiased">
+<div class="relative mx-auto min-h-screen max-w-md flex flex-col bg-background-dark overflow-x-hidden border-x border-border-muted">
+<header class="sticky top-0 z-40 bg-background-dark/90 backdrop-blur-xl border-b border-border-muted px-4 py-4">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">security</span>
+<h1 class="text-xl font-bold tracking-tight">Logs de Actividad</h1>
+</div>
+<button class="size-8 rounded-full bg-surface-accent flex items-center justify-center text-slate-400">
+<span class="material-symbols-outlined text-sm">notifications</span>
+</button>
+</div>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xl">search</span>
+<input class="w-full bg-surface border-none rounded-xl py-3 pl-11 pr-4 text-sm focus:ring-1 focus:ring-primary/50 placeholder:text-slate-600 transition-all" placeholder="Buscar por acción, folio o IP..." type="text"/>
+</div>
+</header>
+<main class="flex-1 p-4 pb-32">
+<div class="mb-6">
+<div class="flex items-center justify-between mb-3 px-1">
+<h2 class="text-[10px] font-bold text-slate-500 uppercase tracking-[0.15em]">Filtros Avanzados</h2>
+<button class="text-[10px] font-bold text-primary uppercase">Limpiar</button>
+</div>
+<div class="grid grid-cols-2 gap-2 mb-3">
+<div class="relative">
+<select class="w-full bg-surface-accent border-none rounded-lg py-2.5 pl-3 pr-8 text-[12px] appearance-none focus:ring-1 focus:ring-primary/30">
+<option>Usuario: Todos</option>
+<option>Luis M.</option>
+<option>Ana P.</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-slate-500 text-lg pointer-events-none">expand_more</span>
+</div>
+<div class="relative">
+<select class="w-full bg-surface-accent border-none rounded-lg py-2.5 pl-3 pr-8 text-[12px] appearance-none focus:ring-1 focus:ring-primary/30">
+<option>Módulo: CRM</option>
+<option>Finanzas</option>
+<option>Catálogo</option>
+<option>Contratos</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-slate-500 text-lg pointer-events-none">expand_more</span>
+</div>
+</div>
+<div class="flex items-center gap-2 bg-surface border border-border-muted p-3 rounded-xl">
+<span class="material-symbols-outlined text-slate-400 text-xl">calendar_month</span>
+<div class="flex-1">
+<p class="text-[10px] text-slate-500 font-medium">Rango de fechas</p>
+<p class="text-xs font-semibold">20 Oct 2023 - 27 Oct 2023</p>
+</div>
+<span class="material-symbols-outlined text-slate-400 text-lg">chevron_right</span>
+</div>
+</div>
+<div class="space-y-4">
+<div class="flex items-center justify-between px-1">
+<h2 class="text-[10px] font-bold text-slate-500 uppercase tracking-[0.15em]">Historial Reciente</h2>
+<span class="text-[10px] bg-primary/10 text-primary px-2 py-0.5 rounded-full font-bold">1,248 eventos</span>
+</div>
+<div class="bg-surface border border-border-muted rounded-2xl p-4 overflow-hidden relative group active:scale-[0.98] transition-transform">
+<div class="flex justify-between items-start mb-3">
+<div class="flex items-center gap-2">
+<div class="size-9 rounded-full bg-primary/20 flex items-center justify-center border border-primary/30 overflow-hidden">
+<img alt="Avatar" class="size-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYdNeZ1routEaZb8UtlptRMDi7VJqR1wgis_oc_-vGOiIoUSQzlhrGIDe7drNOnWvylMfImM_H-4Se_eL5ebFgylF04fY_WGky3Xq3-wv7M65hG6zszmmhjyWnfKxAcVMCv8hx7hvuCpirs1WPLnymn_5z-NAAvRntYZu9Tpc_gdxH_P36Idku0YDL6zwp0r_kRn94FpzlWb-7GOvtA2yRr5RRL1A0p0wxSe_GP4YoxbNWR-fG2CO3DbnO9cre2MvAq_1htvGVgAM-"/>
+</div>
+<div>
+<h3 class="text-xs font-bold leading-none">Luis M. <span class="text-slate-500 font-medium">(Ventas)</span></h3>
+<p class="text-[10px] text-slate-500 mt-1">25 Oct 2023, 14:32:10</p>
+</div>
+</div>
+<button class="size-8 rounded-lg bg-surface-accent flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-xl">terminal</span>
+</button>
+</div>
+<div class="space-y-2 mb-3">
+<div class="flex items-center gap-2">
+<span class="text-xs font-black text-primary uppercase tracking-tighter">Contrato Generado</span>
+</div>
+<p class="text-[11px] text-slate-400">Cliente: Mariana Sifuentes | Folio: #60329</p>
+</div>
+<div class="flex items-center gap-3 pt-3 border-t border-border-muted text-[10px] text-slate-600 font-mono">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">lan</span>
+                            189.215.XX.XX
+                        </div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">browser_updated</span>
+                            Chrome Desktop
+                        </div>
+</div>
+</div>
+<div class="bg-surface border border-border-muted rounded-2xl p-4 opacity-90">
+<div class="flex justify-between items-start mb-3">
+<div class="flex items-center gap-2">
+<div class="size-9 rounded-full bg-slate-800 flex items-center justify-center border border-white/10 overflow-hidden">
+<img alt="Avatar" class="size-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZtmyhcG9hzuO6mYuUPR-Cv0asSAmXBKPrnhCi2vLxZE9G2iGCmolk68SFR3vuVI29hQGMPFukrPIE5dzBh0iM9thc4HT3Hx_3KF26lW2uh9OoHtL93dQlcOV5Ge70BaMULN1eTxQKKYMR57ADlh-2xCxMA1jheFJG_ykwLgD9oUWz1xJFEHJztPmGStadbbgRvhAzWLuS2FMCY-TjbVwM6HQaymDsuTlk9WeKQlIjITUuaUibCFlPgwXDV7tiukIeBAYES2JXowOE"/>
+</div>
+<div>
+<h3 class="text-xs font-bold leading-none">Ana P. <span class="text-slate-500 font-medium">(Admin)</span></h3>
+<p class="text-[10px] text-slate-500 mt-1">25 Oct 2023, 12:15:45</p>
+</div>
+</div>
+<button class="size-8 rounded-lg bg-surface-accent flex items-center justify-center text-slate-400">
+<span class="material-symbols-outlined text-xl">terminal</span>
+</button>
+</div>
+<div class="space-y-2 mb-3">
+<div class="flex items-center gap-2">
+<span class="text-xs font-black text-primary uppercase tracking-tighter">Edición de Perfil</span>
+</div>
+<p class="text-[11px] text-slate-400">Módulo: Catálogo | Item: Salón 'Los Olivos'</p>
+</div>
+<div class="flex items-center gap-3 pt-3 border-t border-border-muted text-[10px] text-slate-600 font-mono">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">lan</span>
+                            192.168.01.XX
+                        </div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">phone_iphone</span>
+                            Safari iOS
+                        </div>
+</div>
+</div>
+<div class="bg-surface border border-border-muted rounded-2xl p-4 opacity-80">
+<div class="flex justify-between items-start mb-3">
+<div class="flex items-center gap-2">
+<div class="size-9 rounded-full bg-slate-800 flex items-center justify-center border border-white/10 overflow-hidden">
+<img alt="Avatar" class="size-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBabF04XgWtAobGj2cu184-mFjB_8OQzVwb0hEg1nzh-0ov-bY6PXNZ5vNHp2KANTWHT8Ul1Ht8E_FoY58OfxXNrpAOJ0CXP6CY6lNJKQjA0tvMrfJT6cCee4_V21qMlur_830NP_fmvqv67S5UQPwFQ2Y7yECeE_y5R87cw__cZ7fHjoo6H49ulnzPtHvI2U-G4He5AzmIQg2Y9oR7H0TN2ooOdmBC2ZgjGfO--vprUw91hgg0qsnUkTn-apHiN0RewJhEjkG9Kdz1"/>
+</div>
+<div>
+<h3 class="text-xs font-bold leading-none">System <span class="text-slate-500 font-medium">(Core)</span></h3>
+<p class="text-[10px] text-slate-500 mt-1">25 Oct 2023, 10:00:01</p>
+</div>
+</div>
+<button class="size-8 rounded-lg bg-surface-accent flex items-center justify-center text-slate-400">
+<span class="material-symbols-outlined text-xl">terminal</span>
+</button>
+</div>
+<div class="space-y-2 mb-3">
+<div class="flex items-center gap-2">
+<span class="text-xs font-black text-primary uppercase tracking-tighter">Copia de Seguridad</span>
+</div>
+<p class="text-[11px] text-slate-400">Estatus: Exitosa | Almacenamiento: AWS-S3</p>
+</div>
+<div class="flex items-center gap-3 pt-3 border-t border-border-muted text-[10px] text-slate-600 font-mono">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">dns</span>
+                            INTERNAL_SERVER
+                        </div>
+</div>
+</div>
+</div>
+</main>
+<nav class="fixed bottom-0 left-0 right-0 z-50 bg-background-dark/80 backdrop-blur-xl border-t border-border-muted px-6 pb-8 pt-3 flex items-center justify-between max-w-md mx-auto">
+<a class="flex flex-col items-center gap-1 text-slate-500" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] font-medium">Panel</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-500" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="text-[10px] font-medium">Contratos</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary relative" href="#">
+<div class="absolute -top-1.5 size-1.5 bg-primary rounded-full shadow-[0_0_10px_#BFF549]"></div>
+<span class="material-symbols-outlined font-variation-fill">security</span>
+<span class="text-[10px] font-bold">Logs</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-500" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="text-[10px] font-medium">Equipo</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-500" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-medium">Admin</span>
+</a>
+</nav>
+<button class="fixed bottom-24 right-4 z-40 size-14 bg-primary text-background-dark rounded-full shadow-2xl flex items-center justify-center active:scale-95 transition-transform">
+<span class="material-symbols-outlined font-black">filter_list</span>
+</button>
+</div>
+<style>
+        .font-variation-fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+
+</body></html>

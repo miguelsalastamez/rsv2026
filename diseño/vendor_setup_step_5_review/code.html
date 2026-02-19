@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Vendor Setup Step 5 Review - Reservas.Events</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#6dec13",
+                        "background-light": "#f7f8f6",
+                        "background-dark": "#0D0D0D",
+                        "card-dark": "#1A1A1A",
+                        "border-dark": "#2f3928",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: "Plus Jakarta Sans", sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #0D0D0D;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #2f3928;
+            border-radius: 10px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white min-h-screen flex flex-col font-display">
+<!-- Header / Progress Bar -->
+<header class="sticky top-0 z-50 bg-background-dark/80 backdrop-blur-md border-b border-white/5">
+<div class="flex items-center justify-between px-4 py-3">
+<div class="flex items-center gap-3">
+<div class="text-primary">
+<span class="material-symbols-outlined text-3xl">square_foot</span>
+</div>
+<h1 class="text-lg font-bold tracking-tight">Review</h1>
+</div>
+<div class="flex gap-1.5">
+<!-- Steps 1-4 as completed -->
+<div class="flex h-6 w-6 items-center justify-center rounded-full bg-primary/20 text-primary">
+<span class="material-symbols-outlined text-sm font-bold">check</span>
+</div>
+<div class="flex h-6 w-6 items-center justify-center rounded-full bg-primary/20 text-primary">
+<span class="material-symbols-outlined text-sm font-bold">check</span>
+</div>
+<div class="flex h-6 w-6 items-center justify-center rounded-full bg-primary/20 text-primary">
+<span class="material-symbols-outlined text-sm font-bold">check</span>
+</div>
+<div class="flex h-6 w-6 items-center justify-center rounded-full bg-primary/20 text-primary">
+<span class="material-symbols-outlined text-sm font-bold">check</span>
+</div>
+<!-- Step 5 Active -->
+<div class="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-black font-bold text-[10px]">
+                    5
+                </div>
+</div>
+</div>
+</header>
+<main class="flex-1 overflow-y-auto px-4 pb-32">
+<!-- Title Section -->
+<div class="py-6">
+<h2 class="text-2xl font-bold leading-tight">Revisa tu Información</h2>
+<p class="text-slate-400 text-sm mt-1">Asegúrate de que todo esté correcto antes de enviar tu solicitud.</p>
+</div>
+<!-- Section: Perfil -->
+<div class="mb-6 bg-card-dark rounded-xl p-5 relative border border-white/5">
+<div class="flex justify-between items-start mb-4">
+<h3 class="text-primary text-xs font-bold uppercase tracking-wider">Perfil del Vendedor</h3>
+<button class="h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center text-primary hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+</div>
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-4">
+<div class="h-16 w-16 rounded-lg overflow-hidden bg-zinc-800 border border-white/10">
+<img alt="Vendor Logo Preview" class="h-full w-full object-cover" data-alt="Minimalist modern company logo icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVfpaJRIN_Mu_PiYlZLUgpVicYHxpLr_R2Y9n0VkE7a_kITSZeFCRFBZ7GrybLZURHaPiZ9Y9klWFmmRJGwGQ5ui07QWhHe0ia1Y4QqjYLiCwQKgMPewmdHlA0D9DOvmdp0HA-wROMmnCYBP3p3hj2ScZ794U0a_EPwdew4QLkqFrz3rZUBnw-u_Yl3W0VlgiVuP_d94vZnrf2yvwXjqge76V1tjtzOBeqOgcz9ZcV8MQKykYB_SxKOdJ-jflA8qF90pKEaA6vWplZ"/>
+</div>
+<div>
+<p class="text-xs text-slate-500 font-medium uppercase tracking-tighter">Nombre Comercial</p>
+<p class="text-lg font-bold">Elite Events Catering</p>
+</div>
+</div>
+<div class="mt-2">
+<p class="text-xs text-slate-500 font-medium uppercase tracking-tighter mb-1">Biografía</p>
+<div class="p-3 bg-black/30 rounded-lg text-sm leading-relaxed text-slate-300">
+                        Ofrecemos servicios integrales de banquetería y organización de eventos de lujo. Especializados en bodas destino y cenas corporativas con más de 10 años de experiencia.
+                    </div>
+</div>
+</div>
+</div>
+<!-- Section: Servicios -->
+<div class="mb-6 bg-card-dark rounded-xl p-5 relative border border-white/5">
+<div class="flex justify-between items-start mb-4">
+<h3 class="text-primary text-xs font-bold uppercase tracking-wider">Servicios y Categorías</h3>
+<button class="h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center text-primary hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+</div>
+<div class="flex flex-wrap gap-2 mt-2">
+<div class="px-3 py-1.5 rounded-full bg-primary/10 border border-primary/30 text-primary text-xs font-semibold">
+                    Salones
+                </div>
+<div class="px-3 py-1.5 rounded-full bg-primary/10 border border-primary/30 text-primary text-xs font-semibold">
+                    Catering
+                </div>
+<div class="px-3 py-1.5 rounded-full bg-primary/10 border border-primary/30 text-primary text-xs font-semibold">
+                    Mobiliario
+                </div>
+</div>
+<div class="mt-4 flex items-center gap-2 text-sm text-slate-400">
+<span class="material-symbols-outlined text-base">location_on</span>
+<span>Ciudad de México, Naucalpan</span>
+</div>
+</div>
+<!-- Section: Legal & Pagos -->
+<div class="mb-8 bg-card-dark rounded-xl p-5 relative border border-white/5">
+<div class="flex justify-between items-start mb-4">
+<h3 class="text-primary text-xs font-bold uppercase tracking-wider">Información Legal &amp; Pagos</h3>
+<button class="h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center text-primary hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between items-center py-2 border-b border-white/5">
+<span class="text-sm text-slate-400">Banco</span>
+<span class="text-sm font-medium">BBVA México</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-white/5">
+<span class="text-sm text-slate-400">CLABE Interbancaria</span>
+<span class="text-sm font-medium font-mono">**** **** **** 5678</span>
+</div>
+<div class="flex justify-between items-center py-2">
+<span class="text-sm text-slate-400">Tipo de Cuenta</span>
+<span class="text-sm font-medium">Empresarial</span>
+</div>
+</div>
+</div>
+<!-- Confirmation Checkbox -->
+<div class="flex gap-3 mb-10 px-2 items-start">
+<div class="pt-0.5">
+<input class="h-5 w-5 rounded border-white/20 bg-card-dark text-primary focus:ring-primary focus:ring-offset-background-dark" id="certify" type="checkbox"/>
+</div>
+<label class="text-sm text-slate-300 leading-tight" for="certify">
+                Certifico que la información proporcionada es verídica y acepto los términos y condiciones de Reservas.Events.
+            </label>
+</div>
+</main>
+<!-- Footer Action -->
+<footer class="fixed bottom-0 left-0 right-0 p-4 bg-background-dark/90 backdrop-blur-xl border-t border-white/5 safe-area-bottom">
+<button class="w-full bg-primary hover:bg-primary/90 text-black font-extrabold text-base py-4 rounded-xl shadow-[0_0_20px_rgba(109,236,19,0.3)] transition-all active:scale-[0.98]">
+            ENVIAR PARA APROBACIÓN
+        </button>
+</footer>
+<!-- Bottom Navigation Bar (Context Reference) -->
+<div class="fixed bottom-0 hidden">
+<!-- Kept for structure but usually hidden behind the main action footer on iOS setup screens -->
+</div>
+</body></html>

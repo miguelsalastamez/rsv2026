@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Roles &amp; Permissions - Reservas.Events</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#bef547",
+                        "background-light": "#f7f8f5",
+                        "background-dark": "#0d0d0d",
+                        "surface-dark": "#1a1a1a",
+                        "border-dark": "#262626"
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .neo-shadow {
+            box-shadow: 0 0 15px rgba(191, 245, 71, 0.15);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white antialiased font-display">
+<!-- Mobile Container -->
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden max-w-md mx-auto border-x border-border-dark shadow-2xl">
+<!-- Header -->
+<header class="sticky top-0 z-30 bg-background-dark/80 backdrop-blur-md border-b border-border-dark">
+<div class="flex items-center p-4 justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-white cursor-pointer">arrow_back</span>
+<h1 class="text-white text-lg font-bold tracking-tight">Roles &amp; Permissions</h1>
+</div>
+<div class="flex gap-1">
+<button class="p-2 text-white hover:bg-surface-dark rounded-lg">
+<span class="material-symbols-outlined">content_copy</span>
+</button>
+<button class="p-2 text-white hover:bg-surface-dark rounded-lg">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Role Horizontal Selector -->
+<div class="flex overflow-x-auto gap-3 px-4 pb-4 custom-scrollbar">
+<button class="flex-none px-4 py-2 rounded-full text-xs font-bold border border-border-dark bg-surface-dark text-slate-400">Super Admin</button>
+<button class="flex-none px-4 py-2 rounded-full text-xs font-bold border-2 border-primary bg-primary/10 text-primary neo-shadow">Sales Team</button>
+<button class="flex-none px-4 py-2 rounded-full text-xs font-bold border border-border-dark bg-surface-dark text-slate-400">Store Manager</button>
+<button class="flex-none px-4 py-2 rounded-full text-xs font-bold border border-border-dark bg-surface-dark text-slate-400">Finance</button>
+</div>
+<!-- Segmented Control (Tabs) -->
+<div class="flex border-b border-border-dark px-4 bg-background-dark">
+<button class="flex-1 py-3 text-sm font-bold border-b-2 border-primary text-white">Permissions</button>
+<button class="flex-1 py-3 text-sm font-bold border-b-2 border-transparent text-slate-500">Staff Assigned</button>
+</div>
+</header>
+<!-- Main Content (Permission Matrix) -->
+<main class="flex-1 overflow-y-auto pb-32">
+<div class="p-4 space-y-6">
+<!-- Category: CRM Access -->
+<section>
+<div class="flex items-center justify-between mb-3">
+<h2 class="text-xs font-bold tracking-widest text-slate-500 uppercase">CRM Access</h2>
+<span class="material-symbols-outlined text-slate-600 text-sm">expand_more</span>
+</div>
+<div class="space-y-3">
+<div class="flex items-center justify-between p-4 bg-surface-dark rounded-xl border border-border-dark">
+<div>
+<p class="text-sm font-semibold text-white">View Private Client Data</p>
+<p class="text-xs text-slate-500">Access full PII including emails &amp; phones</p>
+</div>
+<div class="relative inline-flex items-center cursor-pointer">
+<div class="w-11 h-6 bg-primary rounded-full neo-shadow"></div>
+<div class="absolute left-1 top-1 bg-background-dark w-4 h-4 rounded-full transition-transform translate-x-5"></div>
+</div>
+</div>
+<div class="flex items-center justify-between p-4 bg-surface-dark rounded-xl border border-border-dark">
+<div>
+<p class="text-sm font-semibold text-white">Edit Contact Info</p>
+<p class="text-xs text-slate-500">Modify registered guest profiles</p>
+</div>
+<div class="relative inline-flex items-center cursor-pointer">
+<div class="w-11 h-6 bg-primary rounded-full neo-shadow"></div>
+<div class="absolute left-1 top-1 bg-background-dark w-4 h-4 rounded-full transition-transform translate-x-5"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Category: Contracting -->
+<section>
+<div class="flex items-center justify-between mb-3">
+<h2 class="text-xs font-bold tracking-widest text-slate-500 uppercase">Contracting</h2>
+<span class="material-symbols-outlined text-slate-600 text-sm">expand_more</span>
+</div>
+<div class="space-y-3">
+<div class="flex items-center justify-between p-4 bg-surface-dark rounded-xl border border-border-dark">
+<div>
+<p class="text-sm font-semibold text-white">Generate Contracts</p>
+<p class="text-xs text-slate-500">Create legal PDFs for venue rentals</p>
+</div>
+<div class="relative inline-flex items-center cursor-pointer">
+<div class="w-11 h-6 bg-primary rounded-full neo-shadow"></div>
+<div class="absolute left-1 top-1 bg-background-dark w-4 h-4 rounded-full transition-transform translate-x-5"></div>
+</div>
+</div>
+<div class="flex items-center justify-between p-4 bg-surface-dark rounded-xl border border-border-dark">
+<div class="flex items-center gap-2">
+<p class="text-sm font-semibold text-white">Sign on Behalf</p>
+<span class="material-symbols-outlined text-amber-500 text-xs">shield_with_heart</span>
+</div>
+<div class="relative inline-flex items-center cursor-pointer">
+<div class="w-11 h-6 bg-slate-700 rounded-full"></div>
+<div class="absolute left-1 top-1 bg-slate-400 w-4 h-4 rounded-full transition-transform"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Category: Payments -->
+<section>
+<div class="flex items-center justify-between mb-3">
+<h2 class="text-xs font-bold tracking-widest text-slate-500 uppercase">Payments</h2>
+<span class="material-symbols-outlined text-slate-600 text-sm">expand_more</span>
+</div>
+<div class="space-y-3">
+<div class="flex items-center justify-between p-4 bg-surface-dark/50 rounded-xl border border-red-900/30">
+<div>
+<div class="flex items-center gap-2">
+<p class="text-sm font-semibold text-red-400">Refund Payments</p>
+<span class="material-symbols-outlined text-red-500 text-xs">lock</span>
+</div>
+<p class="text-xs text-slate-500">Trigger direct bank-to-bank reversals</p>
+</div>
+<div class="relative inline-flex items-center cursor-pointer">
+<div class="w-11 h-6 bg-slate-700 rounded-full"></div>
+<div class="absolute left-1 top-1 bg-slate-400 w-4 h-4 rounded-full transition-transform"></div>
+</div>
+</div>
+<div class="flex items-center justify-between p-4 bg-surface-dark rounded-xl border border-border-dark">
+<div>
+<p class="text-sm font-semibold text-white">View Transaction Logs</p>
+<p class="text-xs text-slate-500">Access full audit history of payments</p>
+</div>
+<div class="relative inline-flex items-center cursor-pointer">
+<div class="w-11 h-6 bg-primary rounded-full neo-shadow"></div>
+<div class="absolute left-1 top-1 bg-background-dark w-4 h-4 rounded-full transition-transform translate-x-5"></div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Fixed Bottom Action Bar -->
+<div class="fixed bottom-0 left-0 right-0 max-w-md mx-auto p-4 bg-background-dark/95 backdrop-blur-lg border-t border-border-dark z-40">
+<button class="w-full h-14 bg-primary text-background-dark font-black text-sm tracking-widest rounded-xl flex items-center justify-center gap-2 neo-shadow active:scale-[0.98] transition-transform">
+                SAVE CHANGES
+                <span class="material-symbols-outlined text-[20px]">check_circle</span>
+</button>
+</div>
+<!-- Bottom Navigation (Template Component Style) -->
+<nav class="fixed bottom-0 left-0 right-0 max-w-md mx-auto hidden"> <!-- Hidden for now to focus on the Roles screen actions -->
+<div class="flex gap-2 border-t border-border-dark bg-surface-dark px-4 pb-3 pt-2">
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<p class="text-[10px] font-medium">Dashboard</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<p class="text-[10px] font-medium">Bookings</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-primary" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">verified_user</span>
+<p class="text-[10px] font-medium">Roles</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">settings</span>
+<p class="text-[10px] font-medium">Settings</p>
+</a>
+</div>
+</nav>
+</div>
+</body></html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#bef547",
+                        "background-light": "#f7f8f5",
+                        "background-dark": "#0D0D0D",
+                        "surface-dark": "#181818",
+                        "border-dark": "#262626",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .custom-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white min-h-screen flex flex-col">
+<!-- Header & Navigation -->
+<header class="sticky top-0 z-20 bg-background-dark/80 backdrop-blur-md border-b border-border-dark px-4 py-4">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-3xl">confirmation_number</span>
+<h1 class="text-xl font-bold tracking-tight">Reservas.Events</h1>
+</div>
+<button class="relative p-2 text-slate-400">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 flex h-2 w-2 rounded-full bg-primary"></span>
+</button>
+</div>
+<!-- Search Bar -->
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xl group-focus-within:text-primary transition-colors">search</span>
+<input class="w-full bg-surface-dark border-none rounded-xl pl-11 pr-4 py-3 text-sm focus:ring-1 focus:ring-primary/50 placeholder:text-slate-600 transition-all" placeholder="Buscar en ayuda..." type="text"/>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 overflow-y-auto px-4 pb-32">
+<!-- Categories Scroller -->
+<div class="flex gap-2 overflow-x-auto py-4 custom-scrollbar">
+<button class="shrink-0 px-4 py-2 bg-primary text-black text-sm font-semibold rounded-full">Todo</button>
+<button class="shrink-0 px-4 py-2 bg-surface-dark text-slate-300 text-sm font-medium rounded-full border border-border-dark hover:border-primary/30 transition-colors">Pagos</button>
+<button class="shrink-0 px-4 py-2 bg-surface-dark text-slate-300 text-sm font-medium rounded-full border border-border-dark hover:border-primary/30 transition-colors">Reservaciones</button>
+<button class="shrink-0 px-4 py-2 bg-surface-dark text-slate-300 text-sm font-medium rounded-full border border-border-dark hover:border-primary/30 transition-colors">Mi Cuenta</button>
+<button class="shrink-0 px-4 py-2 bg-surface-dark text-slate-300 text-sm font-medium rounded-full border border-border-dark hover:border-primary/30 transition-colors">Contratos</button>
+</div>
+<!-- Support Header -->
+<div class="flex items-center justify-between py-6">
+<div>
+<h2 class="text-2xl font-bold">Centro de Soporte</h2>
+<p class="text-slate-500 text-sm mt-1">Estamos aquí para ayudarte</p>
+</div>
+<button class="bg-primary hover:bg-primary/90 text-black px-4 py-2.5 rounded-lg text-xs font-black tracking-widest flex items-center gap-2 transition-transform active:scale-95 uppercase">
+<span class="material-symbols-outlined text-sm">add</span>
+                Nuevo Ticket
+            </button>
+</div>
+<!-- Active Tickets -->
+<section class="mb-8">
+<h3 class="text-sm font-bold uppercase tracking-widest text-slate-500 mb-4">Tickets Activos</h3>
+<div class="space-y-3">
+<!-- Ticket 1 -->
+<div class="bg-surface-dark border border-border-dark rounded-xl p-4 flex items-center justify-between group hover:border-primary/20 transition-all">
+<div class="flex items-center gap-4">
+<div class="size-10 rounded-lg bg-yellow-500/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-yellow-500">contract</span>
+</div>
+<div>
+<p class="font-semibold text-sm">Error en firma de contrato</p>
+<p class="text-xs text-slate-500 mt-0.5">ID: #RE-4921 • Actualizado hoy</p>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded text-[10px] font-bold uppercase tracking-wider bg-yellow-500/10 text-yellow-500 border border-yellow-500/20">
+                        En Revisión
+                    </span>
+</div>
+<!-- Ticket 2 -->
+<div class="bg-surface-dark border border-border-dark rounded-xl p-4 flex items-center justify-between group hover:border-primary/20 transition-all">
+<div class="flex items-center gap-4">
+<div class="size-10 rounded-lg bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">event_seat</span>
+</div>
+<div>
+<p class="font-semibold text-sm">Duda sobre mobiliario</p>
+<p class="text-xs text-slate-500 mt-0.5">ID: #RE-3850 • Resuelto ayer</p>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded text-[10px] font-bold uppercase tracking-wider bg-primary/10 text-primary border border-primary/20">
+                        Resuelto
+                    </span>
+</div>
+</div>
+</section>
+<!-- FAQ Grid -->
+<section class="mb-8">
+<h3 class="text-sm font-bold uppercase tracking-widest text-slate-500 mb-4">Preguntas Frecuentes</h3>
+<div class="grid grid-cols-2 gap-3">
+<div class="bg-surface-dark p-4 rounded-xl border border-border-dark hover:border-primary/20 transition-all cursor-pointer">
+<span class="material-symbols-outlined text-primary mb-3">cancel</span>
+<p class="text-sm font-medium leading-snug">¿Cómo cancelo una reserva?</p>
+</div>
+<div class="bg-surface-dark p-4 rounded-xl border border-border-dark hover:border-primary/20 transition-all cursor-pointer">
+<span class="material-symbols-outlined text-primary mb-3">payments</span>
+<p class="text-sm font-medium leading-snug">Métodos de pago aceptados</p>
+</div>
+<div class="bg-surface-dark p-4 rounded-xl border border-border-dark hover:border-primary/20 transition-all cursor-pointer">
+<span class="material-symbols-outlined text-primary mb-3">security</span>
+<p class="text-sm font-medium leading-snug">Seguridad de mis datos</p>
+</div>
+<div class="bg-surface-dark p-4 rounded-xl border border-border-dark hover:border-primary/20 transition-all cursor-pointer">
+<span class="material-symbols-outlined text-primary mb-3">edit_document</span>
+<p class="text-sm font-medium leading-snug">Modificar contrato firmado</p>
+</div>
+</div>
+</section>
+<!-- Help Banner Image -->
+<div class="w-full h-40 rounded-2xl overflow-hidden relative mb-8">
+<div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent z-10"></div>
+<img class="w-full h-full object-cover grayscale opacity-40" data-alt="Abstract support team background in dark theme" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCn9aXgCm9guBFQ8PBzPUnAx5LiyXx10iuKMikgPETnRUQkqBdFf0qcn05qDP30qn7Y-AhKGjqek1B56BE3pANwSswnMnD67jLBoFL3K4rE6HFDSmt65ksXVzPwV7hbNOV-prGFDndSnFAUkk15dZojC-_aqdO8C5nSTRWGVw_8QEzAq6jEWV94Bfihp3QddSZNqCwf2WnbD0hPBLTAsCY9n6p4Wr6Uyx5sgdXPDJgTEPlfWRNxfH78X7dXF1MySmie9YmxgTv9PT-N"/>
+<div class="absolute bottom-4 left-4 z-20">
+<p class="text-white font-bold text-lg">¿No encuentras lo que buscas?</p>
+<p class="text-slate-300 text-xs">Nuestro equipo está disponible 24/7</p>
+</div>
+</div>
+</main>
+<!-- Sticky Contact Actions & Bottom Nav -->
+<div class="fixed bottom-0 left-0 right-0 z-30">
+<!-- Contact Bar -->
+<div class="bg-surface-dark/95 backdrop-blur-xl border-t border-border-dark px-4 py-3 flex gap-3 shadow-[0_-10px_30px_rgba(0,0,0,0.5)]">
+<button class="flex-1 bg-primary/10 border border-primary/20 text-primary py-3 rounded-xl flex items-center justify-center gap-2 text-sm font-bold transition-transform active:scale-95">
+<span class="material-symbols-outlined text-xl">forum</span>
+                Chat en vivo
+            </button>
+<button class="flex-1 bg-surface-dark border border-border-dark text-white py-3 rounded-xl flex items-center justify-center gap-2 text-sm font-bold transition-transform active:scale-95">
+<span class="material-symbols-outlined text-xl text-primary">call</span>
+                Llamar
+            </button>
+</div>
+<!-- Bottom Tab Bar -->
+<nav class="bg-background-dark border-t border-border-dark flex justify-around items-center px-4 pb-6 pt-2">
+<a class="flex flex-col items-center gap-1 text-slate-500" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-medium">Inicio</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-500" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="text-[10px] font-medium">Eventos</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-500" href="#">
+<span class="material-symbols-outlined">confirmation_number</span>
+<span class="text-[10px] font-medium">Tickets</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined fill-[1]">support_agent</span>
+<span class="text-[10px] font-medium">Soporte</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-500" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-medium">Perfil</span>
+</a>
+</nav>
+</div>
+</body></html>

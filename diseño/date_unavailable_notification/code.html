@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#bbf547",
+                        "background-light": "#f7f8f5",
+                        "background-dark": "#0D0D0D",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-effect {
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+        .glow-primary {
+            box-shadow: 0 0 20px rgba(187, 245, 71, 0.3);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-white overflow-hidden">
+<!-- Background Context (Simulated Calendar behind overlay) -->
+<div class="relative min-h-screen w-full flex flex-col p-6 opacity-40">
+<div class="flex items-center justify-between mb-8">
+<span class="material-symbols-outlined text-white">arrow_back_ios</span>
+<h1 class="text-xl font-bold">Diciembre 2023</h1>
+<span class="material-symbols-outlined text-white">calendar_month</span>
+</div>
+<div class="grid grid-cols-7 gap-4 text-center text-sm font-medium mb-4">
+<div class="text-white/40">D</div>
+<div class="text-white/40">L</div>
+<div class="text-white/40">M</div>
+<div class="text-white/40">M</div>
+<div class="text-white/40">J</div>
+<div class="text-white/40">V</div>
+<div class="text-white/40">S</div>
+</div>
+<div class="grid grid-cols-7 gap-y-6 text-center">
+<!-- Simulated grid of dates -->
+<div class="py-2">1</div><div class="py-2">2</div><div class="py-2">3</div><div class="py-2">4</div><div class="py-2">5</div><div class="py-2">6</div><div class="py-2">7</div>
+<div class="py-2">8</div><div class="py-2">9</div><div class="py-2">10</div><div class="py-2">11</div><div class="py-2">12</div><div class="py-2">13</div><div class="py-2">14</div>
+<div class="py-2 bg-primary/20 rounded-full border border-primary/50 text-primary">15</div><div class="py-2">16</div><div class="py-2">17</div><div class="py-2">18</div><div class="py-2">19</div><div class="py-2">20</div><div class="py-2">21</div>
+</div>
+</div>
+<!-- Main Overlay Container -->
+<div class="fixed inset-0 z-50 flex flex-col justify-end items-center bg-black/60 glass-effect">
+<!-- Modal Bottom Sheet -->
+<div class="w-full max-w-md bg-[#161616] rounded-t-xl overflow-hidden animate-slide-up border-t border-white/10">
+<!-- Handle -->
+<div class="flex h-6 w-full items-center justify-center">
+<div class="h-1.5 w-12 rounded-full bg-white/20"></div>
+</div>
+<div class="px-6 pt-4 pb-10">
+<!-- Icon and Title -->
+<div class="flex flex-col items-center mb-6">
+<div class="h-16 w-16 bg-primary/10 rounded-full flex items-center justify-center mb-4 glow-primary border border-primary/20">
+<span class="material-symbols-outlined text-primary text-4xl leading-none">event_busy</span>
+</div>
+<h2 class="text-2xl font-bold text-white text-center">Fecha no disponible</h2>
+<p class="text-white/60 text-center mt-3 text-base leading-relaxed">
+                        Lo sentimos, la fecha seleccionada <span class="text-white font-medium">(15 de Diciembre)</span> ya se encuentra reservada o bloqueada para mantenimiento.
+                    </p>
+</div>
+<!-- Suggestions Section -->
+<div class="space-y-4 mb-8">
+<p class="text-white/80 text-sm font-medium">Te recomendamos explorar los días cercanos con disponibilidad:</p>
+<div class="flex gap-3 overflow-x-auto no-scrollbar pb-2">
+<!-- Date Option 1 -->
+<button class="flex-shrink-0 flex flex-col items-center justify-center w-24 h-24 rounded-lg bg-[#222] border border-white/5 active:bg-white/10 transition-colors">
+<span class="text-xs text-white/40 uppercase font-bold tracking-wider">Dic</span>
+<span class="text-2xl font-bold text-white">14</span>
+<span class="text-[10px] text-primary font-bold mt-1 px-2 py-0.5 bg-primary/10 rounded-full">DISPONIBLE</span>
+</button>
+<!-- Date Option 2 -->
+<button class="flex-shrink-0 flex flex-col items-center justify-center w-24 h-24 rounded-lg bg-[#222] border border-white/5 active:bg-white/10 transition-colors">
+<span class="text-xs text-white/40 uppercase font-bold tracking-wider">Dic</span>
+<span class="text-2xl font-bold text-white">16</span>
+<span class="text-[10px] text-primary font-bold mt-1 px-2 py-0.5 bg-primary/10 rounded-full">DISPONIBLE</span>
+</button>
+<!-- Date Option 3 -->
+<button class="flex-shrink-0 flex flex-col items-center justify-center w-24 h-24 rounded-lg bg-[#222] border border-white/5 active:bg-white/10 transition-colors">
+<span class="text-xs text-white/40 uppercase font-bold tracking-wider">Dic</span>
+<span class="text-2xl font-bold text-white">21</span>
+<span class="text-[10px] text-primary font-bold mt-1 px-2 py-0.5 bg-primary/10 rounded-full">DISPONIBLE</span>
+</button>
+<!-- Date Option 4 -->
+<button class="flex-shrink-0 flex flex-col items-center justify-center w-24 h-24 rounded-lg bg-[#222] border border-white/5 active:bg-white/10 transition-colors">
+<span class="text-xs text-white/40 uppercase font-bold tracking-wider">Dic</span>
+<span class="text-2xl font-bold text-white">22</span>
+<span class="text-[10px] text-primary font-bold mt-1 px-2 py-0.5 bg-primary/10 rounded-full">DISPONIBLE</span>
+</button>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-col gap-3">
+<button class="w-full h-14 bg-primary text-black font-bold rounded-lg flex items-center justify-center gap-2 active:scale-95 transition-transform">
+<span class="material-symbols-outlined">search</span>
+                        BUSCAR OTRA FECHA
+                    </button>
+<button class="w-full h-14 bg-transparent border-2 border-primary text-primary font-bold rounded-lg flex items-center justify-center gap-2 active:scale-95 transition-transform">
+<svg class="w-5 h-5 fill-current" viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
+<path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-5.5-2.8-23.2-8.5-44.2-27.1-16.4-14.6-27.4-32.7-30.6-38.2-3.2-5.6-.3-8.6 2.5-11.3 2.5-2.5 5.6-6.5 8.3-9.7 2.8-3.3 3.7-5.7 5.5-9.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 13.3 5.7 23.6 9.2 31.7 11.7 13.3 4.2 25.4 3.6 35 2.2 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"></path>
+</svg>
+                        HABLAR CON UN ASESOR
+                    </button>
+</div>
+<!-- Footer spacing for iOS safe area -->
+<div class="h-4"></div>
+</div>
+</div>
+</div>
+</body></html>

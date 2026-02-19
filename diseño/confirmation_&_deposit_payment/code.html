@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Confirmación y Pago - Reservas.Events</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#bbf547",
+                        "background-light": "#f7f8f5",
+                        "background-dark": "#0D0D0D",
+                        "surface": "#181818",
+                        "border-dark": "#2a2a2a"
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .ios-blur {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        input:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(187, 245, 71, 0.2);
+        }
+        .neon-glow {
+            text-shadow: 0 0 10px rgba(187, 245, 71, 0.4);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-white min-h-screen flex flex-col font-display">
+<!-- Header Navigation -->
+<header class="sticky top-0 z-50 bg-background-dark/80 ios-blur border-b border-border-dark px-4 py-4 flex items-center justify-between">
+<button class="flex items-center justify-center size-10 rounded-full hover:bg-surface transition-colors">
+<span class="material-symbols-outlined text-white">chevron_left</span>
+</button>
+<h1 class="text-sm font-semibold tracking-tight uppercase text-white/60">Confirmación y Pago</h1>
+<button class="flex items-center justify-center size-10 rounded-full hover:bg-surface transition-colors">
+<span class="material-symbols-outlined text-white">more_horiz</span>
+</button>
+</header>
+<main class="flex-1 overflow-y-auto px-5 pb-32">
+<!-- Success Animation/Icon Section -->
+<section class="py-10 flex flex-col items-center text-center">
+<div class="size-20 rounded-full bg-primary/20 flex items-center justify-center mb-6 relative">
+<div class="absolute inset-0 rounded-full border-2 border-primary animate-pulse opacity-20"></div>
+<span class="material-symbols-outlined text-primary text-5xl font-bold">check_circle</span>
+</div>
+<h2 class="text-2xl font-extrabold leading-tight mb-2">¡Contrato Firmado<br/>Exitosamente!</h2>
+<div class="bg-surface px-3 py-1 rounded-full border border-border-dark">
+<p class="text-xs font-mono text-primary uppercase tracking-widest">Folio: #60329</p>
+</div>
+</section>
+<!-- Event Summary Card -->
+<section class="mb-8">
+<div class="bg-surface rounded-xl p-5 border border-border-dark relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -mr-16 -mt-16 blur-3xl"></div>
+<div class="flex items-start gap-4 mb-4">
+<div class="size-12 rounded-lg bg-background-dark border border-border-dark flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-white/60">event</span>
+</div>
+<div>
+<h3 class="text-sm text-white/50 font-medium mb-1 uppercase tracking-tighter">Detalles del Evento</h3>
+<p class="text-lg font-bold">Posada Navideña G&amp;G</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 border-t border-border-dark pt-4">
+<div>
+<p class="text-[10px] text-white/40 uppercase font-bold tracking-wider mb-1">Fecha</p>
+<p class="text-sm font-semibold">15 Dic, 2024</p>
+</div>
+<div>
+<p class="text-[10px] text-white/40 uppercase font-bold tracking-wider mb-1">Ubicación</p>
+<p class="text-sm font-semibold">Salón Aranjuez</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Payment Amount Highlight -->
+<section class="mb-8">
+<div class="flex flex-col items-center justify-center p-6 bg-primary/5 rounded-xl border border-primary/20">
+<p class="text-xs font-bold text-primary uppercase tracking-[0.2em] mb-2">Pago de Anticipo Requerido</p>
+<div class="flex items-baseline gap-2">
+<span class="text-4xl font-black text-primary neon-glow">$20,000.00</span>
+<span class="text-sm font-bold text-primary/70">MXN</span>
+</div>
+</div>
+</section>
+<!-- Payment Methods Selector -->
+<section class="mb-8">
+<h3 class="text-sm font-bold text-white/60 uppercase tracking-widest mb-4 px-1">Método de Pago</h3>
+<div class="flex flex-col gap-3">
+<!-- Method Active -->
+<label class="flex items-center justify-between p-4 rounded-xl border-2 border-primary bg-primary/10 cursor-pointer transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">credit_card</span>
+<span class="text-sm font-bold">Tarjeta Crédito / Débito</span>
+</div>
+<div class="size-5 rounded-full border-4 border-primary bg-background-dark"></div>
+<input checked="" class="hidden" name="payment_method" type="radio"/>
+</label>
+<!-- Method Inactive -->
+<label class="flex items-center justify-between p-4 rounded-xl border border-border-dark bg-surface hover:border-white/20 cursor-pointer transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-white/60">account_balance</span>
+<div class="flex flex-col">
+<span class="text-sm font-semibold text-white/80">Transferencia SPEI</span>
+<span class="text-[10px] text-white/40">Banorte • CLABE: 0721...3928</span>
+</div>
+</div>
+<div class="size-5 rounded-full border border-border-dark"></div>
+<input class="hidden" name="payment_method" type="radio"/>
+</label>
+<!-- Method Inactive -->
+<label class="flex items-center justify-between p-4 rounded-xl border border-border-dark bg-surface hover:border-white/20 cursor-pointer transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-white/60">contactless</span>
+<span class="text-sm font-semibold text-white/80">Apple Pay / Google Pay</span>
+</div>
+<div class="size-5 rounded-full border border-border-dark"></div>
+<input class="hidden" name="payment_method" type="radio"/>
+</label>
+</div>
+</section>
+<!-- Credit Card Form -->
+<section class="mb-8">
+<div class="bg-surface rounded-2xl p-6 border border-border-dark">
+<div class="space-y-5">
+<div class="space-y-1.5">
+<label class="text-[10px] uppercase font-bold text-white/40 tracking-widest ml-1">Titular de la Tarjeta</label>
+<input class="w-full bg-background-dark border-border-dark rounded-lg text-sm px-4 py-3 placeholder:text-white/20 focus:border-primary transition-colors" placeholder="Nombre completo" type="text"/>
+</div>
+<div class="space-y-1.5">
+<label class="text-[10px] uppercase font-bold text-white/40 tracking-widest ml-1">Número de Tarjeta</label>
+<div class="relative">
+<input class="w-full bg-background-dark border-border-dark rounded-lg text-sm px-4 py-3 placeholder:text-white/20 focus:border-primary transition-colors pr-12" placeholder="0000 0000 0000 0000" type="text"/>
+<div class="absolute right-3 top-1/2 -translate-y-1/2 flex gap-1">
+<div class="w-8 h-5 bg-white/10 rounded flex items-center justify-center">
+<span class="text-[8px] font-bold">VISA</span>
+</div>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-1.5">
+<label class="text-[10px] uppercase font-bold text-white/40 tracking-widest ml-1">Vencimiento</label>
+<input class="w-full bg-background-dark border-border-dark rounded-lg text-sm px-4 py-3 placeholder:text-white/20 focus:border-primary transition-colors" placeholder="MM/YY" type="text"/>
+</div>
+<div class="space-y-1.5">
+<label class="text-[10px] uppercase font-bold text-white/40 tracking-widest ml-1">CVC / CVV</label>
+<input class="w-full bg-background-dark border-border-dark rounded-lg text-sm px-4 py-3 placeholder:text-white/20 focus:border-primary transition-colors" placeholder="•••" type="password"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer Trust & Help -->
+<footer class="flex flex-col items-center gap-6 py-6">
+<div class="flex items-center gap-4 opacity-30 grayscale contrast-125">
+<div class="flex items-center gap-1 border border-white px-2 py-0.5 rounded">
+<span class="material-symbols-outlined text-[10px]">lock</span>
+<span class="text-[10px] font-bold">SSL SECURE</span>
+</div>
+<div class="flex items-center gap-1 border border-white px-2 py-0.5 rounded">
+<span class="text-[10px] font-bold">PCI COMPLIANT</span>
+</div>
+</div>
+<a class="flex items-center gap-2 text-primary/60 hover:text-primary transition-colors text-sm font-medium" href="#">
+<span class="material-symbols-outlined text-lg">forum</span>
+                ¿Necesitas ayuda? Solicitar Soporte
+            </a>
+<p class="text-[10px] text-white/20 text-center uppercase tracking-tighter">
+                Al pagar, aceptas nuestros términos de servicio y políticas de cancelación.
+            </p>
+</footer>
+</main>
+<!-- Bottom Sticky CTA -->
+<div class="fixed bottom-0 left-0 right-0 p-5 bg-gradient-to-t from-background-dark via-background-dark to-transparent pt-10 pointer-events-none">
+<div class="pointer-events-auto max-w-lg mx-auto">
+<button class="w-full bg-primary hover:bg-primary/90 text-background-dark font-black text-base py-4 rounded-xl flex items-center justify-center gap-3 transition-transform active:scale-[0.98] shadow-[0_10px_30px_rgba(187,245,71,0.3)]">
+<span class="material-symbols-outlined text-xl">verified_user</span>
+                PAGAR $20,000.00
+            </button>
+<div class="h-6"></div> <!-- Safe Area -->
+</div>
+</div>
+</body></html>

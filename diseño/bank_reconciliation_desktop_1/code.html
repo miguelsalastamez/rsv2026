@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bank Reconciliation - Reservas.Events</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#bef547",
+                        "background-light": "#f7f8f5",
+                        "background-dark": "#0D0D0D",
+                        "card-dark": "#161616",
+                        "border-dark": "#262626"
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-white selection:bg-primary/30 min-h-screen flex flex-col">
+<!-- Header Section -->
+<header class="sticky top-0 z-50 bg-background-dark/80 backdrop-blur-md border-b border-border-dark px-4 py-3">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">account_balance</span>
+<h1 class="text-lg font-bold tracking-tight">Conciliación Bancaria</h1>
+</div>
+<button class="p-2 hover:bg-white/5 rounded-full transition-colors">
+<span class="material-symbols-outlined text-white">upload_file</span>
+</button>
+</div>
+<div class="flex items-center justify-between gap-3">
+<button class="flex-1 flex items-center justify-between bg-card-dark border border-border-dark px-3 py-2 rounded-lg text-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">calendar_month</span>
+<span class="text-gray-300">01 Oct - 31 Oct</span>
+</div>
+<span class="material-symbols-outlined text-gray-500 text-sm">expand_more</span>
+</button>
+<button class="bg-primary/10 border border-primary/20 text-primary px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">sync</span>
+                Importar
+            </button>
+</div>
+</header>
+<!-- Tab Navigation -->
+<nav class="flex border-b border-border-dark bg-background-dark sticky top-[108px] z-40">
+<button class="flex-1 py-3 text-sm font-bold border-b-2 border-primary text-primary">Plataforma</button>
+<button class="flex-1 py-3 text-sm font-bold border-b-2 border-transparent text-gray-500">Banco</button>
+</nav>
+<!-- Main Comparison Area -->
+<main class="flex-1 overflow-hidden flex flex-col">
+<div class="flex-1 overflow-y-auto no-scrollbar pb-40">
+<!-- Platform Records List -->
+<div class="px-4 py-4 space-y-3">
+<!-- Record 1 -->
+<div class="bg-card-dark border border-border-dark p-4 rounded-xl flex justify-between items-center group active:scale-[0.98] transition-all">
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="text-lg font-bold">$14,200.00</span>
+<span class="bg-yellow-500/10 text-yellow-500 text-[10px] uppercase tracking-wider font-bold px-1.5 py-0.5 rounded border border-yellow-500/20">Sin Conciliar</span>
+</div>
+<p class="text-xs text-gray-400">ID: #RE-9921 • 14 Oct, 10:22</p>
+</div>
+<div class="flex items-center gap-3">
+<div class="h-5 w-5 rounded border border-border-dark flex items-center justify-center">
+<div class="h-2.5 w-2.5 rounded-full bg-primary/20"></div>
+</div>
+</div>
+</div>
+<!-- Record 2 -->
+<div class="bg-card-dark border border-primary/40 p-4 rounded-xl flex justify-between items-center group active:scale-[0.98] transition-all relative overflow-hidden">
+<div class="absolute inset-y-0 left-0 w-1 bg-primary"></div>
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="text-lg font-bold">$8,500.00</span>
+<span class="bg-primary text-background-dark text-[10px] uppercase tracking-wider font-bold px-1.5 py-0.5 rounded">Match Sugerido</span>
+</div>
+<p class="text-xs text-gray-400">ID: #RE-9918 • 14 Oct, 09:45</p>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">check_circle</span>
+</div>
+</div>
+<!-- Record 3 -->
+<div class="bg-card-dark border border-border-dark p-4 rounded-xl flex justify-between items-center group active:scale-[0.98] transition-all">
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="text-lg font-bold">$122,000.00</span>
+<span class="bg-yellow-500/10 text-yellow-500 text-[10px] uppercase tracking-wider font-bold px-1.5 py-0.5 rounded border border-yellow-500/20">Sin Conciliar</span>
+</div>
+<p class="text-xs text-gray-400">ID: #RE-9915 • 13 Oct, 18:30</p>
+</div>
+<div class="h-5 w-5 rounded border border-border-dark"></div>
+</div>
+<!-- Record 4 -->
+<div class="bg-card-dark border border-border-dark p-4 rounded-xl flex justify-between items-center group active:scale-[0.98] transition-all">
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="text-lg font-bold">$3,450.00</span>
+<span class="bg-yellow-500/10 text-yellow-500 text-[10px] uppercase tracking-wider font-bold px-1.5 py-0.5 rounded border border-yellow-500/20">Sin Conciliar</span>
+</div>
+<p class="text-xs text-gray-400">ID: #RE-9912 • 13 Oct, 15:10</p>
+</div>
+<div class="h-5 w-5 rounded border border-border-dark"></div>
+</div>
+<!-- Record 5 -->
+<div class="bg-card-dark border border-border-dark p-4 rounded-xl flex justify-between items-center group active:scale-[0.98] transition-all">
+<div class="space-y-1">
+<div class="flex items-center gap-2">
+<span class="text-lg font-bold">$940.00</span>
+<span class="bg-yellow-500/10 text-yellow-500 text-[10px] uppercase tracking-wider font-bold px-1.5 py-0.5 rounded border border-yellow-500/20">Sin Conciliar</span>
+</div>
+<p class="text-xs text-gray-400">ID: #RE-9910 • 12 Oct, 11:45</p>
+</div>
+<div class="h-5 w-5 rounded border border-border-dark"></div>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Emparejar Button -->
+<div class="fixed bottom-36 right-6 z-50">
+<button class="bg-primary text-background-dark h-14 w-14 rounded-full shadow-lg shadow-primary/20 flex items-center justify-center active:scale-95 transition-transform">
+<span class="material-symbols-outlined font-bold text-2xl">auto_fix_high</span>
+</button>
+<span class="absolute -top-1 -right-1 bg-white text-background-dark text-[10px] font-bold h-5 w-5 rounded-full flex items-center justify-center border-2 border-background-dark">4</span>
+</div>
+<!-- Summary Sidebar / Bottom Sheet -->
+<section class="fixed bottom-0 left-0 right-0 z-50 bg-card-dark border-t border-border-dark rounded-t-xl px-4 pt-4 pb-8 shadow-2xl">
+<div class="w-12 h-1 bg-border-dark rounded-full mx-auto mb-4"></div>
+<div class="grid grid-cols-2 gap-4 mb-4">
+<div class="space-y-1">
+<p class="text-[10px] text-gray-500 uppercase font-bold tracking-wider">Plataforma</p>
+<p class="text-sm font-bold">$1,240,000</p>
+</div>
+<div class="space-y-1">
+<p class="text-[10px] text-gray-500 uppercase font-bold tracking-wider">Banco</p>
+<p class="text-sm font-bold">$1,238,500</p>
+</div>
+<div class="space-y-1">
+<p class="text-[10px] text-gray-500 uppercase font-bold tracking-wider">Diferencia</p>
+<p class="text-sm font-bold text-red-500">-$1,500</p>
+</div>
+<div class="space-y-1">
+<p class="text-[10px] text-gray-500 uppercase font-bold tracking-wider">Progreso</p>
+<div class="flex items-center gap-2">
+<p class="text-sm font-bold text-primary">98%</p>
+<div class="flex-1 h-1.5 bg-white/10 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[98%]"></div>
+</div>
+</div>
+</div>
+</div>
+<button class="w-full bg-primary hover:bg-primary/90 text-background-dark font-bold py-4 rounded-xl flex items-center justify-center gap-2 transition-colors">
+            Confirmar Conciliación
+            <span class="material-symbols-outlined">verified_user</span>
+</button>
+</section>
+<!-- Bottom Navigation Component Replacement -->
+<div class="fixed bottom-0 w-full z-[60] bg-[#1d2310] border-t border-[#3d4922] hidden">
+<!-- Kept as invisible reference or can be used to replace the custom bottom sheet if needed -->
+</div>
+</body></html>

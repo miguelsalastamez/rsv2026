@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dynamic Quote Generator Night</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#bef547",
+                        "background-light": "#f7f8f5",
+                        "background-dark": "#0D0D0D",
+                        "surface-dark": "#1A1A1A",
+                        "border-dark": "#262626",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .neon-glow {
+            box-shadow: 0 0 15px rgba(190, 245, 71, 0.3);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display">
+<!-- Sidebar / Drawer Emulator (Hidden by default, triggered by menu) -->
+<div class="fixed inset-y-0 left-0 w-16 bg-surface-dark border-r border-border-dark flex flex-col items-center py-6 z-50">
+<div class="size-10 bg-primary rounded-lg flex items-center justify-center mb-8 neon-glow">
+<span class="text-background-dark font-black text-xl">RE</span>
+</div>
+<nav class="flex flex-col gap-6">
+<button class="text-primary p-2 rounded-lg bg-primary/10">
+<span class="material-symbols-outlined">request_quote</span>
+</button>
+<button class="text-slate-400 p-2 hover:text-white transition-colors">
+<span class="material-symbols-outlined">dashboard</span>
+</button>
+<button class="text-slate-400 p-2 hover:text-white transition-colors">
+<span class="material-symbols-outlined">group</span>
+</button>
+<button class="text-slate-400 p-2 hover:text-white transition-colors mt-auto">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</nav>
+</div>
+<!-- Main Content Wrapper -->
+<main class="ml-16 min-h-screen flex flex-col pb-32">
+<!-- Header Section -->
+<header class="p-4 pt-6 bg-background-dark sticky top-0 z-40">
+<div class="flex items-center justify-between mb-4">
+<h1 class="text-xl font-bold tracking-tight">Configuración de Cotización</h1>
+<div class="flex gap-2">
+<button class="p-2 bg-surface-dark rounded-full border border-border-dark text-slate-400">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="size-10 rounded-full bg-primary/20 flex items-center justify-center overflow-hidden border border-primary/30">
+<img alt="Avatar" class="size-full object-cover" data-alt="User profile avatar circle" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZSLkEo7pG4br72amsoZ7iVYgxI_cB4krP5Nb_bxmNsKI75moJfx6-wiG9bxk7sxvACFg1J6WRX2u4-gAqVhQ0VwIp16IQUyyjvLTK2T7-tJ2dWB3XrnQeqndAoH0osOP4gg7CwbnL7QDnFCjqFacwuQggreTURVsuM8D1GShd0Ao2VDpGaoY2YLA2ehDPyo8hR92crwS4dPgbPl5CaNSj0RC8oncSlM30fhRKkOluSHEBswbzKsndQnzEua72K7Mmo80qKGlGEWVH"/>
+</div>
+</div>
+</div>
+<!-- Search Bar -->
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-primary transition-colors">search</span>
+<input class="w-full bg-surface-dark border-border-dark rounded-xl py-3 pl-12 pr-4 text-sm focus:ring-1 focus:ring-primary focus:border-primary placeholder:text-slate-600" placeholder="Buscar paquetes, bebidas o extras..." type="text"/>
+</div>
+<!-- Category Tabs -->
+<div class="flex gap-4 mt-6 border-b border-border-dark overflow-x-auto no-scrollbar">
+<button class="pb-3 text-sm font-semibold border-b-2 border-primary text-primary whitespace-nowrap">Catálogo</button>
+<button class="pb-3 text-sm font-medium text-slate-500 whitespace-nowrap px-2">Vista Previa</button>
+<button class="pb-3 text-sm font-medium text-slate-500 whitespace-nowrap px-2">Historial</button>
+</div>
+</header>
+<!-- Catalog List -->
+<div class="px-4 py-4 space-y-4 flex-1">
+<h2 class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-2">Servicios Disponibles</h2>
+<!-- Item Card: Package -->
+<div class="bg-surface-dark border border-border-dark rounded-xl p-4 flex flex-col gap-3">
+<div class="flex justify-between items-start">
+<div class="flex gap-3">
+<div class="size-12 rounded-lg bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">villa</span>
+</div>
+<div>
+<h3 class="font-bold text-base">Villa Ferré (Paquete)</h3>
+<p class="text-xs text-slate-500">Incluye salón, mobiliario y banquete</p>
+</div>
+</div>
+<span class="text-primary font-bold">$850.00 / pax</span>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-border-dark">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-xs text-slate-400">group</span>
+<span class="text-xs text-slate-400">Multiplicador por invitado</span>
+</div>
+<div class="flex items-center bg-background-dark rounded-lg p-1 border border-border-dark">
+<button class="size-8 flex items-center justify-center text-slate-400"><span class="material-symbols-outlined">remove</span></button>
+<span class="px-4 font-bold text-sm">120</span>
+<button class="size-8 flex items-center justify-center text-primary"><span class="material-symbols-outlined">add</span></button>
+</div>
+</div>
+</div>
+<!-- Item Card: Drink -->
+<div class="bg-surface-dark border border-border-dark rounded-xl p-4 flex flex-col gap-3">
+<div class="flex justify-between items-start">
+<div class="flex gap-3">
+<div class="size-12 rounded-lg bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">liquor</span>
+</div>
+<div>
+<h3 class="font-bold text-base">Buchanan's 12 Años</h3>
+<p class="text-xs text-slate-500">Botella 750ml con mezcladores</p>
+</div>
+</div>
+<span class="text-primary font-bold">$1,850.00</span>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-border-dark">
+<span class="text-xs text-slate-400">Cantidad de botellas</span>
+<div class="flex items-center bg-background-dark rounded-lg p-1 border border-border-dark">
+<button class="size-8 flex items-center justify-center text-slate-400"><span class="material-symbols-outlined">remove</span></button>
+<span class="px-4 font-bold text-sm">12</span>
+<button class="size-8 flex items-center justify-center text-primary"><span class="material-symbols-outlined">add</span></button>
+</div>
+</div>
+</div>
+<!-- Item Card: Extras -->
+<div class="bg-surface-dark border border-border-dark rounded-xl p-4 flex flex-col gap-3">
+<div class="flex justify-between items-start">
+<div class="flex gap-3">
+<div class="size-12 rounded-lg bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">person_celebrate</span>
+</div>
+<div>
+<h3 class="font-bold text-base">Waiters (Staff)</h3>
+<p class="text-xs text-slate-500">Servicio profesional por 6 horas</p>
+</div>
+</div>
+<span class="text-primary font-bold">$450.00</span>
+</div>
+<div class="flex items-center justify-between pt-2 border-t border-border-dark">
+<span class="text-xs text-slate-400">Número de meseros</span>
+<div class="flex items-center bg-background-dark rounded-lg p-1 border border-border-dark">
+<button class="size-8 flex items-center justify-center text-slate-400"><span class="material-symbols-outlined">remove</span></button>
+<span class="px-4 font-bold text-sm">8</span>
+<button class="size-8 flex items-center justify-center text-primary"><span class="material-symbols-outlined">add</span></button>
+</div>
+</div>
+</div>
+<!-- Special Discount Toggle -->
+<div class="bg-primary/5 border border-primary/20 rounded-xl p-4 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">percent</span>
+<span class="font-semibold text-sm">Aplicar Descuento Especial</span>
+</div>
+<!-- Neon Lime Toggle Switch -->
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+<!-- Digital Preview (Collapsible Mini Version) -->
+<div class="px-4 mt-4">
+<div class="bg-white rounded-t-xl p-4 shadow-2xl">
+<div class="flex justify-between items-center mb-4">
+<div class="text-[10px] font-black tracking-tighter text-slate-900 border border-slate-900 px-1">RESERVAS.EVENTS</div>
+<div class="text-[10px] text-slate-500">#COT-2023-0824</div>
+</div>
+<div class="space-y-2 mb-4">
+<div class="flex justify-between text-[10px] text-slate-600 border-b border-slate-100 pb-1">
+<span>Villa Ferré x 120</span>
+<span class="font-bold">$102,000.00</span>
+</div>
+<div class="flex justify-between text-[10px] text-slate-600 border-b border-slate-100 pb-1">
+<span>Botellas Buchanan's x 12</span>
+<span class="font-bold">$22,200.00</span>
+</div>
+<div class="flex justify-between text-[10px] text-slate-600 border-b border-slate-100 pb-1">
+<span>Staff Meseros x 8</span>
+<span class="font-bold">$3,600.00</span>
+</div>
+<div class="flex justify-between text-[10px] text-primary font-bold">
+<span>Descuento Especial (15%)</span>
+<span>-$19,170.00</span>
+</div>
+</div>
+<div class="flex justify-between items-center pt-2 border-t-2 border-dashed border-slate-200">
+<span class="text-xs font-bold text-slate-900">SUBTOTAL ESTIMADO</span>
+<span class="text-sm font-black text-slate-900">$101,300.00</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Sticky Footer -->
+<footer class="fixed bottom-0 left-16 right-0 bg-surface-dark border-t border-border-dark p-4 z-50">
+<div class="max-w-md mx-auto space-y-3">
+<div class="flex justify-between items-center">
+<span class="text-xs text-slate-500 font-bold uppercase tracking-wider">Valor Total</span>
+<span class="text-2xl font-black text-primary">$101,300.00</span>
+</div>
+<button class="w-full bg-primary text-background-dark py-4 rounded-xl font-black text-sm tracking-widest neon-glow flex items-center justify-center gap-2 active:scale-[0.98] transition-transform">
+<span class="material-symbols-outlined">picture_as_pdf</span>
+                GENERAR Y ENVIAR PDF
+            </button>
+</div>
+</footer>
+<!-- Bottom Nav (Mobile standard for secondary navigation) -->
+<div class="fixed bottom-0 left-0 w-16 bg-surface-dark border-r border-border-dark hidden">
+<!-- Sidebar takes its place in this design -->
+</div>
+</body></html>

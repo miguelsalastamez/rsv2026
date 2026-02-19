@@ -1,0 +1,22 @@
+node_modules/
+venv/
+.DS_Store
+build/
+dist/
+.env
+*.log
+*.mov
+*.rar
+*.mp4
+Sis3erOctante*/
+Tercer Octante*/
+plugins reservas/
+demo reservas.mov
+Tercer Octante Representaciones/
+Sis3erOctante archivos de programación/
+*.mov
+*.rar
+*.zip
+*.mp4
+*.exe
+

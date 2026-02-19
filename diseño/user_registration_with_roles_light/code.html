@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>User Registration - Reservas.Events</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#bef547",
+                        "forest-green": "#2d4a1e",
+                        "charcoal": "#1A1A1A",
+                        "background-light": "#FFFFFF",
+                        "background-dark": "#1c2210",
+                        "input-gray": "#F8F8F8",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .selected-role {
+            border: 2px solid transparent;
+            background-image: linear-gradient(#FFFFFF, #FFFFFF), linear-gradient(to right, #bef547, #2d4a1e);
+            background-origin: border-box;
+            background-clip: padding-box, border-box;
+        }
+        .neon-gradient-btn {
+            background: linear-gradient(135deg, #bef547 0%, #a3d93d 100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-charcoal antialiased">
+<!-- Header Navigation -->
+<header class="sticky top-0 z-50 flex items-center justify-between bg-white/80 backdrop-blur-md px-6 py-4 border-b border-gray-100">
+<div class="flex items-center gap-2">
+<div class="bg-gradient-to-br from-primary to-forest-green p-1.5 rounded-lg">
+<span class="material-symbols-outlined text-white text-2xl">confirmation_number</span>
+</div>
+<span class="text-xl font-extrabold tracking-tight text-charcoal">Reservas<span class="text-primary-600">.Events</span></span>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-input-gray text-charcoal hover:bg-gray-200 transition-colors">
+<span class="material-symbols-outlined">dark_mode</span>
+</button>
+</header>
+<main class="max-w-md mx-auto px-6 pb-20">
+<!-- Hero Image Section -->
+<div class="mt-6 relative h-48 w-full overflow-hidden rounded-xl shadow-lg">
+<img alt="Vibrant concert event crowd" class="w-full h-full object-cover" data-alt="People cheering at a brightly lit concert" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBW2GA-OXJ-1UTD950fA-UE7QfiGIo-pOq4FThAh0LcreMFac6DLY4vyJsAnTtMFLxqY-X7M0Z8xdkuxs3MnPr_sELg8m5lz966bbFqqYMu65Z58QxbDQ0kIriGV7nqudM9_oy8w1f5zSueJfifXxRJvM1UX28NZv7Ynlb89glAjC7pSnp-awYhhdHBkOvbn5xrviz-eDjY1E7GBVyf80c4hg4WQWtcPyK6EZ_4u1ywfuTMXFezQtaF252x9148tAcEgYRHLJeqcFDS"/>
+<div class="absolute inset-0 bg-gradient-to-t from-white/60 via-transparent to-transparent"></div>
+</div>
+<!-- Title Section -->
+<div class="mt-8">
+<h1 class="text-3xl font-800 text-charcoal tracking-tight leading-tight">Join Reservas.Events</h1>
+<p class="mt-2 text-gray-500 font-medium">Choose your role to get started with the premium event experience.</p>
+</div>
+<!-- Role Selection -->
+<div class="mt-8 space-y-4">
+<label class="text-sm font-bold uppercase tracking-wider text-gray-400">Select your account type</label>
+<!-- Client Card (Selected) -->
+<div class="selected-role p-5 rounded-xl shadow-sm flex items-center gap-4 cursor-pointer transition-all">
+<div class="bg-primary/20 p-3 rounded-full">
+<span class="material-symbols-outlined text-forest-green">person</span>
+</div>
+<div class="flex-1">
+<h3 class="font-bold text-lg text-charcoal">Client</h3>
+<p class="text-sm text-gray-600">I want to discover and book events.</p>
+</div>
+<span class="material-symbols-outlined text-primary">check_circle</span>
+</div>
+<!-- Vendor Card -->
+<div class="bg-white border-2 border-transparent p-5 rounded-xl shadow-sm flex items-center gap-4 cursor-pointer hover:border-gray-200 transition-all">
+<div class="bg-gray-100 p-3 rounded-full">
+<span class="material-symbols-outlined text-charcoal">storefront</span>
+</div>
+<div class="flex-1">
+<h3 class="font-bold text-lg text-charcoal">Vendor</h3>
+<p class="text-sm text-gray-600">I want to list and manage my events.</p>
+</div>
+</div>
+<!-- Affiliate Card -->
+<div class="bg-white border-2 border-transparent p-5 rounded-xl shadow-sm flex items-center gap-4 cursor-pointer hover:border-gray-200 transition-all">
+<div class="bg-gray-100 p-3 rounded-full">
+<span class="material-symbols-outlined text-charcoal">campaign</span>
+</div>
+<div class="flex-1">
+<h3 class="font-bold text-lg text-charcoal">Affiliate</h3>
+<p class="text-sm text-gray-600">I want to promote events and earn rewards.</p>
+</div>
+</div>
+</div>
+<!-- Registration Form -->
+<form class="mt-10 space-y-5">
+<div>
+<label class="block text-sm font-bold text-charcoal mb-2">Full Name</label>
+<input class="w-full bg-input-gray border-none rounded-lg p-4 text-charcoal focus:ring-2 focus:ring-primary placeholder-gray-400 transition-shadow" placeholder="John Doe" type="text"/>
+</div>
+<div>
+<label class="block text-sm font-bold text-charcoal mb-2">Email Address</label>
+<input class="w-full bg-input-gray border-none rounded-lg p-4 text-charcoal focus:ring-2 focus:ring-primary placeholder-gray-400 transition-shadow" placeholder="john@example.com" type="email"/>
+</div>
+<div>
+<label class="block text-sm font-bold text-charcoal mb-2">Password</label>
+<div class="relative">
+<input class="w-full bg-input-gray border-none rounded-lg p-4 text-charcoal focus:ring-2 focus:ring-primary placeholder-gray-400 transition-shadow" placeholder="••••••••" type="password"/>
+<button class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400" type="button">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+</div>
+</div>
+<div class="pt-4">
+<button class="neon-gradient-btn w-full py-4 rounded-xl text-forest-green font-800 text-lg shadow-lg shadow-primary/20 hover:shadow-xl transition-all active:scale-[0.98]" type="submit">
+                    Create Account
+                </button>
+</div>
+</form>
+<!-- Footer -->
+<div class="mt-8 text-center space-y-4">
+<p class="text-gray-500">
+                Already have an account? 
+                <a class="text-forest-green font-bold hover:underline" href="#">Log in</a>
+</p>
+<p class="text-xs text-gray-400 px-6">
+                By signing up, you agree to our 
+                <a class="underline" href="#">Terms of Service</a> and 
+                <a class="underline" href="#">Privacy Policy</a>.
+            </p>
+</div>
+</main>
+<!-- Bottom Navigation Bar (App Experience) -->
+<nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-100 flex justify-around items-center py-3 px-4 shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
+<a class="flex flex-col items-center gap-1 text-gray-400" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-bold uppercase tracking-wider">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-gray-400" href="#">
+<span class="material-symbols-outlined">search</span>
+<span class="text-[10px] font-bold uppercase tracking-wider">Explore</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">person</span>
+<span class="text-[10px] font-bold uppercase tracking-wider">Profile</span>
+</a>
+</nav>
+</body></html>

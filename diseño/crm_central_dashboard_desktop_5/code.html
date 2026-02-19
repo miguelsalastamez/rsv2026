@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sales Pipeline - Reservas.Events</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary-lime": "#bef547",
+                        "primary-forest": "#14532d",
+                        "charcoal": "#1a1a1a",
+                        "sidebar-gray": "#f5f5f5",
+                        "column-gray": "#f8f8f8",
+                    },
+                    fontFamily: {
+                        "sans": ["Inter", "sans-serif"]
+                    }
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer base {
+            body { @apply bg-white text-charcoal font-sans antialiased; }
+        }
+        .kanban-column {
+            min-width: 280px;
+            max-width: 280px;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .gradient-btn {
+            background: linear-gradient(135deg, #bef547 0%, #14532d 100%);
+        }
+        .active-tab-indicator {
+            background: linear-gradient(135deg, #bef547 0%, #14532d 100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen flex flex-col">
+<header class="sticky top-0 z-30 bg-white/95 backdrop-blur-sm border-b border-gray-100 px-4 py-4">
+<div class="flex items-center justify-between max-w-lg mx-auto">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-xl gradient-btn flex items-center justify-center text-white font-bold text-lg shadow-sm">
+                RE
+            </div>
+<div>
+<h1 class="text-sm font-bold text-charcoal">Pipeline de Ventas</h1>
+<p class="text-[10px] text-gray-500 font-medium uppercase tracking-wider">Reservas.Events CRM</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="size-9 flex items-center justify-center rounded-full bg-sidebar-gray text-charcoal">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</button>
+<div class="relative">
+<button class="size-9 flex items-center justify-center rounded-full bg-sidebar-gray text-charcoal">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+</button>
+<span class="absolute top-2 right-2 size-2 bg-primary-lime rounded-full ring-2 ring-white"></span>
+</div>
+</div>
+</div>
+</header>
+<main class="flex-1 overflow-hidden flex flex-col">
+<div class="px-4 py-4 max-w-lg mx-auto w-full flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="text-xs font-semibold text-gray-400">Total: 48 leads</span>
+</div>
+<button class="gradient-btn text-white text-xs font-bold px-4 py-2 rounded-lg flex items-center gap-2 shadow-lg shadow-primary-lime/20">
+<span class="material-symbols-outlined text-[18px]">add</span>
+            NUEVO LEAD
+        </button>
+</div>
+<div class="flex-1 overflow-x-auto hide-scrollbar px-4 pb-20 snap-x snap-mandatory">
+<div class="flex gap-4 h-full">
+<div class="kanban-column snap-center flex flex-col">
+<div class="flex items-center justify-between mb-3 px-1">
+<div class="flex items-center gap-2">
+<span class="size-2 rounded-full bg-blue-500"></span>
+<h3 class="text-xs font-bold uppercase tracking-widest text-gray-500">Leads Nuevos</h3>
+</div>
+<span class="text-[10px] font-bold bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">12</span>
+</div>
+<div class="flex-1 bg-column-gray rounded-2xl p-3 space-y-3 overflow-y-auto hide-scrollbar">
+<div class="bg-white p-4 rounded-xl shadow-[0_2px_8px_rgba(0,0,0,0.04)] border border-gray-50">
+<div class="flex justify-between items-start mb-2">
+<h4 class="text-sm font-bold text-charcoal leading-tight">Inmobiliaria del Norte</h4>
+<span class="text-[10px] font-bold text-primary-forest bg-primary-lime/30 px-2 py-0.5 rounded">NEW</span>
+</div>
+<p class="text-xs text-gray-500 mb-4">Evento: Boda Corporativa</p>
+<div class="flex items-center justify-between pt-3 border-t border-gray-50">
+<span class="text-xs font-bold text-charcoal">$12,400</span>
+<span class="text-[10px] text-gray-400 italic">Hace 2h</span>
+</div>
+</div>
+<div class="bg-white p-4 rounded-xl shadow-[0_2px_8px_rgba(0,0,0,0.04)] border border-gray-50">
+<div class="flex justify-between items-start mb-2">
+<h4 class="text-sm font-bold text-charcoal leading-tight">Sofía Martínez</h4>
+<span class="material-symbols-outlined text-gray-300 text-[18px]">more_horiz</span>
+</div>
+<p class="text-xs text-gray-500 mb-4">Evento: Graduación</p>
+<div class="flex items-center justify-between pt-3 border-t border-gray-50">
+<span class="text-xs font-bold text-charcoal">$5,200</span>
+<span class="text-[10px] text-gray-400 italic">Hace 5h</span>
+</div>
+</div>
+</div>
+</div>
+<div class="kanban-column snap-center flex flex-col">
+<div class="flex items-center justify-between mb-3 px-1">
+<div class="flex items-center gap-2">
+<span class="size-2 rounded-full bg-primary-lime"></span>
+<h3 class="text-xs font-bold uppercase tracking-widest text-gray-500">En Negociación</h3>
+</div>
+<span class="text-[10px] font-bold bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">8</span>
+</div>
+<div class="flex-1 bg-column-gray rounded-2xl p-3 space-y-3 overflow-y-auto hide-scrollbar">
+<div class="bg-white p-4 rounded-xl shadow-[0_2px_8px_rgba(0,0,0,0.04)] border border-gray-50 border-l-4 border-l-primary-lime">
+<h4 class="text-sm font-bold text-charcoal leading-tight mb-1">Logística Global S.A.</h4>
+<p class="text-xs text-gray-500 mb-4">Lanzamiento de Marca</p>
+<div class="w-full bg-gray-100 h-1.5 rounded-full mb-4 overflow-hidden">
+<div class="gradient-btn h-full w-[65%]"></div>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-xs font-bold text-charcoal">$28,900</span>
+<div class="flex -space-x-2">
+<img class="size-6 rounded-full border-2 border-white object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwnEptqzoe4iBU4088FIh0xKpqyLEMiF1TosADggwVOO9CfFafQBpYngFi35h0o-BFr_Cc_t9ddCLKxxYcTBfwTolCMtDAyC2mQRag7TkjnA0WauTX-58mleYBlSg85Ojh5SfjLegAw09u-r5YyHgeRxs6pNHWPOqr1yZxOnbd5fWWtL_UVhG6ASjBBKzESAxzxjdG0ISKUwq2C53Ab_xgl5ME5qUqhjXEqI2aRG_tcGngeo7RY2iTLRS-FKdfB4xNFCU-e4lwoNxy"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="kanban-column snap-center flex flex-col">
+<div class="flex items-center justify-between mb-3 px-1">
+<div class="flex items-center gap-2">
+<span class="size-2 rounded-full bg-orange-400"></span>
+<h3 class="text-xs font-bold uppercase tracking-widest text-gray-500">Contrato Enviado</h3>
+</div>
+<span class="text-[10px] font-bold bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">5</span>
+</div>
+<div class="flex-1 bg-column-gray rounded-2xl p-3 space-y-3 overflow-y-auto hide-scrollbar">
+<div class="bg-white p-4 rounded-xl shadow-[0_2px_8px_rgba(0,0,0,0.04)] border border-gray-50">
+<h4 class="text-sm font-bold text-charcoal leading-tight mb-1">Hotel Vista Real</h4>
+<p class="text-xs text-gray-500 mb-4">Catering Anual</p>
+<div class="flex items-center gap-2 text-[10px] font-bold text-orange-600 bg-orange-50 px-2 py-1 rounded w-fit mb-3">
+<span class="material-symbols-outlined text-[14px]">history</span>
+                            PENDIENTE FIRMA
+                        </div>
+<div class="flex items-center justify-between">
+<span class="text-xs font-bold text-charcoal">$45,000</span>
+<button class="text-primary-forest">
+<span class="material-symbols-outlined text-[20px]">mail</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<div class="kanban-column snap-center flex flex-col">
+<div class="flex items-center justify-between mb-3 px-1">
+<div class="flex items-center gap-2">
+<span class="size-2 rounded-full bg-emerald-500"></span>
+<h3 class="text-xs font-bold uppercase tracking-widest text-gray-500">Cerrado/Firmado</h3>
+</div>
+<span class="text-[10px] font-bold bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">23</span>
+</div>
+<div class="flex-1 bg-column-gray rounded-2xl p-3 space-y-3 overflow-y-auto hide-scrollbar">
+<div class="bg-white p-4 rounded-xl shadow-[0_2px_8px_rgba(0,0,0,0.04)] border border-gray-50 opacity-70">
+<h4 class="text-sm font-bold text-charcoal leading-tight mb-1">Tech Solutions Inc.</h4>
+<p class="text-xs text-gray-500 mb-4">Cena de Gala</p>
+<div class="flex items-center gap-2 text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-1 rounded w-fit">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                            FINALIZADO
+                        </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<nav class="fixed bottom-0 left-0 right-0 z-40 bg-sidebar-gray border-t border-gray-200 pb-8 pt-3">
+<div class="max-w-lg mx-auto flex justify-around items-center px-4">
+<a class="flex flex-col items-center gap-1 text-gray-400" href="#">
+<span class="material-symbols-outlined text-[24px]">home</span>
+<span class="text-[10px] font-bold uppercase tracking-tight">Inicio</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary-forest relative" href="#">
+<span class="material-symbols-outlined text-[24px] fill-1">view_kanban</span>
+<span class="text-[10px] font-bold uppercase tracking-tight">Pipeline</span>
+<span class="absolute -bottom-3 size-1 rounded-full active-tab-indicator"></span>
+</a>
+<a class="flex flex-col items-center gap-1 text-gray-400" href="#">
+<span class="material-symbols-outlined text-[24px]">group</span>
+<span class="text-[10px] font-bold uppercase tracking-tight">Clientes</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-gray-400" href="#">
+<span class="material-symbols-outlined text-[24px]">description</span>
+<span class="text-[10px] font-bold uppercase tracking-tight">Contratos</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-gray-400" href="#">
+<span class="material-symbols-outlined text-[24px]">grid_view</span>
+<span class="text-[10px] font-bold uppercase tracking-tight">Más</span>
+</a>
+</div>
+</nav>
+
+</body></html>

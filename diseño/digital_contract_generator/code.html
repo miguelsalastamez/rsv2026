@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Digital Contract Generator - Reservas.Events</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#bef547",
+                        "background-light": "#f7f8f5",
+                        "background-dark": "#0D0D0D",
+                        "surface-dark": "#181818",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom scrollbar for dark mode */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0D0D0D;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 10px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-white antialiased">
+<!-- Main Container (iPhone Form Factor) -->
+<div class="relative mx-auto min-h-screen max-w-[430px] flex flex-col bg-background-dark overflow-x-hidden">
+<!-- Header -->
+<header class="sticky top-0 z-50 flex items-center justify-between px-4 pt-12 pb-4 bg-background-dark/80 backdrop-blur-md">
+<button class="flex items-center justify-center size-10 rounded-full hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-white">arrow_back_ios_new</span>
+</button>
+<h1 class="text-lg font-bold tracking-tight">Nuevo Contrato</h1>
+<button class="px-3 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-semibold border border-primary/20">
+                Plantillas
+            </button>
+</header>
+<!-- Progress Stepper -->
+<div class="px-4 py-2">
+<div class="flex justify-between items-center mb-3">
+<span class="text-xs font-bold uppercase tracking-widest text-primary">Datos del Cliente</span>
+<span class="text-xs text-white/50">Paso 1 de 4</span>
+</div>
+<div class="flex gap-1.5 h-1.5 w-full mb-6">
+<div class="flex-1 bg-primary rounded-full"></div>
+<div class="flex-1 bg-white/10 rounded-full"></div>
+<div class="flex-1 bg-white/10 rounded-full"></div>
+<div class="flex-1 bg-white/10 rounded-full"></div>
+</div>
+</div>
+<!-- Form Content -->
+<main class="flex-1 px-4 pb-44 space-y-6">
+<!-- Client Selection -->
+<section class="space-y-3">
+<label class="block text-sm font-semibold text-white/70 ml-1">Selección de Cliente</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-white/40 group-focus-within:text-primary transition-colors">search</span>
+<input class="w-full h-14 pl-12 pr-4 bg-surface-dark border-none rounded-xl text-white focus:ring-2 focus:ring-primary/50 transition-all placeholder:text-white/30" placeholder="Buscar cliente..." type="text" value="Mariana Sifuentes"/>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-primary">check_circle</span>
+</div>
+</section>
+<!-- Event Package Selection -->
+<section class="space-y-3">
+<label class="block text-sm font-semibold text-white/70 ml-1">Paquete y Extras</label>
+<div class="space-y-3">
+<!-- Selected Package -->
+<div class="flex items-center gap-4 p-4 bg-primary/10 border border-primary/30 rounded-xl">
+<div class="size-12 rounded-lg bg-primary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">celebration</span>
+</div>
+<div class="flex-1">
+<h4 class="font-bold text-sm">G&amp;G Signature</h4>
+<p class="text-xs text-white/60">+ 12 Meseros Incluidos</p>
+</div>
+<span class="material-symbols-outlined text-primary">radio_button_checked</span>
+</div>
+<!-- Other Option (Selectable) -->
+<div class="flex items-center gap-4 p-4 bg-surface-dark border border-white/5 rounded-xl opacity-60">
+<div class="size-12 rounded-lg bg-white/5 flex items-center justify-center text-white/40">
+<span class="material-symbols-outlined">nightlife</span>
+</div>
+<div class="flex-1">
+<h4 class="font-bold text-sm text-white/80">Lounge Premium</h4>
+<p class="text-xs text-white/40">+ Barra Libre Nacional</p>
+</div>
+<span class="material-symbols-outlined text-white/20">radio_button_unchecked</span>
+</div>
+</div>
+</section>
+<!-- Date & Venue -->
+<section class="grid grid-cols-2 gap-4">
+<div class="space-y-2">
+<label class="block text-xs font-semibold text-white/50 ml-1 uppercase tracking-wider">Fecha</label>
+<div class="flex items-center gap-3 p-3 bg-surface-dark rounded-xl border border-white/5">
+<span class="material-symbols-outlined text-white/40 text-lg">calendar_today</span>
+<span class="text-sm font-medium">14 May 2024</span>
+</div>
+</div>
+<div class="space-y-2">
+<label class="block text-xs font-semibold text-white/50 ml-1 uppercase tracking-wider">Lugar</label>
+<div class="flex items-center gap-3 p-3 bg-surface-dark rounded-xl border border-white/5">
+<span class="material-symbols-outlined text-white/40 text-lg">location_on</span>
+<span class="text-sm font-medium truncate">Terraza G&amp;G</span>
+</div>
+</div>
+</section>
+<!-- Clauses Customization -->
+<section class="space-y-4 pt-2">
+<div class="flex items-center justify-between ml-1">
+<label class="text-sm font-semibold text-white/70">Personalización de Cláusulas</label>
+<span class="text-[10px] bg-white/5 px-2 py-0.5 rounded text-white/40 uppercase font-bold tracking-tighter">Legal v2.1</span>
+</div>
+<div class="bg-surface-dark rounded-2xl border border-white/5 divide-y divide-white/5 overflow-hidden">
+<!-- Clause Item -->
+<div class="p-4 flex items-center justify-between bg-white/[0.02]">
+<div class="flex-1">
+<p class="text-sm font-bold">Cancelaciones</p>
+<button class="text-xs text-primary font-bold mt-0.5">EDITAR</button>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-white/10 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<!-- Clause Item -->
+<div class="p-4 flex items-center justify-between">
+<div class="flex-1">
+<p class="text-sm font-bold">Depósito de Garantía</p>
+<button class="text-xs text-primary font-bold mt-0.5">EDITAR</button>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-white/10 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<!-- Clause Item -->
+<div class="p-4 flex items-center justify-between">
+<div class="flex-1">
+<p class="text-sm font-bold">Daños al Inmueble</p>
+<button class="text-xs text-primary font-bold mt-0.5">EDITAR</button>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-white/10 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+</section>
+</main>
+<!-- Sticky Bottom Summary & CTA -->
+<footer class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] z-50 p-4 bg-background-dark/95 backdrop-blur-xl border-t border-white/10">
+<div class="bg-surface-dark p-4 rounded-2xl mb-4 border border-white/5 shadow-2xl">
+<div class="flex justify-between items-center mb-1">
+<span class="text-white/50 text-xs font-medium uppercase tracking-wider">Monto Total</span>
+<span class="text-xl font-black text-white">$101,300</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-white/50 text-xs font-medium uppercase tracking-wider">Anticipo Requerido</span>
+<span class="text-sm font-bold text-primary">$20,000</span>
+</div>
+</div>
+<button class="w-full h-16 bg-primary text-black font-black text-sm uppercase tracking-widest rounded-2xl shadow-[0_0_30px_-5px_rgba(191,245,73,0.4)] active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined font-bold">picture_as_pdf</span>
+                Generar Vista Previa PDF
+            </button>
+<!-- Safe Area Bottom Spacing (iOS) -->
+<div class="h-6"></div>
+</footer>
+<!-- Bottom Navigation (Matching component style but adapted for iOS) -->
+<nav class="fixed bottom-0 left-0 right-0 hidden">
+<!-- Included in the prompt but not active in this specific screen design as it's a generator flow -->
+</nav>
+</div>
+</body></html>

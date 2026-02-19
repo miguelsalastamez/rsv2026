@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Lead Expanded View - Reservas.Events</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#bef547",
+                        "forest-green": "#2d4a22",
+                        "background-light": "#FFFFFF",
+                        "background-dark": "#1c2210",
+                        "card-light": "#F8F8F8",
+                        "sidebar-light": "#F5F5F5",
+                        "charcoal": "#333333",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-tab-shadow {
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .btn-gradient {
+            background: linear-gradient(135deg, #bef547 0%, #2d4a22 100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light font-display text-charcoal antialiased">
+<!-- Sticky Header -->
+<header class="sticky top-0 z-50 flex items-center justify-between border-b border-gray-100 bg-white/80 px-4 py-3 backdrop-blur-md">
+<div class="flex items-center gap-3">
+<button class="flex h-10 w-10 items-center justify-center rounded-full bg-sidebar-light text-charcoal">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<div class="flex h-10 w-10 items-center justify-center rounded-lg bg-sidebar-light">
+<div class="h-6 w-6 bg-gradient-to-br from-primary to-forest-green rounded-md flex items-center justify-center text-[10px] font-bold text-white">RE</div>
+</div>
+</div>
+<h1 class="text-sm font-bold tracking-tight text-charcoal">Lead Details</h1>
+<button class="flex h-10 w-10 items-center justify-center rounded-full bg-sidebar-light text-charcoal">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</header>
+<main class="pb-32">
+<!-- Profile Card (Left Column equivalent on Mobile) -->
+<section class="px-4 pt-6">
+<div class="rounded-xl bg-card-light p-6 shadow-sm border border-gray-50">
+<div class="flex items-center gap-4">
+<div class="relative">
+<img alt="Lead profile picture" class="h-20 w-20 rounded-full object-cover" data-alt="Professional headshot of a male business prospect" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_uYWCx7b19g6HZ5lyL6tsMxGioSoa8HBDFLzI2-smOR_GHwmj8roJW1C54ieLUP_9aKVLU6X82ha1phgZf423j8oaQ4CmDABndmy4Neze8s2s7Bh5k_QEWzgNNV4rJpEEipWofR6w-lu_fEv9DyAXektZ4a1NTVjxUk5a-MnM-7eIMjEZ6Zy0c_F2JEYGUm6nku8PC6-UZReDjJa9o-JPVmDBHnVc8n2rIecSBkra0-I3K7rXibIXlPBlAzTX3TOAkhOZI0M_7-xs"/>
+<div class="absolute bottom-0 right-0 h-5 w-5 rounded-full border-2 border-white bg-primary"></div>
+</div>
+<div class="flex-1">
+<h2 class="text-xl font-bold text-charcoal">Alejandro Santini</h2>
+<p class="text-sm text-gray-500">Corporate Events Manager</p>
+<div class="mt-2 flex items-center gap-2">
+<span class="inline-flex items-center rounded-full bg-primary/20 px-2.5 py-0.5 text-xs font-semibold text-forest-green">
+                                Hot Lead • 98%
+                            </span>
+</div>
+</div>
+</div>
+<div class="mt-6 grid grid-cols-2 gap-3">
+<a class="flex items-center justify-center gap-2 rounded-lg border border-gray-200 bg-white py-2.5 text-sm font-semibold transition hover:bg-gray-50" href="tel:+123456789">
+<span class="material-symbols-outlined text-[18px]">call</span> Call
+                    </a>
+<a class="flex items-center justify-center gap-2 rounded-lg border border-gray-200 bg-white py-2.5 text-sm font-semibold transition hover:bg-gray-50" href="https://wa.me/123456789">
+<span class="material-symbols-outlined text-[18px]">chat</span> WhatsApp
+                    </a>
+</div>
+<div class="mt-6 space-y-3 border-t border-gray-100 pt-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-gray-400">mail</span>
+<span class="text-sm text-gray-600">a.santini@globalcorp.com</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-gray-400">location_on</span>
+<span class="text-sm text-gray-600">Mexico City, MX</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Segmented Tab Navigation -->
+<nav class="sticky top-[65px] z-40 bg-white/95 px-4 py-4 backdrop-blur-sm">
+<div class="flex h-11 items-center gap-1 rounded-xl bg-sidebar-light p-1">
+<button class="flex flex-1 items-center justify-center rounded-lg bg-white px-3 py-1.5 text-xs font-bold text-charcoal shadow-sm">
+                    Activity
+                </button>
+<button class="flex flex-1 items-center justify-center rounded-lg px-3 py-1.5 text-xs font-medium text-gray-500">
+                    Timeline
+                </button>
+<button class="flex flex-1 items-center justify-center rounded-lg px-3 py-1.5 text-xs font-medium text-gray-500">
+                    Docs &amp; Finance
+                </button>
+</div>
+</nav>
+<!-- Timeline Column Content -->
+<section class="px-6 py-2">
+<h3 class="text-sm font-bold uppercase tracking-wider text-gray-400">Recent Activities</h3>
+<div class="mt-6 space-y-8 relative">
+<!-- Timeline Vertical Line -->
+<div class="absolute left-[11px] top-2 h-full w-[2px] bg-gray-100"></div>
+<!-- Timeline Item 1 -->
+<div class="relative pl-8">
+<div class="absolute left-0 top-0 flex h-6 w-6 items-center justify-center rounded-full bg-primary text-forest-green">
+<span class="material-symbols-outlined text-[14px]">send</span>
+</div>
+<div>
+<div class="flex items-center justify-between">
+<h4 class="text-sm font-bold text-charcoal">Proposal Sent</h4>
+<span class="text-[10px] font-medium text-gray-400 uppercase">10:45 AM</span>
+</div>
+<p class="mt-1 text-sm text-gray-500 leading-relaxed">Annual Gala 2024 package sent via email for review.</p>
+<div class="mt-2 flex items-center gap-2 rounded-lg bg-sidebar-light p-2 border border-gray-100">
+<span class="material-symbols-outlined text-gray-400 text-[18px]">picture_as_pdf</span>
+<span class="text-xs font-medium text-gray-600 truncate">Proposal_Gala_v2.pdf</span>
+</div>
+</div>
+</div>
+<!-- Timeline Item 2 -->
+<div class="relative pl-8">
+<div class="absolute left-0 top-0 flex h-6 w-6 items-center justify-center rounded-full bg-blue-100 text-blue-600">
+<span class="material-symbols-outlined text-[14px]">call</span>
+</div>
+<div>
+<div class="flex items-center justify-between">
+<h4 class="text-sm font-bold text-charcoal">Phone Call Logged</h4>
+<span class="text-[10px] font-medium text-gray-400 uppercase">Yesterday</span>
+</div>
+<p class="mt-1 text-sm text-gray-500">Duration: 12m 45s. Discussed catering preferences and guest count adjustments.</p>
+</div>
+</div>
+<!-- Timeline Item 3 -->
+<div class="relative pl-8">
+<div class="absolute left-0 top-0 flex h-6 w-6 items-center justify-center rounded-full bg-orange-100 text-orange-600">
+<span class="material-symbols-outlined text-[14px]">event</span>
+</div>
+<div>
+<div class="flex items-center justify-between">
+<h4 class="text-sm font-bold text-charcoal">Meeting Scheduled</h4>
+<span class="text-[10px] font-medium text-gray-400 uppercase">Oct 14</span>
+</div>
+<p class="mt-1 text-sm text-gray-500 leading-relaxed">On-site tour of the Ballroom A and Terrace area.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Right Column equivalent: Docs & Finance summary -->
+<section class="mt-10 px-4">
+<div class="rounded-xl border border-gray-100 bg-white p-5 shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-sm font-bold text-charcoal">Financial Summary</h3>
+<span class="material-symbols-outlined text-gray-400">payments</span>
+</div>
+<div class="space-y-4">
+<div class="flex items-center justify-between border-b border-gray-50 pb-3">
+<p class="text-sm text-gray-500">Estimated Value</p>
+<p class="text-base font-bold text-charcoal">$24,500.00</p>
+</div>
+<div class="flex items-center justify-between border-b border-gray-50 pb-3">
+<p class="text-sm text-gray-500">Contract Status</p>
+<span class="text-xs font-bold text-orange-600 bg-orange-50 px-2 py-0.5 rounded">Awaiting Signature</span>
+</div>
+<div class="flex items-center justify-between">
+<p class="text-sm text-gray-500">Deposit</p>
+<div class="text-right">
+<p class="text-sm font-bold text-charcoal">$5,000.00</p>
+<p class="text-[10px] font-medium text-primary uppercase">Pending</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Floating Primary Action Bar -->
+<div class="fixed bottom-0 left-0 right-0 z-50 bg-white/90 p-4 backdrop-blur-lg border-t border-gray-100">
+<div class="mx-auto max-w-lg flex gap-3">
+<button class="flex flex-1 items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white py-3.5 text-sm font-bold text-charcoal transition active:scale-95 shadow-sm">
+                Generar Cotización
+            </button>
+<button class="flex flex-1 items-center justify-center gap-2 rounded-xl btn-gradient py-3.5 text-sm font-bold text-white transition active:scale-95 shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+                Enviar Contrato
+            </button>
+</div>
+<!-- iOS Home Indicator Spacing -->
+<div class="h-6"></div>
+</div>
+<!-- Mobile Bottom Navigation (Matching BottomNavBar style) -->
+<div class="fixed bottom-0 left-0 right-0 hidden">
+<!-- This is a placeholder as the floating action bar replaces the standard nav for this specific expanded view context -->
+</div>
+</body></html>

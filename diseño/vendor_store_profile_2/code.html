@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>General Marketplace Listings - Reservas.Events</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#BFF549",
+                        "background-dark": "#0D0D0D",
+                        "card-dark": "#181818",
+                        "input-dark": "#242424",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "2xl": "2rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        input[type='range']::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            background: #BFF549;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid #0D0D0D;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-dark font-display text-white antialiased">
+<div class="relative mx-auto min-h-screen max-w-[430px] overflow-x-hidden shadow-2xl bg-background-dark pb-24">
+<header class="sticky top-0 z-40 bg-background-dark/80 backdrop-blur-xl border-b border-white/5 px-4 py-4">
+<div class="flex items-center gap-3">
+<div class="flex-1 flex items-center gap-3 bg-card-dark rounded-full px-4 py-3 ring-1 ring-white/10">
+<span class="material-symbols-outlined text-primary text-xl">search</span>
+<div class="flex flex-col">
+<span class="text-xs font-bold text-white">Saltillo</span>
+<span class="text-[10px] text-gray-500 font-medium">15 Dic - 16 Dic</span>
+</div>
+</div>
+<button class="flex h-11 w-11 items-center justify-center rounded-full bg-card-dark ring-1 ring-white/10 text-white active:scale-95 transition-transform">
+<span class="material-symbols-outlined">tune</span>
+</button>
+</div>
+</header>
+<section class="px-6 py-6 space-y-8 bg-gradient-to-b from-card-dark/30 to-transparent border-b border-white/5">
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<h2 class="text-lg font-bold">Filtros Avanzados</h2>
+<span class="text-xs font-bold text-primary">Limpiar</span>
+</div>
+<div class="space-y-2">
+<label class="text-[10px] uppercase tracking-widest font-black text-gray-500">Ciudad</label>
+<div class="relative">
+<select class="w-full bg-input-dark border-none rounded-xl text-sm font-medium py-3 px-4 focus:ring-1 focus:ring-primary appearance-none">
+<option>Saltillo, Coah.</option>
+<option>Monterrey, NL.</option>
+<option>Torreón, Coah.</option>
+</select>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-gray-500">expand_more</span>
+</div>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between items-end">
+<label class="text-[10px] uppercase tracking-widest font-black text-gray-500">Precio (pax)</label>
+<span class="text-sm font-bold text-primary">$250 - $1,500</span>
+</div>
+<input class="w-full h-1.5 bg-gray-800 rounded-lg appearance-none cursor-pointer accent-primary" max="5000" min="100" type="range" value="1500"/>
+</div>
+<div class="space-y-3">
+<label class="text-[10px] uppercase tracking-widest font-black text-gray-500">Tipo de Evento</label>
+<div class="flex flex-wrap gap-2">
+<button class="px-4 py-2 rounded-full bg-primary text-black text-[11px] font-black tracking-wide">Boda</button>
+<button class="px-4 py-2 rounded-full bg-input-dark text-gray-400 text-[11px] font-black tracking-wide ring-1 ring-white/5">Posada</button>
+<button class="px-4 py-2 rounded-full bg-input-dark text-gray-400 text-[11px] font-black tracking-wide ring-1 ring-white/5">Graduación</button>
+</div>
+</div>
+<div class="flex items-center justify-between py-2">
+<div class="flex flex-col">
+<span class="text-sm font-bold">Reservación Confirmada</span>
+<span class="text-[10px] text-gray-500 font-medium">Proveedores con confirmación inmediata</span>
+</div>
+<button class="w-12 h-6 rounded-full bg-primary relative p-1 transition-colors">
+<div class="w-4 h-4 rounded-full bg-black translate-x-6"></div>
+</button>
+</div>
+</div>
+</section>
+<main class="px-6 py-8 space-y-6">
+<div class="flex items-center justify-between mb-2">
+<h3 class="text-xl font-black italic tracking-tighter">EXPLORAR</h3>
+<span class="text-xs font-bold text-gray-500">124 resultados</span>
+</div>
+<div class="group relative flex flex-col rounded-2xl bg-card-dark overflow-hidden ring-1 ring-white/5 shadow-2xl">
+<div class="relative h-56 w-full">
+<img alt="Luxury Venue" class="h-full w-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4v4UEP0ktC21tC5WRowfc_McTVMRugfuAV2D0Ymps3xmpsRlcSt6jm0vg_64cz7Aokraanq7Bt3pdZzDpTo_3SdtMhi_NI9bM69Q_ApYg4ovNmFWuxDksj5lBUgiqwEYbW5jwFnrWuMBr-XJnrXJidtZ5pOMhrIcBm6A6d6cfg1Xr1ZYitHLoI8uPlQUUyAkIECgBdTfB0x-88QAQgcAVJ-SgVA5bH56LUCdr5wWZXM7m-Up7TDPWYZ31FRgGAz9RehXZ3N337kxj"/>
+<div class="absolute inset-0 bg-gradient-to-t from-card-dark via-transparent to-transparent"></div>
+<div class="absolute top-4 left-4">
+<span class="flex items-center gap-1 rounded-full bg-primary px-3 py-1 text-[10px] font-black uppercase tracking-wider text-black">
+<span class="material-symbols-outlined !text-[12px] material-symbols-fill">bolt</span> Reserva Confirmada
+                        </span>
+</div>
+<button class="absolute top-4 right-4 h-9 w-9 flex items-center justify-center rounded-full bg-black/40 backdrop-blur-md text-white">
+<span class="material-symbols-outlined !text-xl">favorite</span>
+</button>
+</div>
+<div class="p-5 space-y-2">
+<div class="flex justify-between items-start">
+<h4 class="text-lg font-bold leading-tight">G&amp;G Social Events Garden</h4>
+<div class="flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined !text-sm material-symbols-fill">star</span>
+<span class="text-xs font-black">4.9</span>
+</div>
+</div>
+<div class="flex items-center gap-2 text-gray-500 text-xs font-medium">
+<span class="material-symbols-outlined !text-sm">location_on</span>
+<span>Saltillo, Coah. • Quinta Real</span>
+</div>
+<div class="pt-3 flex items-center justify-between border-t border-white/5 mt-2">
+<div class="flex flex-col">
+<span class="text-[9px] font-bold text-gray-500 uppercase tracking-widest">Desde</span>
+<span class="text-lg font-black text-white">$750<span class="text-xs font-medium text-gray-500">/pax</span></span>
+</div>
+<button class="rounded-xl bg-white/5 px-5 py-2.5 text-xs font-bold text-primary ring-1 ring-primary/20 active:scale-95 transition-transform">Ver Detalles</button>
+</div>
+</div>
+</div>
+<div class="group relative flex flex-col rounded-2xl bg-card-dark overflow-hidden ring-1 ring-white/5 shadow-2xl">
+<div class="relative h-56 w-full">
+<img alt="Banquet Hall" class="h-full w-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCehbDBJ5J2Lyue6bk8-NteEI07_q-56iT1tKVjDpD9HXFA6PsIfm3QpkKBuxpuXsrH-YD_3Xr8s8OHeHWuRkqIgA4IP1DzTCJbtWyiQGjVBdzLe8-3Nf2zekyxysdyU2wNGZNS2zW0W0HM5h8WjUASJZsT8RtOxI4l8e3hOccBYDxhgs_-NQp70YGlKWSw450kczjLazHKmPR-xK7hnUz72Vq2uy0BlmAe60bcOiqlp9KqumR-s_Lhh6vHZtptZr2ow_bfhGp966-"/>
+<div class="absolute inset-0 bg-gradient-to-t from-card-dark via-transparent to-transparent"></div>
+<div class="absolute top-4 left-4">
+<span class="flex items-center gap-1 rounded-full bg-primary px-3 py-1 text-[10px] font-black uppercase tracking-wider text-black">
+<span class="material-symbols-outlined !text-[12px] material-symbols-fill">bolt</span> Reserva Confirmada
+                        </span>
+</div>
+<button class="absolute top-4 right-4 h-9 w-9 flex items-center justify-center rounded-full bg-black/40 backdrop-blur-md text-white">
+<span class="material-symbols-outlined !text-xl">favorite</span>
+</button>
+</div>
+<div class="p-5 space-y-2">
+<div class="flex justify-between items-start">
+<h4 class="text-lg font-bold leading-tight">Hacienda El Mimbre</h4>
+<div class="flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined !text-sm material-symbols-fill">star</span>
+<span class="text-xs font-black">4.8</span>
+</div>
+</div>
+<div class="flex items-center gap-2 text-gray-500 text-xs font-medium">
+<span class="material-symbols-outlined !text-sm">location_on</span>
+<span>Saltillo, Coah. • Norte</span>
+</div>
+<div class="pt-3 flex items-center justify-between border-t border-white/5 mt-2">
+<div class="flex flex-col">
+<span class="text-[9px] font-bold text-gray-500 uppercase tracking-widest">Desde</span>
+<span class="text-lg font-black text-white">$920<span class="text-xs font-medium text-gray-500">/pax</span></span>
+</div>
+<button class="rounded-xl bg-white/5 px-5 py-2.5 text-xs font-bold text-primary ring-1 ring-primary/20 active:scale-95 transition-transform">Ver Detalles</button>
+</div>
+</div>
+</div>
+<div class="group relative flex flex-col rounded-2xl bg-card-dark overflow-hidden ring-1 ring-white/5 shadow-2xl">
+<div class="relative h-56 w-full">
+<img alt="Production" class="h-full w-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCa3y91aUS1vFVmPeccLElBzjE3Svx5BE6CE_YbK4H-yWnNaafjqqd2J-drBDcgd7-T_EtATtkbU89QRhFs42S6ccXOIEWqvhKCKnTUbgYX0dVIF627yeJR-DBrsn641ORWdMXvGX3IcmtKd9lSlHvzBFpVoWTfCQi9oBwzb9jRStv2xdATGUfjH1TDRrwygInzN_yZWIkwPyGrukpFcGvaC3ZMXaoOsa-zr01LBWqWUQzZ1LAwqNxMbz9MFqNvQAADnqqc11z07k7e"/>
+<div class="absolute inset-0 bg-gradient-to-t from-card-dark via-transparent to-transparent"></div>
+<button class="absolute top-4 right-4 h-9 w-9 flex items-center justify-center rounded-full bg-black/40 backdrop-blur-md text-white">
+<span class="material-symbols-outlined !text-xl">favorite</span>
+</button>
+</div>
+<div class="p-5 space-y-2">
+<div class="flex justify-between items-start">
+<h4 class="text-lg font-bold leading-tight">Elite Stage Productions</h4>
+<div class="flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined !text-sm material-symbols-fill">star</span>
+<span class="text-xs font-black">5.0</span>
+</div>
+</div>
+<div class="flex items-center gap-2 text-gray-500 text-xs font-medium">
+<span class="material-symbols-outlined !text-sm">location_on</span>
+<span>Saltillo, Coah. • Centro</span>
+</div>
+<div class="pt-3 flex items-center justify-between border-t border-white/5 mt-2">
+<div class="flex flex-col">
+<span class="text-[9px] font-bold text-gray-500 uppercase tracking-widest">Paquetes</span>
+<span class="text-lg font-black text-white">$12,500<span class="text-xs font-medium text-gray-500">/ev</span></span>
+</div>
+<button class="rounded-xl bg-white/5 px-5 py-2.5 text-xs font-bold text-primary ring-1 ring-primary/20 active:scale-95 transition-transform">Ver Detalles</button>
+</div>
+</div>
+</div>
+</main>
+<div class="h-20"></div>
+<nav class="fixed bottom-0 left-1/2 w-full max-w-[430px] -translate-x-1/2 border-t border-white/5 bg-background-dark/90 px-8 py-3 backdrop-blur-xl z-50 flex justify-between items-center">
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined material-symbols-fill">explore</span>
+<span class="text-[10px] font-bold uppercase tracking-widest">Explorar</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-gray-600">
+<span class="material-symbols-outlined">favorite</span>
+<span class="text-[10px] font-bold uppercase tracking-widest">Favoritos</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-gray-600">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="text-[10px] font-bold uppercase tracking-widest">Reservas</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-gray-600">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-bold uppercase tracking-widest">Perfil</span>
+</button>
+</nav>
+</div>
+
+</body></html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Marketplace Search Home - Reservas.Events</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#BFF549",
+                        "background-dark": "#0D0D0D",
+                        "card-dark": "#181818",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "2xl": "2rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .search-input-group:not(:last-child) {
+            border-bottom: 1px solid #262626;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-dark font-display text-white antialiased">
+<div class="relative mx-auto min-h-screen max-w-[430px] overflow-x-hidden bg-background-dark flex flex-col">
+<div class="h-12 w-full"></div>
+<section class="px-6 pt-8 pb-4">
+<h1 class="text-4xl font-black leading-tight tracking-tight mb-8">
+                Encuentra el lugar perfecto para tu próximo evento
+            </h1>
+<div class="bg-card-dark rounded-3xl p-2 shadow-2xl ring-1 ring-white/10">
+<div class="flex flex-col">
+<div class="search-input-group p-4 flex items-center gap-4">
+<span class="material-symbols-outlined text-gray-500">location_on</span>
+<div class="flex flex-col flex-1">
+<label class="text-[10px] font-bold uppercase tracking-widest text-primary">¿Dónde?</label>
+<input class="bg-transparent border-none p-0 text-base font-semibold text-white focus:ring-0 w-full" placeholder="Buscar destino" type="text" value="Saltillo, Coah."/>
+</div>
+</div>
+<div class="search-input-group p-4 flex items-center gap-4">
+<span class="material-symbols-outlined text-gray-500">calendar_today</span>
+<div class="flex flex-col flex-1">
+<label class="text-[10px] font-bold uppercase tracking-widest text-gray-500">¿Cuándo?</label>
+<div class="text-base font-semibold text-white">Seleccionar fechas</div>
+</div>
+</div>
+<div class="search-input-group p-4 flex items-center gap-4 border-none">
+<span class="material-symbols-outlined text-gray-500">groups</span>
+<div class="flex flex-col flex-1">
+<label class="text-[10px] font-bold uppercase tracking-widest text-gray-500">¿Invitados?</label>
+<div class="flex items-center justify-between">
+<input class="bg-transparent border-none p-0 text-base font-semibold text-white focus:ring-0 w-20" min="50" type="number" value="50"/>
+<span class="text-xs text-gray-500 font-medium">Mín. 50</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="mt-4">
+<div class="flex overflow-x-auto hide-scrollbar gap-6 px-6 py-4">
+<div class="flex flex-col items-center gap-2 shrink-0 group">
+<div class="w-14 h-14 rounded-2xl bg-primary flex items-center justify-center text-black shadow-[0_0_15px_rgba(191,245,73,0.3)]">
+<span class="material-symbols-outlined !text-2xl font-bold">package_2</span>
+</div>
+<span class="text-[11px] font-bold text-primary tracking-wide">Paquetes</span>
+</div>
+<div class="flex flex-col items-center gap-2 shrink-0 opacity-50 grayscale hover:opacity-100 hover:grayscale-0 transition-all">
+<div class="w-14 h-14 rounded-2xl bg-card-dark flex items-center justify-center text-white ring-1 ring-white/10">
+<span class="material-symbols-outlined !text-2xl">meeting_room</span>
+</div>
+<span class="text-[11px] font-bold tracking-wide">Salones</span>
+</div>
+<div class="flex flex-col items-center gap-2 shrink-0 opacity-50 grayscale hover:opacity-100 hover:grayscale-0 transition-all">
+<div class="w-14 h-14 rounded-2xl bg-card-dark flex items-center justify-center text-white ring-1 ring-white/10">
+<span class="material-symbols-outlined !text-2xl">chair</span>
+</div>
+<span class="text-[11px] font-bold tracking-wide">Mobiliario</span>
+</div>
+<div class="flex flex-col items-center gap-2 shrink-0 opacity-50 grayscale hover:opacity-100 hover:grayscale-0 transition-all">
+<div class="w-14 h-14 rounded-2xl bg-card-dark flex items-center justify-center text-white ring-1 ring-white/10">
+<span class="material-symbols-outlined !text-2xl">theater_comedy</span>
+</div>
+<span class="text-[11px] font-bold tracking-wide">Producción</span>
+</div>
+<div class="flex flex-col items-center gap-2 shrink-0 opacity-50 grayscale hover:opacity-100 hover:grayscale-0 transition-all">
+<div class="w-14 h-14 rounded-2xl bg-card-dark flex items-center justify-center text-white ring-1 ring-white/10">
+<span class="material-symbols-outlined !text-2xl">restaurant</span>
+</div>
+<span class="text-[11px] font-bold tracking-wide">Catering</span>
+</div>
+</div>
+</section>
+<section class="px-6 mt-4 flex-1">
+<div class="w-full h-48 rounded-3xl overflow-hidden relative">
+<img alt="Venue background" class="w-full h-full object-cover opacity-40" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4v4UEP0ktC21tC5WRowfc_McTVMRugfuAV2D0Ymps3xmpsRlcSt6jm0vg_64cz7Aokraanq7Bt3pdZzDpTo_3SdtMhi_NI9bM69Q_ApYg4ovNmFWuxDksj5lBUgiqwEYbW5jwFnrWuMBr-XJnrXJidtZ5pOMhrIcBm6A6d6cfg1Xr1ZYitHLoI8uPlQUUyAkIECgBdTfB0x-88QAQgcAVJ-SgVA5bH56LUCdr5wWZXM7m-Up7TDPWYZ31FRgGAz9RehXZ3N337kxj"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background-dark to-transparent"></div>
+<div class="absolute bottom-4 left-4">
+<p class="text-xs font-bold text-primary uppercase tracking-widest mb-1">Destacado</p>
+<h3 class="font-bold">Hacienda Los Morales</h3>
+</div>
+</div>
+</section>
+<div class="mt-auto p-6 pb-10 bg-gradient-to-t from-background-dark via-background-dark to-transparent">
+<button class="w-full bg-primary py-5 rounded-2xl text-black font-black tracking-widest text-sm shadow-[0_10px_30px_rgba(191,245,73,0.2)] flex items-center justify-center gap-3 active:scale-[0.98] transition-transform">
+                BUSCAR DISPONIBILIDAD
+                <span class="material-symbols-outlined font-bold">search</span>
+</button>
+</div>
+<div class="h-2 bg-background-dark"></div>
+</div>
+
+</body></html>

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CRM Messaging &amp; Chat Hub - Reservas.Events</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#bef547",
+              "background-light": "#f7f8f5",
+              "background-dark": "#0D0D0D",
+              "surface-dark": "#181818",
+              "border-dark": "#262626",
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .message-shadow {
+            box-shadow: 0 4px 14px 0 rgba(190, 245, 71, 0.15);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-dark text-white font-display">
+<!-- iOS Status Bar Placeholder -->
+<div class="h-12 w-full bg-background-dark flex items-center justify-between px-6 sticky top-0 z-50">
+<span class="text-sm font-semibold">9:41</span>
+<div class="flex gap-1.5 items-center">
+<span class="material-symbols-outlined text-sm">signal_cellular_alt</span>
+<span class="material-symbols-outlined text-sm">wifi</span>
+<span class="material-symbols-outlined text-sm">battery_full</span>
+</div>
+</div>
+<div class="max-w-md mx-auto min-h-screen flex flex-col">
+<!-- Header Section -->
+<header class="px-4 py-2 border-b border-border-dark bg-background-dark/80 backdrop-blur-md sticky top-12 z-40">
+<div class="flex items-center justify-between mb-4">
+<h1 class="text-2xl font-bold tracking-tight">Mensajería</h1>
+<button class="size-10 flex items-center justify-center rounded-full bg-surface-dark border border-border-dark text-primary">
+<span class="material-symbols-outlined">tune</span>
+</button>
+</div>
+<!-- Search Bar -->
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 group-focus-within:text-primary transition-colors">search</span>
+<input class="w-full bg-surface-dark border-none rounded-xl py-3 pl-10 pr-4 text-sm focus:ring-1 focus:ring-primary placeholder:text-gray-500" placeholder="Buscar conversaciones..." type="text"/>
+</div>
+</header>
+<!-- Conversation List (Mini Horizontal) -->
+<div class="px-4 py-6 border-b border-border-dark">
+<h3 class="text-xs font-bold uppercase tracking-widest text-gray-500 mb-4">Conversaciones recientes</h3>
+<div class="space-y-4">
+<!-- Item 1: Mariana (Active) -->
+<div class="flex items-center gap-4 p-3 rounded-2xl bg-surface-dark border border-primary/20 ring-1 ring-primary/10">
+<div class="relative">
+<div class="size-14 rounded-full bg-cover bg-center border-2 border-primary" data-alt="Client profile picture Mariana Sifuentes" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAyTqzHF3xAj9pHMujhc8cTiS11dx-C_nHgMQsVIr3choxVuFoUc61ZOiBEXFi2wf-HwUSyFoAmCn71bUGwolQoRyPKysLKJQ1YbJggH_M0AnmotUMib8Hz7YH_iWcQl7lBSyjhhw1eUkntefdDbe0PVU48YXmywiesGWofHkOLOHc9adXiI_q_ZGDPP1di00ljj_LxnMIO7DkqVFL5jNP-eX66fFWxH1Grpx-Hr85316GSI9HlKXH4pQKBvqJQu_z7a9hFuqisZ9Ks')"></div>
+<div class="absolute bottom-0 right-0 size-4 bg-green-500 rounded-full border-2 border-surface-dark"></div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-center mb-0.5">
+<h4 class="font-bold text-white truncate">Mariana Sifuentes</h4>
+<span class="text-[10px] text-primary font-bold">14:20</span>
+</div>
+<p class="text-sm text-gray-400 truncate">¿Cuál es el menú de 3 tiempos...?</p>
+<div class="mt-1 flex items-center gap-2">
+<span class="px-1.5 py-0.5 rounded-full bg-primary/20 text-primary text-[10px] font-bold">CLIENTE</span>
+</div>
+</div>
+<div class="flex flex-col items-end gap-2">
+<div class="size-6 bg-primary rounded-full flex items-center justify-center">
+<span class="text-[10px] font-black text-black">2</span>
+</div>
+</div>
+</div>
+<!-- Item 2: Oscar Guerrero -->
+<div class="flex items-center gap-4 p-3 rounded-2xl hover:bg-surface-dark transition-colors cursor-pointer">
+<div class="relative">
+<div class="size-14 rounded-full bg-cover bg-center border border-border-dark" data-alt="Client profile picture Oscar Guerrero" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDPtTYl147exIHpdK6WQNeaNRdTbD8gP13Mho9Brz5OKkm-89p5nH6s657NL9GIL2qQbdy08s2QCX0TzaBb10xIOyll23e6AWgeTMFfHCDyOF51LOVrBQuShVDMfsNaAQqHDi0iMWP87F3kptf75h3Zy0Rx6g45HpMXwEjADwIJc1sC8HDeNQyKkmqy56UdqKFzZDEpC8ZYE1oX57jTPB9U8UUqaq3OFkulvAfGhKEd0HChv5vkvHIddbEE8R2rLep7OHN_DyluVNjl')"></div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-center mb-0.5">
+<h4 class="font-bold text-white truncate">Oscar Guerrero</h4>
+<span class="text-[10px] text-gray-500">Ayer</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-primary">done_all</span>
+<p class="text-sm text-gray-500 truncate">Contrato firmado, gracias.</p>
+</div>
+</div>
+</div>
+<!-- Item 3: Villa Ferré (Vendor) -->
+<div class="flex items-center gap-4 p-3 rounded-2xl hover:bg-surface-dark transition-colors cursor-pointer">
+<div class="relative">
+<div class="size-14 rounded-full bg-cover bg-center border border-border-dark" data-alt="Vendor logo Villa Ferre" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCG7czqzUcEWL5stY9zbX5q7Bx_NxOHnFyAs-fJB9BTuCMFq2XeW1QY8Pt_dM7v_KNA1KYVoWtUoBo2q9U-26lUs6h7sstxCuYi7IKc-Zgg7r3k6BIdG981LRrztwcJ_wp7cwD0w9t_zb59oiQOJ8doyePXssK0DHdSEcINQUbo0YcP0cAO9Q7U_Xsuoty4evByxAKT8SWpsGXveA2ifeUWEftbiXU2MQUYXATukqsBMv197Nd386PPo-9qOXAEu9DXXz1tZ2OX8A1J')"></div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-center mb-0.5">
+<h4 class="font-bold text-white truncate">Villa Ferré</h4>
+<span class="text-[10px] text-gray-500">Lun</span>
+</div>
+<p class="text-sm text-gray-500 truncate">Confirmación de fecha recibida.</p>
+<div class="mt-1">
+<span class="px-1.5 py-0.5 rounded-full bg-blue-500/10 text-blue-400 text-[10px] font-bold uppercase tracking-wider">Proveedor</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Active Chat Interface Placeholder -->
+<main class="flex-1 flex flex-col bg-background-dark overflow-hidden">
+<!-- Active Header -->
+<div class="px-4 py-3 flex items-center justify-between border-b border-border-dark">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-cover bg-center border border-primary/30" data-alt="Current contact avatar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBS--o7wK1erq5Qyf9itCzgn7IWt3im4bGCThP8MnNTFNsPoSavgDb0ObJ009YcaWT92GNKJnlCcMmbm5415F7mBo1P7u9t4eAwX8JiEUavUO9_ef1LyrWESibAv03V9XW0jivi2u9lTCAI5JxXkjODh_xJ5-5QI7MUIDoRn_9yEpJX-wjSO5x7b8AskFngHMWwi9GBnOmIWmBKd9DARsqfFuBBOAxTXYFEh8OaC2C66C8G7oELswLVW6BegWXu_pqjvZTkeiosOKAP')"></div>
+<div>
+<div class="flex items-center gap-2">
+<h5 class="text-sm font-bold">Mariana Sifuentes</h5>
+<span class="size-2 bg-green-500 rounded-full"></span>
+</div>
+<div class="flex items-center gap-1 text-[10px] text-primary font-medium">
+<span class="material-symbols-outlined text-[12px]">event</span>
+<span class="underline">Posada Navideña G&amp;G</span>
+</div>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="size-9 rounded-full bg-surface-dark flex items-center justify-center border border-border-dark"><span class="material-symbols-outlined text-[20px]">call</span></button>
+<button class="size-9 rounded-full bg-surface-dark flex items-center justify-center border border-border-dark"><span class="material-symbols-outlined text-[20px]">videocam</span></button>
+</div>
+</div>
+<!-- Messages Area -->
+<div class="flex-1 overflow-y-auto p-4 space-y-6">
+<!-- Timestamp -->
+<div class="flex justify-center">
+<span class="text-[10px] font-bold text-gray-600 bg-surface-dark px-3 py-1 rounded-full uppercase tracking-widest">Hoy</span>
+</div>
+<!-- Client Message -->
+<div class="flex gap-3 max-w-[85%]">
+<div class="flex flex-col gap-1">
+<div class="bg-surface-dark border border-border-dark p-4 rounded-2xl rounded-tl-none">
+<p class="text-sm text-gray-200 leading-relaxed">Hola, buenos días. ¿Cuál es el menú de 3 tiempos disponible para diciembre?</p>
+</div>
+<span class="text-[10px] text-gray-600 ml-1">10:15 AM</span>
+</div>
+</div>
+<!-- Staff Message -->
+<div class="flex flex-row-reverse gap-3 max-w-[85%] ml-auto">
+<div class="flex flex-col items-end gap-1">
+<div class="bg-primary p-4 rounded-2xl rounded-tr-none message-shadow">
+<p class="text-sm text-black font-semibold leading-relaxed">¡Hola Mariana! Te adjunto nuestra propuesta de temporada. Incluye opciones de pavo y lomo.</p>
+</div>
+<div class="flex items-center gap-1 mr-1">
+<span class="text-[10px] text-gray-600">Entregado</span>
+<span class="material-symbols-outlined text-[14px] text-primary">done_all</span>
+</div>
+</div>
+</div>
+<!-- Client Message -->
+<div class="flex gap-3 max-w-[85%]">
+<div class="flex flex-col gap-1">
+<div class="bg-surface-dark border border-border-dark p-4 rounded-2xl rounded-tl-none">
+<p class="text-sm text-gray-200 leading-relaxed">Perfecto, ¿me podrían mandar la cotización formal para 150 personas?</p>
+</div>
+<span class="text-[10px] text-gray-600 ml-1">10:22 AM</span>
+</div>
+</div>
+</div>
+<!-- Chat Actions / Input Area -->
+<div class="p-4 bg-background-dark/95 border-t border-border-dark space-y-4">
+<!-- Utility Row -->
+<div class="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
+<button class="flex items-center gap-2 bg-surface-dark border border-border-dark px-4 py-2 rounded-full whitespace-nowrap">
+<span class="material-symbols-outlined text-[18px] text-primary">description</span>
+<span class="text-xs font-semibold">Contrato</span>
+</button>
+<button class="flex items-center gap-2 bg-surface-dark border border-border-dark px-4 py-2 rounded-full whitespace-nowrap">
+<span class="material-symbols-outlined text-[18px] text-primary">request_quote</span>
+<span class="text-xs font-semibold">Cotización</span>
+</button>
+<button class="flex items-center gap-2 bg-surface-dark border border-border-dark px-4 py-2 rounded-full whitespace-nowrap">
+<span class="material-symbols-outlined text-[18px] text-primary">image</span>
+<span class="text-xs font-semibold">Imagen</span>
+</button>
+</div>
+<!-- Input Field -->
+<div class="flex items-center gap-3">
+<button class="size-11 flex items-center justify-center rounded-full bg-surface-dark border border-border-dark text-gray-400">
+<span class="material-symbols-outlined">notifications_active</span>
+</button>
+<div class="flex-1 relative">
+<input class="w-full bg-surface-dark border-border-dark border rounded-full py-3 px-5 text-sm focus:ring-1 focus:ring-primary focus:border-primary placeholder:text-gray-500" placeholder="Escribe un mensaje..." type="text"/>
+</div>
+<button class="size-11 flex items-center justify-center rounded-full bg-primary text-black shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined font-bold">send</span>
+</button>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="flex gap-2 border-t border-border-dark bg-background-dark px-4 pb-8 pt-3 sticky bottom-0 z-50">
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-gray-500" href="#">
+<span class="material-symbols-outlined">home</span>
+<p class="text-[10px] font-medium leading-normal tracking-wide">Inicio</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-gray-500" href="#">
+<span class="material-symbols-outlined">calendar_month</span>
+<p class="text-[10px] font-medium leading-normal tracking-wide">Eventos</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined font-fill" style="font-variation-settings: 'FILL' 1;">chat</span>
+<p class="text-[10px] font-bold leading-normal tracking-wide">Mensajes</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-gray-500" href="#">
+<span class="material-symbols-outlined">settings</span>
+<p class="text-[10px] font-medium leading-normal tracking-wide">Ajustes</p>
+</a>
+</nav>
+</div>
+</body></html>

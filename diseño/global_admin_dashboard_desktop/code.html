@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Global Admin Dashboard Desktop</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#bef547",
+                        "background-light": "#f7f8f5",
+                        "background-dark": "#1c2210",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .neon-glow { text-shadow: 0 0 10px rgba(190, 245, 71, 0.4); }
+        .chart-gradient { fill: url(#neonGradient); }
+        .custom-scrollbar::-webkit-scrollbar { height: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #3d4922; border-radius: 10px; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white min-h-screen pb-24">
+<!-- Header Section -->
+<header class="sticky top-0 z-20 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-primary/10 px-4 py-4 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="bg-primary rounded-lg p-2 flex items-center justify-center">
+<span class="material-symbols-outlined text-background-dark font-bold">shield_person</span>
+</div>
+<div>
+<h1 class="text-lg font-bold tracking-tight">Global Admin</h1>
+<p class="text-xs text-primary/70 font-medium">Operational Hub • Live</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="size-10 rounded-full bg-primary/10 flex items-center justify-center border border-primary/20">
+<span class="material-symbols-outlined text-primary text-xl">notifications</span>
+</button>
+<div class="size-10 rounded-full overflow-hidden border-2 border-primary">
+<img class="w-full h-full object-cover" data-alt="Admin user profile picture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAibxiJFNF9jkeyg_Lps4VHxF2OwD_Itp1Qm4BhE2SbQKpW6AnhZqWlYqdOEEMlDmqBvPePiH0dJ1ENio4hsg4hI0Kkl7EWbRRE8pSPPq9TBJZFjeiE5nejDWFQqkeUruh85-UzlTARqOxWqf-Rm84O4VhW8Jv8owB3cwaK088ccBZlOjxUeBsyp-wl-Kdv8axj6pfdQAzI_F5-wfIBZXnTwayMuMML4Lpxtgh8OzJ2kWQk3zIYqZs_b_X1eSSaeDUTr_5IcSvI79ip"/>
+</div>
+</div>
+</header>
+<!-- KPI Summary Row -->
+<section class="p-4 grid grid-cols-2 gap-4">
+<div class="bg-primary/10 border border-primary/20 rounded-xl p-4">
+<p class="text-primary/70 text-xs font-semibold uppercase tracking-wider">Uptime Global</p>
+<div class="flex items-end gap-2 mt-1">
+<span class="text-2xl font-bold">99.98%</span>
+<span class="material-symbols-outlined text-primary text-sm mb-1">trending_up</span>
+</div>
+</div>
+<div class="bg-primary/10 border border-primary/20 rounded-xl p-4">
+<p class="text-primary/70 text-xs font-semibold uppercase tracking-wider">Active Nodes</p>
+<div class="flex items-end gap-2 mt-1">
+<span class="text-2xl font-bold">1,204</span>
+<span class="material-symbols-outlined text-primary text-sm mb-1">sensors</span>
+</div>
+</div>
+</section>
+<!-- Main Charts Section -->
+<main class="px-4 space-y-6">
+<!-- Chart 1: Ingresos Totales -->
+<div class="bg-background-light dark:bg-[#232b14] rounded-xl p-5 border border-primary/5 shadow-xl">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h2 class="text-primary font-bold text-sm uppercase tracking-widest">Ingresos Totales</h2>
+<p class="text-3xl font-black mt-1">$458.2k</p>
+</div>
+<div class="bg-primary text-background-dark text-[10px] font-bold px-2 py-1 rounded">+15.2%</div>
+</div>
+<div class="h-40 w-full">
+<svg height="100%" preserveaspectratio="none" viewbox="0 0 400 150" width="100%">
+<defs>
+<lineargradient id="neonGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#bef547" stop-opacity="0.4"></stop>
+<stop offset="100%" stop-color="#bef547" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<path class="chart-gradient" d="M0 150 L0 100 Q50 80 100 90 T200 60 T300 40 T400 20 L400 150 Z"></path>
+<path d="M0 100 Q50 80 100 90 T200 60 T300 40 T400 20" fill="none" stroke="#bef547" stroke-linecap="round" stroke-width="3"></path>
+<circle cx="400" cy="20" fill="#bef547" r="4"></circle>
+</svg>
+</div>
+<div class="flex justify-between mt-2 text-[10px] text-white/40 font-bold uppercase">
+<span>Lun</span><span>Mar</span><span>Mie</span><span>Jue</span><span>Vie</span><span>Sab</span><span>Dom</span>
+</div>
+</div>
+<!-- Chart 2: Comisiones -->
+<div class="bg-background-light dark:bg-[#232b14] rounded-xl p-5 border border-primary/5 shadow-xl">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h2 class="text-primary font-bold text-sm uppercase tracking-widest">Comisiones</h2>
+<p class="text-3xl font-black mt-1">$57.2k</p>
+</div>
+<div class="bg-red-500 text-white text-[10px] font-bold px-2 py-1 rounded">-2.1%</div>
+</div>
+<div class="h-40 w-full">
+<svg height="100%" preserveaspectratio="none" viewbox="0 0 400 150" width="100%">
+<path d="M0 150 L0 40 Q50 60 100 50 T200 80 T300 70 T400 90 L400 150 Z" fill="url(#neonGradient)"></path>
+<path d="M0 40 Q50 60 100 50 T200 80 T300 70 T400 90" fill="none" stroke="#bef547" stroke-dasharray="8 4" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+</div>
+<div class="flex justify-between mt-2 text-[10px] text-white/40 font-bold uppercase">
+<span>Lun</span><span>Mar</span><span>Mie</span><span>Jue</span><span>Vie</span><span>Sab</span><span>Dom</span>
+</div>
+</div>
+<!-- Secondary Row: Providers and Alerts -->
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<h3 class="text-lg font-bold">Acciones Pendientes</h3>
+<span class="text-primary text-xs font-bold underline">Ver Todo</span>
+</div>
+<div class="flex gap-4 overflow-x-auto pb-4 custom-scrollbar snap-x">
+<!-- Card 1: New Providers -->
+<div class="min-w-[280px] bg-white dark:bg-[#2b3418] rounded-xl p-4 border-l-4 border-primary snap-start">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-primary">person_add</span>
+<h4 class="font-bold">Proveedores a Aprobar</h4>
+</div>
+<div class="space-y-3">
+<div class="flex items-center justify-between bg-black/20 p-2 rounded-lg">
+<div class="flex items-center gap-2">
+<div class="size-8 rounded bg-primary/20 flex items-center justify-center font-bold text-primary text-xs">AM</div>
+<div>
+<p class="text-xs font-bold">Acme Logistics</p>
+<p class="text-[10px] opacity-60">ID: 99421</p>
+</div>
+</div>
+<div class="flex gap-1">
+<button class="size-6 bg-primary rounded flex items-center justify-center"><span class="material-symbols-outlined text-background-dark text-sm">check</span></button>
+<button class="size-6 bg-red-500/20 text-red-500 rounded flex items-center justify-center"><span class="material-symbols-outlined text-sm">close</span></button>
+</div>
+</div>
+<div class="flex items-center justify-between bg-black/20 p-2 rounded-lg">
+<div class="flex items-center gap-2">
+<div class="size-8 rounded bg-primary/20 flex items-center justify-center font-bold text-primary text-xs">ST</div>
+<div>
+<p class="text-xs font-bold">Swift Trans</p>
+<p class="text-[10px] opacity-60">ID: 88102</p>
+</div>
+</div>
+<div class="flex gap-1">
+<button class="size-6 bg-primary rounded flex items-center justify-center"><span class="material-symbols-outlined text-background-dark text-sm">check</span></button>
+<button class="size-6 bg-red-500/20 text-red-500 rounded flex items-center justify-center"><span class="material-symbols-outlined text-sm">close</span></button>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 2: Alerts -->
+<div class="min-w-[280px] bg-white dark:bg-[#2b3418] rounded-xl p-4 border-l-4 border-red-500 snap-start">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-red-500">warning</span>
+<h4 class="font-bold">Alertas del Sistema</h4>
+</div>
+<div class="space-y-3">
+<div class="bg-red-500/10 p-2 rounded-lg border border-red-500/20">
+<div class="flex items-center justify-between">
+<span class="text-[10px] font-bold text-red-500 uppercase">Critical</span>
+<span class="text-[10px] opacity-50">2m ago</span>
+</div>
+<p class="text-xs mt-1">Gateway Asia #04 Connection Timeout</p>
+</div>
+<div class="bg-yellow-500/10 p-2 rounded-lg border border-yellow-500/20">
+<div class="flex items-center justify-between">
+<span class="text-[10px] font-bold text-yellow-500 uppercase">Warning</span>
+<span class="text-[10px] opacity-50">15m ago</span>
+</div>
+<p class="text-xs mt-1">S3 Bucket 85% Storage Capacity reached</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Transactions Table Section -->
+<div class="space-y-4 pt-4">
+<div class="flex items-center justify-between">
+<h3 class="text-lg font-bold">Transacciones Globales</h3>
+<div class="flex gap-2">
+<button class="size-8 bg-primary/10 rounded flex items-center justify-center border border-primary/20"><span class="material-symbols-outlined text-primary text-lg">filter_list</span></button>
+<button class="size-8 bg-primary/10 rounded flex items-center justify-center border border-primary/20"><span class="material-symbols-outlined text-primary text-lg">search</span></button>
+</div>
+</div>
+<div class="bg-background-light dark:bg-[#232b14] rounded-xl overflow-hidden border border-primary/10 shadow-lg">
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm border-collapse">
+<thead class="bg-primary/5 text-primary/70 text-[10px] font-bold uppercase">
+<tr>
+<th class="px-4 py-3 border-b border-primary/10">ID</th>
+<th class="px-4 py-3 border-b border-primary/10">Usuario</th>
+<th class="px-4 py-3 border-b border-primary/10">Monto</th>
+<th class="px-4 py-3 border-b border-primary/10 text-right">Estado</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-primary/5">
+<tr>
+<td class="px-4 py-4 font-mono text-[10px]">#TR-4592</td>
+<td class="px-4 py-4">
+<p class="font-bold text-xs truncate max-w-[80px]">M. Ross</p>
+</td>
+<td class="px-4 py-4 font-bold">$1,250</td>
+<td class="px-4 py-4 text-right">
+<span class="bg-primary/20 text-primary px-2 py-0.5 rounded text-[9px] font-bold uppercase">Éxito</span>
+</td>
+</tr>
+<tr>
+<td class="px-4 py-4 font-mono text-[10px]">#TR-4593</td>
+<td class="px-4 py-4">
+<p class="font-bold text-xs truncate max-w-[80px]">J. Doe</p>
+</td>
+<td class="px-4 py-4 font-bold">$4,800</td>
+<td class="px-4 py-4 text-right">
+<span class="bg-yellow-500/20 text-yellow-500 px-2 py-0.5 rounded text-[9px] font-bold uppercase">Pendiente</span>
+</td>
+</tr>
+<tr>
+<td class="px-4 py-4 font-mono text-[10px]">#TR-4594</td>
+<td class="px-4 py-4">
+<p class="font-bold text-xs truncate max-w-[80px]">S. Chen</p>
+</td>
+<td class="px-4 py-4 font-bold">$720</td>
+<td class="px-4 py-4 text-right">
+<span class="bg-red-500/20 text-red-500 px-2 py-0.5 rounded text-[9px] font-bold uppercase">Fallido</span>
+</td>
+</tr>
+<tr>
+<td class="px-4 py-4 font-mono text-[10px]">#TR-4595</td>
+<td class="px-4 py-4">
+<p class="font-bold text-xs truncate max-w-[80px]">B. King</p>
+</td>
+<td class="px-4 py-4 font-bold">$12,400</td>
+<td class="px-4 py-4 text-right">
+<span class="bg-primary/20 text-primary px-2 py-0.5 rounded text-[9px] font-bold uppercase">Éxito</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-4 py-3 bg-primary/5 text-center">
+<button class="text-[10px] font-bold text-primary uppercase tracking-widest">Ver Historial Completo</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 right-0 z-30 bg-background-light dark:bg-[#1d2310] border-t border-primary/20 px-6 py-3 flex justify-between items-center">
+<a class="flex flex-col items-center gap-1 group" href="#">
+<span class="material-symbols-outlined text-primary font-variation-fill-1">grid_view</span>
+<span class="text-[10px] font-bold text-primary">Panel</span>
+</a>
+<a class="flex flex-col items-center gap-1 group opacity-40 hover:opacity-100 transition-opacity" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-[10px] font-bold">Métricas</span>
+</a>
+<a class="flex flex-col items-center gap-1 group opacity-40 hover:opacity-100 transition-opacity" href="#">
+<span class="material-symbols-outlined">rule</span>
+<span class="text-[10px] font-bold">Aprobación</span>
+</a>
+<a class="flex flex-col items-center gap-1 group opacity-40 hover:opacity-100 transition-opacity" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-bold">Ajustes</span>
+</a>
+</nav>
+<!-- Floating Action Button for quick admin tasks -->
+<button class="fixed bottom-20 right-4 size-14 bg-primary text-background-dark rounded-full shadow-2xl flex items-center justify-center z-40 ring-4 ring-primary/10">
+<span class="material-symbols-outlined font-bold">add</span>
+</button>
+</body></html>

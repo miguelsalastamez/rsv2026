@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Booking Details - Reservas.Events</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#BFF549",
+                        "background-light": "#f7f8f5",
+                        "background-dark": "#0D0D0D",
+                        "card-dark": "#181818",
+                        "button-dark": "#212121",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .neon-glow {
+            box-shadow: 0 0 15px rgba(191, 245, 73, 0.3);
+        }
+        .blur-backdrop {
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white min-h-screen pb-32">
+<nav class="sticky top-0 z-50 flex items-center justify-between px-4 py-4 bg-background-dark/80 blur-backdrop">
+<button class="flex items-center justify-center size-10 rounded-full hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-white">arrow_back_ios_new</span>
+</button>
+<h1 class="text-sm font-semibold tracking-wide uppercase text-slate-400">Detalles de la Reserva</h1>
+<button class="flex items-center justify-center size-10 rounded-full hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-white">more_vert</span>
+</button>
+</nav>
+<main class="max-w-md mx-auto">
+<div class="px-4 py-2">
+<div class="relative h-64 w-full rounded-xl overflow-hidden group">
+<img alt="Posada Navideña G&amp;G Venue" class="w-full h-full object-cover" data-alt="Elegant holiday party venue with festive decorations" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZsFAj1pYflxii7XW-QFpuJc_32ti_FyPfLML5bq38DCYZKN1GKagXl-hgdO9KTe4ikhOUU030x9__myfTgNu_BWDXbs1A3qPD-mz6jJjfWcwR71LSnKxgxnBc1HkiDHSspE0yUtOdDuRsudbsqSb-VnqFioNOIA18ju2smqlWKZsb1LmmdlKuLt7I7M49NTW9g-sYq4ICQhbfflvFgNRPoBF5UYQzd0vmme1WCxf8SXYOcxft67npOFQwlgWSBQvzHa8UHrl2AO5Y"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+<div class="absolute top-4 right-4">
+<span class="bg-primary text-black px-3 py-1 rounded-full text-xs font-bold tracking-wider flex items-center gap-1 neon-glow">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1">check_circle</span>
+                        CONFIRMADO
+                    </span>
+</div>
+</div>
+</div>
+<section class="px-6 pt-6 pb-4">
+<h2 class="text-3xl font-bold leading-tight mb-6">Posada Navideña G&amp;G</h2>
+<div class="space-y-4">
+<div class="flex items-start gap-4">
+<div class="size-10 rounded-lg bg-card-dark flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary">calendar_today</span>
+</div>
+<div>
+<p class="text-base font-medium">Viernes, 15 de Diciembre, 2024</p>
+<p class="text-sm text-slate-400">8:00 PM - 1:00 AM</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="size-10 rounded-lg bg-card-dark flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary">location_on</span>
+</div>
+<div class="flex-1">
+<p class="text-base font-medium">Villa Ferré, Saltillo</p>
+<button class="text-primary text-sm font-semibold mt-1">Ver en el mapa</button>
+</div>
+<span class="material-symbols-outlined text-slate-600">chevron_right</span>
+</div>
+</div>
+</section>
+<section class="px-6 py-4">
+<h3 class="text-sm font-bold tracking-widest uppercase text-slate-500 mb-4">Servicios Incluidos</h3>
+<div class="bg-card-dark rounded-xl p-4 space-y-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1">check_circle</span>
+<span class="text-sm font-medium">Banquete de 3 tiempos</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1">check_circle</span>
+<span class="text-sm font-medium">Barra Libre de refrescos</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1">check_circle</span>
+<span class="text-sm font-medium">Música y Producción</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1">check_circle</span>
+<span class="text-sm font-medium text-primary">12 Meseros (Agregado)</span>
+</div>
+</div>
+</section>
+<section class="px-6 py-4">
+<h3 class="text-sm font-bold tracking-widest uppercase text-slate-500 mb-4">Resumen Financiero</h3>
+<div class="bg-card-dark rounded-xl p-6">
+<div class="space-y-2 mb-6">
+<div class="flex justify-between text-sm">
+<span class="text-slate-400">Precio Base</span>
+<span>$93,500</span>
+</div>
+<div class="flex justify-between text-sm">
+<span class="text-slate-400">Extras</span>
+<span class="text-primary">+$7,800</span>
+</div>
+<div class="pt-2 mt-2 border-t border-white/5 flex justify-between items-end">
+<span class="text-base font-bold">Total</span>
+<span class="text-2xl font-bold text-white">$101,300</span>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-xs font-semibold uppercase tracking-tighter">
+<span class="text-primary">Pagado: $85,000</span>
+<span class="text-slate-500">Saldo: $16,300</span>
+</div>
+<div class="h-2 w-full bg-white/10 rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full neon-glow" style="width: 84%"></div>
+</div>
+<p class="text-[10px] text-center text-slate-500 mt-2 italic">Próximo pago vence el 1 de Diciembre</p>
+</div>
+</div>
+</section>
+<section class="px-6 py-4">
+<div class="flex justify-around items-start">
+<div class="flex flex-col items-center gap-2">
+<button class="size-14 rounded-full bg-button-dark flex items-center justify-center hover:bg-white/10 transition-all active:scale-95 group">
+<span class="material-symbols-outlined text-primary">ios_share</span>
+</button>
+<span class="text-[11px] font-medium text-white/80 uppercase tracking-wider">Compartir</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<button class="size-14 rounded-full bg-button-dark flex items-center justify-center hover:bg-white/10 transition-all active:scale-95 group">
+<span class="material-symbols-outlined text-primary">print</span>
+</button>
+<span class="text-[11px] font-medium text-white/80 uppercase tracking-wider">Imprimir PDF</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<button class="size-14 rounded-full bg-button-dark flex items-center justify-center hover:bg-white/10 transition-all active:scale-95 group">
+<span class="material-symbols-outlined text-primary">calendar_add_on</span>
+</button>
+<span class="text-[11px] font-medium text-white/80 uppercase tracking-wider">Agendar</span>
+</div>
+</div>
+</section>
+<section class="px-6 py-4 mb-10">
+<div class="flex items-center justify-between p-4 border border-white/10 rounded-xl bg-card-dark/30">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full overflow-hidden bg-slate-800">
+<img alt="Planner Profile" data-alt="Event planner professional portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSVEzmQTAUXtLCQ5jXyEsZfW-2cquzm5BfscAAAK13qDqcH57u4me_jKT8ZWSP9eA0JQBzCmis6E2U2x3vysi2VXWo_6fJtd3N9RuLgcgCE9hzQ0PP_l57uttpEVFqyStNSmsdaxiWBaxwn1c4znUDUBtFpUqq3dDPCvP6KDX6envCRJqxmSpx2IjatlsbByULwBpPVASHKZGo_uykhdyTmVlCtlOzXqkx4W5UIKtre3lKsiw-7CdNyeF7ee8QNh5UmBouyBmGYXeM"/>
+</div>
+<div>
+<p class="text-xs text-slate-400">Tu Event Planner</p>
+<p class="text-sm font-semibold text-white">Sofía Martínez</p>
+</div>
+</div>
+<button class="bg-white/10 hover:bg-white/20 px-4 py-2 rounded-lg text-xs font-bold transition-colors">
+                    CONTACTAR
+                </button>
+</div>
+</section>
+</main>
+<div class="fixed bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-background-dark via-background-dark to-transparent pt-12">
+<div class="max-w-md mx-auto space-y-3">
+<button class="w-full bg-primary text-black font-bold py-4 rounded-xl flex items-center justify-center gap-2 neon-glow hover:opacity-90 active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">qr_code_2</span>
+                OBTENER CÓDIGO QR
+            </button>
+<div class="h-6 w-full flex justify-center items-center">
+<div class="w-32 h-1 bg-white/20 rounded-full"></div>
+</div>
+</div>
+</div>
+
+</body></html>

@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Service Details Day Mode - Reservas.Events</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#BFF549",
+                        "primary-dark": "#2D5A27",
+                        "charcoal": "#1A1A1A",
+                        "background-light": "#FFFFFF",
+                        "surface-light": "#F9F9F9",
+                        "border-light": "#E5E7EB",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "0.75rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    backgroundImage: {
+                        'neon-gradient': 'linear-gradient(135deg, #BFF549 0%, #2D5A27 100%)',
+                    }
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer base {
+            body {
+                font-family: 'Inter', sans-serif;
+                -webkit-tap-highlight-color: transparent;
+                min-height: 100dvh;
+                background-color: #FFFFFF;
+                color: #1A1A1A;
+            }
+        }
+        .neon-gradient-btn {
+            background: linear-gradient(135deg, #BFF549 0%, #2D5A27 100%);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #F3F4F6;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #BFF549;
+            border-radius: 10px;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .logo-gradient {
+            background: linear-gradient(135deg, #BFF549 0%, #2D5A27 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light text-charcoal antialiased font-display">
+<div class="relative flex min-h-screen w-full max-w-[430px] mx-auto flex-col bg-background-light shadow-2xl overflow-hidden">
+<header class="sticky top-0 z-50 flex items-center bg-white/90 backdrop-blur-md p-4 justify-between border-b border-border-light">
+<div class="flex items-center gap-3">
+<div class="flex size-9 items-center justify-center rounded-lg bg-white shadow-sm border border-gray-100">
+<span class="text-xl font-black logo-gradient">RE</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] font-bold uppercase tracking-tighter text-charcoal/40 leading-none">Reservas</span>
+<span class="text-xs font-bold text-charcoal leading-none">Events</span>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="flex size-10 items-center justify-center rounded-full hover:bg-gray-100 transition-colors text-charcoal">
+<span class="material-symbols-outlined">share</span>
+</button>
+<button class="flex size-10 items-center justify-center rounded-full hover:bg-gray-100 transition-colors text-charcoal">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</header>
+<main class="flex-1 overflow-y-auto custom-scrollbar pb-32">
+<section class="relative w-full overflow-hidden pt-2">
+<div class="flex overflow-x-auto snap-x snap-mandatory hide-scrollbar gap-3 px-4 py-2">
+<div class="snap-center shrink-0 w-[88%] aspect-[16/10] rounded-2xl overflow-hidden bg-gray-100 shadow-sm">
+<img alt="Event Setup 1" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgR612TdgYs9_NqKP9gaTTMDGLPCY2-4ER1JFxTMjo1cGhyaC8iCrX2fmw2edcZLpgXUyfAgXaneuE3F9UiWqpnNw3iKtIqWbbpyYKWhTCIPdX1oloHeCt-bh0tovQzDSDqw3IQfJc0s9jWpMVk-3TWYTaX01WyCB-nhZa1lsQqDu7PO8ysUUZdZQ5cP-4PADyBeT0jjwDCvWX4Nrom-QZUrCsRn3xzd45qjFjbXij4M7jd9E5JwgSts9xFfklWLxLVhfCen3dPGbo"/>
+</div>
+<div class="snap-center shrink-0 w-[88%] aspect-[16/10] rounded-2xl overflow-hidden bg-gray-100 shadow-sm">
+<img alt="Event Setup 2" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_T0uRj5ynJhwVGZ2LRZVGMqL7RMeITZ-5LbC6yLNymA59crQ6fiib_zf3TkZUk_ZyM2XE9y9TpD22XpOD1U2JYEUG3-RA5vzkRl_Te5TJ9gfxIp4XZpmJH56xWQFMa6omqt5x5kq62-8AvvdFNLkdH1QJ9WEfNhkyOl1HsHMgygcgGuTo3Jgh_vtbd2SjJUW5fxtyNIVbs2d07ntvQYGaI8JM23NCAtNL_axdgdy--odmjYfoSpa9i6zUzm3FO-mwxmaoLdXrPLLJ"/>
+</div>
+<div class="snap-center shrink-0 w-[88%] aspect-[16/10] rounded-2xl overflow-hidden bg-gray-100 shadow-sm">
+<img alt="Event Setup 3" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBal9WFBMRNPUdGRXruZPotv2ANm0k0S1Rhuf8deoadcNU0cI_I8-FdfUYy70clybmHJVkLkh9WrvTMl1oQ0HvXtHCZNSYmcJATnTqS65XeryksUXMWB7Je89Xw1hUmPWO2lMtIzavGfhhcUFLWQFSARTfZJ6WX7LQrPSiWYMgD5gM37p4iCSS9IGJJRMnPMcrDNhQCFe-32xCKdyUOQjR1RZ5GclFQnrri49kVKCOyI-p5sJdPoFkdoWkVcYf6cL3DYknbsrjBO4hT"/>
+</div>
+</div>
+<div class="flex justify-center gap-1.5 mt-3">
+<div class="w-6 h-1.5 bg-primary rounded-full"></div>
+<div class="w-1.5 h-1.5 bg-gray-200 rounded-full"></div>
+<div class="w-1.5 h-1.5 bg-gray-200 rounded-full"></div>
+</div>
+</section>
+<section class="px-5 pt-6 pb-4 space-y-4">
+<h2 class="text-charcoal text-2xl font-bold leading-tight">
+                Paquetes todo incluido para <br/>
+<span class="text-primary-dark">Posadas Saltillo ✅</span>
+</h2>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1.5 rounded-full bg-gray-100 border border-gray-200 text-[10px] font-bold uppercase tracking-wider text-charcoal/70">Fiestas</span>
+<span class="px-3 py-1.5 rounded-full bg-primary/20 border border-primary/40 text-[10px] font-bold uppercase tracking-wider text-primary-dark">Posadas</span>
+<span class="px-3 py-1.5 rounded-full bg-gray-100 border border-gray-200 text-[10px] font-bold uppercase tracking-wider text-charcoal/70">Producción</span>
+</div>
+</section>
+<section class="px-5 py-4">
+<div class="relative w-full aspect-video rounded-2xl overflow-hidden group cursor-pointer border border-gray-200 bg-surface-light shadow-sm">
+<img alt="Video preview" class="w-full h-full object-cover opacity-80" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8wU_R9F_mTgsk6EbDC1ZqUzJaeNKx8roauYRwm6Q8I_4W1j38W0wfXH_kFMLPVGt5ei7wRDATDepX4PTWod8uKM22BsY1uAv-oxR6_B-Kvvvex64M5SIOuGr7jllkGSryvFF72yadQ6CiTaeKrPXCdwCVMslCMqMmQBdx5Ku6T8VKr1IRlALyeta_JYUMSDWy8P2YK8hl3VqHCD0VKNdIt5rO2DXy0D3saTkRdbGkElTnuEBm-gO-_fG14BHy5hsRn79DwJZorsJu"/>
+<div class="absolute inset-0 flex items-center justify-center bg-black/5">
+<div class="size-16 rounded-full bg-primary flex items-center justify-center shadow-xl group-active:scale-95 transition-transform border-4 border-white">
+<span class="material-symbols-outlined text-charcoal text-4xl fill-[1]">play_arrow</span>
+</div>
+</div>
+<div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/50 to-transparent">
+<p class="text-white text-sm font-semibold">Mira cómo transformamos tu evento</p>
+</div>
+</div>
+</section>
+<div class="px-5 my-6">
+<div class="h-px bg-gray-100 w-full"></div>
+</div>
+<div class="px-4 space-y-8">
+<section class="space-y-3">
+<h3 class="text-charcoal/40 text-[10px] font-bold uppercase tracking-widest px-1">Variation 1: Simple Add</h3>
+<div class="group flex flex-col bg-white rounded-2xl overflow-hidden shadow-sm border border-border-light hover:shadow-md transition-shadow">
+<div class="relative w-full aspect-[16/9] bg-cover bg-center" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDgR612TdgYs9_NqKP9gaTTMDGLPCY2-4ER1JFxTMjo1cGhyaC8iCrX2fmw2edcZLpgXUyfAgXaneuE3F9UiWqpnNw3iKtIqWbbpyYKWhTCIPdX1oloHeCt-bh0tovQzDSDqw3IQfJc0s9jWpMVk-3TWYTaX01WyCB-nhZa1lsQqDu7PO8ysUUZdZQ5cP-4PADyBeT0jjwDCvWX4Nrom-QZUrCsRn3xzd45qjFjbXij4M7jd9E5JwgSts9xFfklWLxLVhfCen3dPGbo");'></div>
+<div class="p-5 flex flex-col gap-4">
+<div class="flex flex-col">
+<h4 class="text-charcoal text-lg font-bold">Meseros</h4>
+<p class="text-gray-500 text-xs mt-1">Personal de servicio para atender invitados</p>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-charcoal text-xl font-bold">$650.00 <span class="text-[10px] font-medium text-gray-400 uppercase tracking-tighter">MXN</span></span>
+</div>
+<button class="w-full h-12 neon-gradient-btn text-white font-bold text-xs tracking-[0.1em] rounded-xl shadow-lg shadow-primary/20 active:scale-[0.98] transition-transform">
+                            AGREGAR A RESERVA
+                        </button>
+</div>
+</div>
+</section>
+<section class="space-y-3">
+<h3 class="text-charcoal/40 text-[10px] font-bold uppercase tracking-widest px-1">Variation 2: Cantidad Variable</h3>
+<div class="group flex flex-col bg-white rounded-2xl overflow-hidden shadow-sm border border-border-light">
+<div class="relative w-full aspect-[16/9] bg-cover bg-center" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC_T0uRj5ynJhwVGZ2LRZVGMqL7RMeITZ-5LbC6yLNymA59crQ6fiib_zf3TkZUk_ZyM2XE9y9TpD22XpOD1U2JYEUG3-RA5vzkRl_Te5TJ9gfxIp4XZpmJH56xWQFMa6omqt5x5kq62-8AvvdFNLkdH1QJ9WEfNhkyOl1HsHMgygcgGuTo3Jgh_vtbd2SjJUW5fxtyNIVbs2d07ntvQYGaI8JM23NCAtNL_axdgdy--odmjYfoSpa9i6zUzm3FO-mwxmaoLdXrPLLJ");'></div>
+<div class="p-5 flex flex-col gap-5">
+<div class="flex flex-col">
+<h4 class="text-charcoal text-lg font-bold">Meseros Premium</h4>
+<p class="text-gray-500 text-xs mt-1">Atención personalizada y bilingüe</p>
+</div>
+<div class="flex items-center justify-between py-4 border-y border-gray-100">
+<span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Cantidad</span>
+<div class="flex items-center gap-4">
+<button class="size-9 flex items-center justify-center rounded-full border border-gray-200 text-charcoal active:bg-gray-100">
+<span class="material-symbols-outlined text-sm">remove</span>
+</button>
+<div class="w-10 text-center text-charcoal font-bold text-lg">04</div>
+<button class="size-9 flex items-center justify-center rounded-full border border-gray-200 text-charcoal active:bg-gray-100">
+<span class="material-symbols-outlined text-sm">add</span>
+</button>
+</div>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="text-charcoal text-xl font-bold">$850.00 <span class="text-[10px] font-medium text-gray-400">c/u</span></span>
+<button class="px-8 h-12 neon-gradient-btn text-white font-bold text-xs tracking-widest rounded-xl shadow-lg shadow-primary/20 active:scale-[0.98] transition-transform">
+                                AGREGAR
+                            </button>
+</div>
+</div>
+</div>
+</section>
+<section class="space-y-3">
+<h3 class="text-charcoal/40 text-[10px] font-bold uppercase tracking-widest px-1">Variation 3: Select Options</h3>
+<div class="group flex flex-col bg-white rounded-2xl overflow-hidden shadow-sm border border-border-light">
+<div class="relative w-full aspect-[16/9] bg-cover bg-center" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBal9WFBMRNPUdGRXruZPotv2ANm0k0S1Rhuf8deoadcNU0cI_I8-FdfUYy70clybmHJVkLkh9WrvTMl1oQ0HvXtHCZNSYmcJATnTqS65XeryksUXMWB7Je89Xw1hUmPWO2lMtIzavGfhhcUFLWQFSARTfZJ6WX7LQrPSiWYMgD5gM37p4iCSS9IGJJRMnPMcrDNhQCFe-32xCKdyUOQjR1RZ5GclFQnrri49kVKCOyI-p5sJdPoFkdoWkVcYf6cL3DYknbsrjBO4hT");'></div>
+<div class="p-5 flex flex-col gap-5">
+<div>
+<h4 class="text-charcoal text-lg font-bold">Servicio de Staff</h4>
+<p class="text-gray-500 text-xs mt-1">Personal de apoyo por horas</p>
+</div>
+<div class="relative">
+<select class="w-full h-12 bg-surface-light border border-gray-200 rounded-xl text-charcoal px-4 appearance-none focus:ring-2 focus:ring-primary focus:border-transparent outline-none text-sm font-medium">
+<option>3 Horas de Servicio</option>
+<option selected="">5 Horas de Servicio</option>
+<option>8 Horas de Servicio</option>
+</select>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-charcoal/30 pointer-events-none">expand_more</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-charcoal text-xl font-bold">$1,200.00</span>
+<button class="px-8 h-12 neon-gradient-btn text-white font-bold text-xs tracking-widest rounded-xl shadow-lg shadow-primary/20 active:scale-[0.98] transition-transform">
+                                SELECCIONAR
+                            </button>
+</div>
+</div>
+</div>
+</section>
+<section class="space-y-3">
+<h3 class="text-charcoal/40 text-[10px] font-bold uppercase tracking-widest px-1">Variation 4: Radio Selection</h3>
+<div class="group flex flex-col bg-white rounded-2xl overflow-hidden shadow-sm border border-border-light">
+<div class="relative w-full aspect-[16/9] bg-cover bg-center" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB8wU_R9F_mTgsk6EbDC1ZqUzJaeNKx8roauYRwm6Q8I_4W1j38W0wfXH_kFMLPVGt5ei7wRDATDepX4PTWod8uKM22BsY1uAv-oxR6_B-Kvvvex64M5SIOuGr7jllkGSryvFF72yadQ6CiTaeKrPXCdwCVMslCMqMmQBdx5Ku6T8VKr1IRlALyeta_JYUMSDWy8P2YK8hl3VqHCD0VKNdIt5rO2DXy0D3saTkRdbGkElTnuEBm-gO-_fG14BHy5hsRn79DwJZorsJu");'></div>
+<div class="p-5 flex flex-col gap-5">
+<div>
+<h4 class="text-charcoal text-lg font-bold">Tipo de Menú</h4>
+<p class="text-gray-500 text-xs mt-1">Selecciona el estilo de tu banquete</p>
+</div>
+<div class="space-y-3">
+<label class="flex items-center justify-between p-4 rounded-xl bg-surface-light border border-primary cursor-pointer transition-colors active:bg-primary/5">
+<span class="text-charcoal text-sm font-semibold">Menú Formal (3 Tiempos)</span>
+<div class="relative flex items-center justify-center">
+<input checked="" class="peer appearance-none size-6 border-2 border-gray-200 rounded-full checked:border-primary transition-colors" name="menu" type="radio"/>
+<div class="absolute size-3 neon-gradient-btn rounded-full opacity-0 peer-checked:opacity-100 transition-opacity"></div>
+</div>
+</label>
+<label class="flex items-center justify-between p-4 rounded-xl bg-surface-light border border-transparent cursor-pointer transition-colors active:bg-gray-100">
+<span class="text-gray-600 text-sm font-medium">Menú Informal (Buffet)</span>
+<div class="relative flex items-center justify-center">
+<input class="peer appearance-none size-6 border-2 border-gray-200 rounded-full checked:border-primary transition-colors" name="menu" type="radio"/>
+<div class="absolute size-3 neon-gradient-btn rounded-full opacity-0 peer-checked:opacity-100 transition-opacity"></div>
+</div>
+</label>
+</div>
+<button class="w-full h-12 neon-gradient-btn text-white font-bold text-xs tracking-[0.1em] rounded-xl shadow-lg shadow-primary/20 active:scale-[0.98] transition-transform">
+                            CONFIRMAR SELECCIÓN
+                        </button>
+</div>
+</div>
+</section>
+<section class="space-y-6 pt-6 pb-12">
+<div class="space-y-5">
+<h3 class="text-charcoal text-xl font-bold">Reseñas de Clientes</h3>
+<div class="flex items-center gap-5">
+<span class="text-5xl font-black text-charcoal leading-none tracking-tight">4.9</span>
+<div class="flex flex-col gap-1.5">
+<div class="flex gap-0.5">
+<span class="material-symbols-outlined text-primary-dark text-2xl fill-[1]">star</span>
+<span class="material-symbols-outlined text-primary-dark text-2xl fill-[1]">star</span>
+<span class="material-symbols-outlined text-primary-dark text-2xl fill-[1]">star</span>
+<span class="material-symbols-outlined text-primary-dark text-2xl fill-[1]">star</span>
+<span class="material-symbols-outlined text-primary-dark text-2xl fill-[1]">star</span>
+</div>
+<span class="text-gray-400 text-[10px] font-bold uppercase tracking-widest">Basado en 128 reseñas</span>
+</div>
+</div>
+</div>
+<div class="flex gap-2 overflow-x-auto hide-scrollbar -mx-1 px-1">
+<button class="whitespace-nowrap px-5 py-2.5 rounded-full bg-charcoal text-white text-xs font-bold">Todas</button>
+<button class="whitespace-nowrap px-5 py-2.5 rounded-full bg-surface-light text-charcoal text-xs font-semibold border border-gray-200">Con fotos</button>
+<button class="whitespace-nowrap px-5 py-2.5 rounded-full bg-surface-light text-charcoal text-xs font-semibold border border-gray-200">Más recientes</button>
+</div>
+<div class="space-y-4">
+<div class="bg-surface-light p-5 rounded-2xl space-y-3 border border-gray-100">
+<div class="flex justify-between items-start">
+<div class="flex flex-col">
+<span class="text-charcoal font-bold text-sm">Marcela G.</span>
+<div class="flex gap-0.5 mt-1">
+<span class="material-symbols-outlined text-primary-dark text-[14px] fill-[1]">star</span>
+<span class="material-symbols-outlined text-primary-dark text-[14px] fill-[1]">star</span>
+<span class="material-symbols-outlined text-primary-dark text-[14px] fill-[1]">star</span>
+<span class="material-symbols-outlined text-primary-dark text-[14px] fill-[1]">star</span>
+<span class="material-symbols-outlined text-primary-dark text-[14px] fill-[1]">star</span>
+</div>
+</div>
+<span class="text-gray-400 text-[9px] font-bold uppercase">Hace 2 días</span>
+</div>
+<p class="text-gray-600 text-sm leading-relaxed">Increíble servicio. Los meseros fueron súper atentos durante toda la posada.</p>
+<div class="flex gap-2.5 mt-2">
+<div class="size-16 rounded-xl overflow-hidden border border-white shadow-sm">
+<img alt="Event photo" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgR612TdgYs9_NqKP9gaTTMDGLPCY2-4ER1JFxTMjo1cGhyaC8iCrX2fmw2edcZLpgXUyfAgXaneuE3F9UiWqpnNw3iKtIqWbbpyYKWhTCIPdX1oloHeCt-bh0tovQzDSDqw3IQfJc0s9jWpMVk-3TWYTaX01WyCB-nhZa1lsQqDu7PO8ysUUZdZQ5cP-4PADyBeT0jjwDCvWX4Nrom-QZUrCsRn3xzd45qjFjbXij4M7jd9E5JwgSts9xFfklWLxLVhfCen3dPGbo"/>
+</div>
+<div class="size-16 rounded-xl overflow-hidden border border-white shadow-sm">
+<img alt="Event photo" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_T0uRj5ynJhwVGZ2LRZVGMqL7RMeITZ-5LbC6yLNymA59crQ6fiib_zf3TkZUk_ZyM2XE9y9TpD22XpOD1U2JYEUG3-RA5vzkRl_Te5TJ9gfxIp4XZpmJH56xWQFMa6omqt5x5kq62-8AvvdFNLkdH1QJ9WEfNhkyOl1HsHMgygcgGuTo3Jgh_vtbd2SjJUW5fxtyNIVbs2d07ntvQYGaI8JM23NCAtNL_axdgdy--odmjYfoSpa9i6zUzm3FO-mwxmaoLdXrPLLJ"/>
+</div>
+</div>
+</div>
+<div class="bg-surface-light p-5 rounded-2xl space-y-3 border border-gray-100">
+<div class="flex justify-between items-start">
+<div class="flex flex-col">
+<span class="text-charcoal font-bold text-sm">Roberto V.</span>
+<div class="flex gap-0.5 mt-1">
+<span class="material-symbols-outlined text-primary-dark text-[14px] fill-[1]">star</span>
+<span class="material-symbols-outlined text-primary-dark text-[14px] fill-[1]">star</span>
+<span class="material-symbols-outlined text-primary-dark text-[14px] fill-[1]">star</span>
+<span class="material-symbols-outlined text-primary-dark text-[14px] fill-[1]">star</span>
+<span class="material-symbols-outlined text-primary-dark text-[14px] fill-[1]">star</span>
+</div>
+</div>
+<span class="text-gray-400 text-[9px] font-bold uppercase">Hace 1 semana</span>
+</div>
+<p class="text-gray-600 text-sm leading-relaxed">La producción superó nuestras expectativas. Muy profesionales.</p>
+</div>
+</div>
+<button class="w-full py-3 text-center active:bg-gray-50 rounded-xl transition-colors">
+<span class="text-primary-dark font-bold text-sm tracking-wide">Ver todas las reseñas</span>
+</button>
+</section>
+</div>
+</main>
+<nav class="absolute bottom-0 left-0 right-0 z-50 border-t border-gray-100 bg-white/95 backdrop-blur-lg px-8 pt-2 pb-8 flex items-center justify-between">
+<a class="flex flex-col items-center gap-1 text-gray-400" href="#">
+<span class="material-symbols-outlined text-[24px]">search</span>
+<p class="text-[9px] font-bold uppercase tracking-widest">Explorar</p>
+</a>
+<a class="flex flex-col items-center gap-1 text-gray-400" href="#">
+<span class="material-symbols-outlined text-[24px]">calendar_today</span>
+<p class="text-[9px] font-bold uppercase tracking-widest">Reservas</p>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary-dark" href="#">
+<span class="material-symbols-outlined text-[28px] fill-[1]">add_circle</span>
+<p class="text-[9px] font-bold uppercase tracking-widest">Extras</p>
+</a>
+<a class="flex flex-col items-center gap-1 text-gray-400" href="#">
+<span class="material-symbols-outlined text-[24px]">person</span>
+<p class="text-[9px] font-bold uppercase tracking-widest">Perfil</p>
+</a>
+</nav>
+<div class="absolute bottom-1.5 left-1/2 -translate-x-1/2 w-32 h-1 bg-gray-200 rounded-full z-50"></div>
+</div>
+
+</body></html>

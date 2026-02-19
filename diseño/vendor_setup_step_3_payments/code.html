@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Vendor Setup Step 3 Payments - Reservas.Events</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#b4f91f",
+                        "background-light": "#f7f8f5",
+                        "background-dark": "#0a0a0a",
+                        "surface-dark": "#1a1a1a",
+                        "border-dark": "#2a2a2a",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #b4f91f20;
+            border-radius: 10px;
+        }
+        .ios-blur {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 w-full bg-background-light/80 dark:bg-background-dark/80 ios-blur border-b border-slate-200 dark:border-border-dark px-4 py-3">
+<div class="flex items-center justify-between max-w-lg mx-auto">
+<button class="p-2 -ml-2 text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined">arrow_back_ios</span>
+</button>
+<h1 class="text-sm font-semibold tracking-tight uppercase opacity-60">Paso 3 de 3</h1>
+<div class="w-10"></div> <!-- Spacer -->
+</div>
+<!-- Progress Steps Indicator -->
+<div class="flex items-center justify-center gap-2 mt-4 max-w-lg mx-auto">
+<div class="h-1 flex-1 rounded-full bg-primary"></div>
+<div class="h-1 flex-1 rounded-full bg-primary"></div>
+<div class="h-1 flex-1 rounded-full bg-primary shadow-[0_0_8px_rgba(180,249,31,0.5)]"></div>
+</div>
+<div class="flex justify-between mt-2 px-1 text-[10px] font-bold uppercase tracking-wider text-slate-500 max-w-lg mx-auto">
+<span>Tienda</span>
+<span>Servicios</span>
+<span class="text-primary">Pagos</span>
+</div>
+</header>
+<main class="flex-1 overflow-y-auto custom-scrollbar pb-32">
+<div class="max-w-lg mx-auto px-6 py-8">
+<h2 class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white mb-2">Configuración de Pagos</h2>
+<p class="text-slate-500 dark:text-slate-400 text-sm mb-8">Completa tus datos bancarios y legales para comenzar a recibir reservas.</p>
+<!-- Bank Information Section -->
+<section class="space-y-6 mb-10">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary text-xl">account_balance</span>
+<h3 class="text-lg font-semibold">Información Bancaria</h3>
+</div>
+<div class="space-y-4">
+<div class="group">
+<label class="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-2 ml-1">Banco</label>
+<div class="relative">
+<select class="w-full bg-white dark:bg-surface-dark border border-slate-200 dark:border-border-dark rounded-xl px-4 py-4 text-sm appearance-none focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none transition-all">
+<option>Selecciona un banco</option>
+<option>BBVA México</option>
+<option>Santander</option>
+<option>Banamex</option>
+<option>HSBC</option>
+<option>Banorte</option>
+</select>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400">expand_more</span>
+</div>
+</div>
+<div class="group">
+<label class="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-2 ml-1">CLABE Interbancaria (18 dígitos)</label>
+<input class="w-full bg-white dark:bg-surface-dark border border-slate-200 dark:border-border-dark rounded-xl px-4 py-4 text-sm focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none transition-all placeholder:text-slate-600" maxlength="18" placeholder="000 000 000 000 000 000" type="text"/>
+</div>
+<div class="group">
+<label class="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-2 ml-1">Titular de la cuenta</label>
+<input class="w-full bg-white dark:bg-surface-dark border border-slate-200 dark:border-border-dark rounded-xl px-4 py-4 text-sm focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none transition-all placeholder:text-slate-600" placeholder="Nombre completo como aparece en el estado de cuenta" type="text"/>
+</div>
+</div>
+</section>
+<!-- Tax Info Section -->
+<section class="space-y-6 mb-10">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary text-xl">description</span>
+<h3 class="text-lg font-semibold">Información Fiscal</h3>
+</div>
+<div class="grid grid-cols-1 gap-4">
+<!-- Upload Field 1 -->
+<div class="relative group">
+<label class="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-2 ml-1">Constancia de Situación Fiscal (PDF)</label>
+<div class="border-2 border-dashed border-slate-200 dark:border-border-dark group-hover:border-primary/50 rounded-xl p-6 flex flex-col items-center justify-center bg-white dark:bg-surface-dark transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary mb-2 text-3xl transition-colors">cloud_upload</span>
+<span class="text-sm font-medium text-slate-600 dark:text-slate-300 text-center">Toca para subir archivo</span>
+<span class="text-[10px] text-slate-500 mt-1 uppercase tracking-tighter">Máx. 5MB • Formato PDF</span>
+</div>
+</div>
+<!-- Upload Field 2 -->
+<div class="relative group">
+<label class="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-2 ml-1">Identificación Oficial (INE / Pasaporte)</label>
+<div class="border-2 border-dashed border-slate-200 dark:border-border-dark group-hover:border-primary/50 rounded-xl p-6 flex flex-col items-center justify-center bg-white dark:bg-surface-dark transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary mb-2 text-3xl transition-colors">add_a_photo</span>
+<span class="text-sm font-medium text-slate-600 dark:text-slate-300 text-center">Subir anverso y reverso</span>
+<span class="text-[10px] text-slate-500 mt-1 uppercase tracking-tighter">Imagen o PDF</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Commission Notice -->
+<div class="bg-slate-100 dark:bg-zinc-900/50 border border-slate-200 dark:border-border-dark rounded-2xl p-5 mb-8">
+<div class="flex gap-4">
+<div class="bg-primary/10 rounded-full h-10 w-10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-xl">info</span>
+</div>
+<div class="space-y-1">
+<h4 class="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wide">Estructura de Comisiones</h4>
+<p class="text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+                            Reservas.Events aplica una comisión del <span class="text-primary font-bold">12%</span> por cada reserva exitosa. Esta tarifa cubre el procesamiento de pagos, hosting y soporte técnico 24/7.
+                        </p>
+</div>
+</div>
+</div>
+<!-- Terms Acceptance -->
+<label class="flex items-start gap-4 cursor-pointer group mb-12">
+<div class="relative flex items-center h-6">
+<input class="peer h-6 w-6 rounded-md border-2 border-slate-300 dark:border-border-dark bg-transparent text-primary focus:ring-primary focus:ring-offset-background-dark transition-all checked:border-primary" type="checkbox"/>
+<span class="material-symbols-outlined absolute opacity-0 peer-checked:opacity-100 text-black text-lg left-0 right-0 text-center pointer-events-none font-bold">check</span>
+</div>
+<span class="text-sm text-slate-600 dark:text-slate-400 leading-tight pt-0.5">
+                    Acepto los <a class="text-primary hover:underline underline-offset-4" href="#">Términos y Condiciones de Pago</a> y confirmo que la información proporcionada es verídica.
+                </span>
+</label>
+</div>
+</main>
+<!-- Sticky Footer CTA -->
+<footer class="fixed bottom-0 left-0 right-0 p-6 bg-background-light/95 dark:bg-background-dark/95 ios-blur border-t border-slate-200 dark:border-border-dark">
+<div class="max-w-lg mx-auto">
+<button class="w-full bg-primary text-black font-black py-5 rounded-xl uppercase tracking-widest shadow-[0_10px_30px_-10px_rgba(180,249,31,0.5)] active:scale-95 transition-transform">
+                Finalizar Configuración
+            </button>
+<div class="h-4"></div> <!-- iOS Home Indicator Safety Area -->
+</div>
+</footer>
+</body></html>

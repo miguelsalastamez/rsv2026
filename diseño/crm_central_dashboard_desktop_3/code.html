@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CRM Central Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,FILL@0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#bef547",
+                        "background-light": "#f7f8f5",
+                        "background-dark": "#0a0c05",
+                        "surface-dark": "#161b0a",
+                        "card-dark": "#1d2310",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .active-nav {
+            color: #bef547 !important;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .neon-border {
+            box-shadow: 0 0 10px rgba(190, 245, 71, 0.3);
+        }
+    </style>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white min-h-screen flex flex-col">
+<header class="sticky top-0 z-20 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-primary/10 px-4 py-4">
+<div class="flex items-center justify-between max-w-lg mx-auto w-full">
+<div class="flex items-center gap-3">
+<div class="size-10 flex items-center justify-center bg-primary rounded-lg shadow-[0_0_15px_rgba(190,245,71,0.4)] border border-primary/20">
+<span class="text-background-dark font-black text-xl tracking-tighter">RE</span>
+</div>
+<div>
+<p class="text-[10px] text-primary/60 font-bold uppercase tracking-widest leading-none mb-1">Internal Tool</p>
+<h1 class="text-lg font-bold leading-none">Reservas.Events</h1>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="size-10 flex items-center justify-center rounded-full bg-surface-dark text-white border border-primary/10">
+<span class="material-symbols-outlined text-[22px]">search</span>
+</button>
+<div class="relative">
+<button class="size-10 flex items-center justify-center rounded-full bg-surface-dark text-white border border-primary/10">
+<span class="material-symbols-outlined text-[22px]">notifications</span>
+</button>
+<span class="absolute top-2.5 right-2.5 size-2 bg-primary rounded-full ring-2 ring-background-dark"></span>
+</div>
+</div>
+</div>
+</header>
+<main class="flex-1 overflow-y-auto px-4 pb-24 max-w-lg mx-auto w-full">
+<section class="mt-6 flex items-center gap-3">
+<div class="size-12 rounded-full border-2 border-primary/30 p-0.5">
+<img class="w-full h-full object-cover rounded-full" data-alt="Profile picture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwnEptqzoe4iBU4088FIh0xKpqyLEMiF1TosADggwVOO9CfFafQBpYngFi35h0o-BFr_Cc_t9ddCLKxxYcTBfwTolCMtDAyC2mQRag7TkjnA0WauTX-58mleYBlSg85Ojh5SfjLegAw09u-r5YyHgeRxs6pNHWPOqr1yZxOnbd5fWWtL_UVhG6ASjBBKzESAxzxjdG0ISKUwq2C53Ab_xgl5ME5qUqhjXEqI2aRG_tcGngeo7RY2iTLRS-FKdfB4xNFCU-e4lwoNxy"/>
+</div>
+<div>
+<h2 class="text-xl font-bold">Hola, Admin</h2>
+<p class="text-xs text-slate-400">Resumen de ventas de hoy</p>
+</div>
+</section>
+<section class="grid grid-cols-2 gap-3 mt-6">
+<div class="col-span-2 bg-card-dark rounded-xl p-5 border border-primary/5 shadow-xl relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 size-24 bg-primary/10 rounded-full blur-2xl group-hover:bg-primary/20 transition-all"></div>
+<div class="flex justify-between items-start mb-2">
+<p class="text-sm font-medium text-slate-400">Leads Activos</p>
+<span class="text-xs font-bold text-primary bg-primary/10 px-2 py-0.5 rounded-full">+12.5%</span>
+</div>
+<div class="flex items-end gap-2">
+<h2 class="text-4xl font-bold tracking-tight text-white">124</h2>
+<p class="text-xs text-slate-500 mb-1">esta semana</p>
+</div>
+</div>
+<div class="bg-card-dark rounded-xl p-4 border border-primary/5">
+<p class="text-xs font-medium text-slate-400 mb-1">Contratos</p>
+<h3 class="text-2xl font-bold text-white">18</h3>
+<p class="text-[10px] text-primary mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">pending_actions</span>
+                    Por firmar
+                </p>
+</div>
+<div class="bg-card-dark rounded-xl p-4 border border-primary/5">
+<p class="text-xs font-medium text-slate-400 mb-1">Cobranza</p>
+<h3 class="text-2xl font-bold text-white">$45.2k</h3>
+<p class="text-[10px] text-slate-500 mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">payments</span>
+                    Meta: $50k
+                </p>
+</div>
+</section>
+<section class="mt-8">
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-lg font-bold">Pipeline de Ventas</h2>
+<button class="text-xs text-primary font-semibold flex items-center gap-1">
+                    Ver todo <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+</button>
+</div>
+<div class="flex gap-2 overflow-x-auto hide-scrollbar pb-1">
+<button class="px-4 py-2 bg-primary text-background-dark text-xs font-bold rounded-full whitespace-nowrap">Todos (32)</button>
+<button class="px-4 py-2 bg-card-dark text-slate-300 text-xs font-medium rounded-full border border-primary/10 whitespace-nowrap">En Negociación</button>
+<button class="px-4 py-2 bg-card-dark text-slate-300 text-xs font-medium rounded-full border border-primary/10 whitespace-nowrap">Firmados</button>
+<button class="px-4 py-2 bg-card-dark text-slate-300 text-xs font-medium rounded-full border border-primary/10 whitespace-nowrap">Perdidos</button>
+</div>
+</section>
+<section class="mt-4 space-y-3">
+<div class="bg-card-dark p-4 rounded-xl border border-primary/5 flex flex-col gap-3">
+<div class="flex justify-between items-start">
+<div class="flex gap-3">
+<div class="size-10 rounded-lg bg-surface-dark flex items-center justify-center border border-primary/10">
+<span class="material-symbols-outlined text-primary">corporate_fare</span>
+</div>
+<div>
+<h4 class="text-sm font-bold text-white">Inmobiliaria del Norte</h4>
+<p class="text-[11px] text-slate-500 italic">Actualizado hace 2 horas</p>
+</div>
+</div>
+<span class="bg-primary/20 text-primary text-[10px] font-bold px-2 py-1 rounded-md uppercase tracking-wider border border-primary/30">En Negociación</span>
+</div>
+<div class="h-px bg-white/5"></div>
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-4">
+<div class="flex flex-col">
+<span class="text-[10px] text-slate-500 uppercase">Valor</span>
+<span class="text-sm font-bold text-white">$12,400</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] text-slate-500 uppercase">Contacto</span>
+<span class="text-sm font-medium text-slate-300">Carlos Ruiz</span>
+</div>
+</div>
+<button class="size-8 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">call</span>
+</button>
+</div>
+</div>
+<div class="bg-card-dark p-4 rounded-xl border border-primary/5 flex flex-col gap-3">
+<div class="flex justify-between items-start">
+<div class="flex gap-3">
+<div class="size-10 rounded-lg bg-surface-dark flex items-center justify-center border border-primary/10">
+<span class="material-symbols-outlined text-primary">apartment</span>
+</div>
+<div>
+<h4 class="text-sm font-bold text-white">Logística Global S.A.</h4>
+<p class="text-[11px] text-slate-500 italic">Esperando firma</p>
+</div>
+</div>
+<span class="bg-blue-500/20 text-blue-400 text-[10px] font-bold px-2 py-1 rounded-md uppercase tracking-wider border border-blue-500/30">Por Firmar</span>
+</div>
+<div class="h-px bg-white/5"></div>
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-4">
+<div class="flex flex-col">
+<span class="text-[10px] text-slate-500 uppercase">Valor</span>
+<span class="text-sm font-bold text-white">$8,900</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] text-slate-500 uppercase">Contacto</span>
+<span class="text-sm font-medium text-slate-300">Ana Beltrán</span>
+</div>
+</div>
+<button class="size-8 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">mail</span>
+</button>
+</div>
+</div>
+</section>
+<section class="mt-8">
+<h2 class="text-lg font-bold mb-4">Notificaciones Recientes</h2>
+<div class="space-y-4">
+<div class="flex gap-4">
+<div class="size-2 mt-1.5 shrink-0 bg-primary rounded-full"></div>
+<div>
+<p class="text-sm text-white font-medium">Nuevo contrato generado para Inmobiliaria del Norte</p>
+<p class="text-xs text-slate-500">Hace 15 minutos</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="size-2 mt-1.5 shrink-0 bg-slate-700 rounded-full"></div>
+<div>
+<p class="text-sm text-slate-400">Ana Beltrán abrió el correo de propuesta</p>
+<p class="text-xs text-slate-600">Hace 1 hora</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<div class="fixed bottom-24 right-4 z-30">
+<button class="size-14 rounded-full bg-primary text-background-dark shadow-[0_0_20px_rgba(190,245,71,0.4)] flex items-center justify-center transition-transform active:scale-90">
+<span class="material-symbols-outlined text-[30px] font-bold">add</span>
+</button>
+</div>
+<nav class="fixed bottom-0 left-0 right-0 z-40 bg-card-dark/95 backdrop-blur-xl border-t border-primary/10 pb-6 pt-2">
+<div class="max-w-lg mx-auto flex justify-around items-center px-4">
+<a class="flex flex-col items-center gap-1 active-nav" href="#">
+<span class="material-symbols-outlined text-[24px]">home</span>
+<span class="text-[10px] font-bold uppercase tracking-tight">Inicio</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-500" href="#">
+<span class="material-symbols-outlined text-[24px]">group</span>
+<span class="text-[10px] font-bold uppercase tracking-tight">Clientes</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-500" href="#">
+<span class="material-symbols-outlined text-[24px]">description</span>
+<span class="text-[10px] font-bold uppercase tracking-tight">Contratos</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-500" href="#">
+<span class="material-symbols-outlined text-[24px]">account_balance_wallet</span>
+<span class="text-[10px] font-bold uppercase tracking-tight">Finanzas</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-500" href="#">
+<span class="material-symbols-outlined text-[24px]">grid_view</span>
+<span class="text-[10px] font-bold uppercase tracking-tight">Catálogo</span>
+</a>
+</div>
+</nav>
+
+</body></html>

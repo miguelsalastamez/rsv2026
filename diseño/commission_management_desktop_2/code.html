@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#bef547",
+                        "background-light": "#f7f8f5",
+                        "background-dark": "#0d0d0d",
+                        "surface": "#1a1a1a",
+                        "surface-accent": "#262626",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* Custom Slider Styling */
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: #bef547;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(190, 245, 71, 0.5);
+            margin-top: -8px;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: #404040;
+            border-radius: 2px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white antialiased">
+<!-- Main Container (Mobile Viewport) -->
+<div class="relative mx-auto min-h-screen max-w-md flex flex-col bg-background-light dark:bg-background-dark overflow-x-hidden">
+<!-- Header -->
+<header class="sticky top-0 z-30 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-slate-200 dark:border-white/10 p-4 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">analytics</span>
+<h1 class="text-lg font-bold tracking-tight">Gestión de Comisiones</h1>
+</div>
+<button class="p-2 hover:bg-slate-100 dark:hover:bg-surface-accent rounded-full transition-colors">
+<span class="material-symbols-outlined">search</span>
+</button>
+</header>
+<!-- Global Stats Section -->
+<main class="flex-1 p-4 pb-32">
+<div class="mb-6">
+<div class="bg-primary/10 border border-primary/20 rounded-xl p-4 flex items-center justify-between">
+<div>
+<p class="text-xs uppercase tracking-wider text-primary font-semibold">Global Platform Fee</p>
+<p class="text-3xl font-bold mt-1">Base: 15%</p>
+</div>
+<div class="size-12 rounded-full bg-primary flex items-center justify-center text-background-dark">
+<span class="material-symbols-outlined font-bold">percent</span>
+</div>
+</div>
+</div>
+<!-- Vendor List Section -->
+<div class="space-y-4">
+<div class="flex items-center justify-between px-1">
+<h2 class="text-sm font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-widest">Lista de Proveedores</h2>
+<span class="text-xs bg-surface-accent px-2 py-1 rounded text-slate-400">128 Activos</span>
+</div>
+<!-- Vendor Card 1 -->
+<div class="bg-white dark:bg-surface border border-slate-200 dark:border-white/5 rounded-xl p-4 shadow-sm">
+<div class="flex items-start gap-4">
+<div class="size-12 rounded-lg bg-cover bg-center shrink-0 border border-white/10" data-alt="Modern event space with professional lighting" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBOXrARvslw_ZJLRygQik01iEV8hgrEFufBxBEsUon_FoH67lhZyb_UJ5Q8uGLE5dVq0jQV52TJBfVkeyB2ykc-BRiazPxeaDwcQgsxdl5LqjQEDmy9_jsG_0v59lYjKe1gg1SFRrkQh23YluAyNIxm9YnHOcfzgWUzoFs303JXznVrtMvMJHoR2rVxBHlBr0-t3Q_s3_9xybBm0U_aX4cu_fKx2ex_MWIoMntVujO9WZbX8xT0sWnLt6j8wjndp0ey5y8fDsGA3Kdh')"></div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between">
+<h3 class="font-bold truncate">G&amp;G Social Events</h3>
+<span class="text-xs font-bold text-primary bg-primary/10 px-2 py-0.5 rounded">12%</span>
+</div>
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Producción • $850k Ventas</p>
+<div class="flex items-center gap-1 mt-2">
+<span class="material-symbols-outlined text-[14px] text-amber-500">star</span>
+<span class="text-[10px] text-amber-500 font-medium uppercase italic">Especial (Incentivo)</span>
+</div>
+</div>
+</div>
+<div class="mt-4 flex gap-2">
+<button class="flex-1 py-2 bg-primary text-background-dark font-bold rounded-lg text-sm flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">edit</span> Editar Tarifa
+                        </button>
+</div>
+</div>
+<!-- Vendor Card 2 -->
+<div class="bg-white dark:bg-surface border border-slate-200 dark:border-white/5 rounded-xl p-4 shadow-sm opacity-80">
+<div class="flex items-start gap-4">
+<div class="size-12 rounded-lg bg-cover bg-center shrink-0 border border-white/10" data-alt="Catering services layout with appetizers" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuALHxXfCANK87WGT-ETbqe4zphZnl9uJIeyjVOoC44of3GsXa7EdTf0JYQRPRH9nu6B6LYjWiUpBNnzhhxN1HLrw-kR2WEYPpyoJVXK-q19_mcgcephRwfATH2qRThoFqpyKACVAq-sKAdS6gaNNv2EAyzmtbX6V4R7xEp6BosuUXkB-A1tqxXvgCcRzYW64C9ntt29YCw8tcYH-bOU8vcQB9fdoKlhym5wcyDOikXoMT5z2TWIvVUpzjg-4EkSbmYE1Vah9opB4lVE')"></div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between">
+<h3 class="font-bold truncate">Catering Premium S.A.</h3>
+<span class="text-xs font-bold text-slate-400 bg-white/5 px-2 py-0.5 rounded">15%</span>
+</div>
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Catering • $420k Ventas</p>
+</div>
+</div>
+<div class="mt-4 flex gap-2">
+<button class="flex-1 py-2 bg-slate-100 dark:bg-surface-accent text-slate-700 dark:text-white font-semibold rounded-lg text-sm">
+                            Gestionar
+                        </button>
+</div>
+</div>
+</div>
+</main>
+<!-- Adjustment Modal Overlay (Active State Simulation) -->
+<div class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end">
+<div class="w-full max-w-md mx-auto bg-background-light dark:bg-[#121212] rounded-t-3xl border-t border-white/10 p-6 animate-in slide-in-from-bottom duration-300">
+<!-- Drag Handle -->
+<div class="w-12 h-1 bg-slate-300 dark:bg-white/20 rounded-full mx-auto mb-6"></div>
+<div class="flex items-center justify-between mb-6">
+<div>
+<h2 class="text-xl font-bold">Ajustar Comisión</h2>
+<p class="text-sm text-slate-500 dark:text-slate-400">G&amp;G Social Events</p>
+</div>
+<button class="size-10 rounded-full bg-surface-accent flex items-center justify-center">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Slider & Input Section -->
+<div class="space-y-6">
+<div class="bg-surface-accent/50 p-4 rounded-2xl border border-white/5">
+<div class="flex items-end justify-between mb-4">
+<label class="text-xs font-bold text-primary uppercase tracking-wider">Nueva Tarifa %</label>
+<div class="flex items-baseline gap-1">
+<span class="text-4xl font-black text-primary">12</span>
+<span class="text-xl text-primary font-bold">%</span>
+</div>
+</div>
+<input class="w-full h-1 bg-white/10 rounded-lg appearance-none cursor-pointer accent-primary" max="30" min="0" type="range" value="12"/>
+<div class="flex justify-between mt-2 text-[10px] text-slate-500 font-mono">
+<span>0%</span>
+<span>15% BASE</span>
+<span>30%</span>
+</div>
+</div>
+<!-- Dropdown Select -->
+<div class="space-y-2">
+<label class="text-xs font-bold text-slate-400 uppercase ml-1">Motivo del Ajuste</label>
+<div class="relative">
+<select class="w-full bg-white dark:bg-surface border border-slate-200 dark:border-white/10 rounded-xl py-3 px-4 appearance-none focus:ring-2 focus:ring-primary/50 focus:border-primary outline-none text-sm">
+<option>Incentivo de Volumen</option>
+<option selected="">Acuerdo Especial</option>
+<option>Penalización por Retrasos</option>
+<option>Promoción Temporal</option>
+</select>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400">expand_more</span>
+</div>
+</div>
+<!-- Date Picker -->
+<div class="space-y-2">
+<label class="text-xs font-bold text-slate-400 uppercase ml-1">Fecha de Vigencia</label>
+<div class="flex items-center bg-white dark:bg-surface border border-slate-200 dark:border-white/10 rounded-xl p-3 gap-3">
+<span class="material-symbols-outlined text-primary">calendar_today</span>
+<span class="text-sm">Inmediato (01 Oct, 2023)</span>
+</div>
+</div>
+<!-- History Log -->
+<div class="bg-surface-accent/30 rounded-xl p-4 border border-white/5">
+<p class="text-[10px] font-bold text-slate-500 uppercase mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px]">history</span> Historial Reciente
+                        </p>
+<div class="space-y-3">
+<div class="flex items-center justify-between text-xs">
+<div class="flex flex-col">
+<span class="font-medium">Reducción 15% → 12%</span>
+<span class="text-slate-500 text-[10px]">Por Admin • Oct 1, 2023</span>
+</div>
+<span class="material-symbols-outlined text-primary text-sm">check_circle</span>
+</div>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex gap-3 pt-2">
+<button class="flex-1 py-4 bg-primary text-background-dark font-black rounded-xl text-sm shadow-lg shadow-primary/20 transition-transform active:scale-95">
+                            GUARDAR CAMBIOS
+                        </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 right-0 z-40 bg-white dark:bg-surface border-t border-slate-200 dark:border-white/5 px-6 pb-8 pt-3 flex items-center justify-between max-w-md mx-auto">
+<a class="flex flex-col items-center gap-1 text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] font-medium">Dashboard</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="text-[10px] font-medium">Proveedores</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary relative" href="#">
+<div class="absolute -top-1 size-1 bg-primary rounded-full"></div>
+<span class="material-symbols-outlined fill-1">percent</span>
+<span class="text-[10px] font-bold">Comisiones</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-medium">Ajustes</span>
+</a>
+</nav>
+</div>
+</body></html>

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Inventory &amp; Product Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#bef547",
+                        "background-light": "#f7f8f5",
+                        "background-dark": "#0D0D0D",
+                        "card-dark": "#181818",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white antialiased">
+<!-- Main Container (Mobile Form Factor) -->
+<div class="relative flex min-h-screen w-full flex-col bg-background-light dark:bg-background-dark overflow-x-hidden max-w-md mx-auto border-x border-slate-200 dark:border-white/5">
+<!-- Header Section -->
+<header class="sticky top-0 z-30 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md pt-6 px-4">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">inventory_2</span>
+<h1 class="text-xl font-bold tracking-tight">Gestión de Catálogo</h1>
+</div>
+<button class="flex items-center justify-center size-10 rounded-full bg-slate-100 dark:bg-card-dark text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+</button>
+</div>
+<!-- Search and New Button -->
+<div class="flex flex-col gap-3 pb-2">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[20px]">search</span>
+<input class="w-full bg-slate-100 dark:bg-card-dark border-none rounded-xl pl-10 pr-4 h-12 text-sm focus:ring-2 focus:ring-primary/50 placeholder:text-slate-500" placeholder="Buscar productos..." type="text"/>
+</div>
+<button class="flex w-full items-center justify-center gap-2 bg-primary text-background-dark font-bold h-12 rounded-xl active:scale-[0.98] transition-transform">
+<span class="material-symbols-outlined font-bold">add</span>
+<span class="uppercase tracking-wider text-sm">Nuevo Producto</span>
+</button>
+</div>
+<!-- Tabs Navigation -->
+<nav class="flex overflow-x-auto hide-scrollbar border-b border-slate-200 dark:border-white/10 mt-2">
+<a class="flex-none px-4 py-3 text-sm font-bold border-b-2 border-primary text-primary" href="#">Paquetes Todo Incluido</a>
+<a class="flex-none px-4 py-3 text-sm font-medium text-slate-500 dark:text-slate-400 border-b-2 border-transparent" href="#">Extras y Servicios</a>
+<a class="flex-none px-4 py-3 text-sm font-medium text-slate-500 dark:text-slate-400 border-b-2 border-transparent" href="#">Mobiliario</a>
+<a class="flex-none px-4 py-3 text-sm font-medium text-slate-500 dark:text-slate-400 border-b-2 border-transparent" href="#">Personal</a>
+</nav>
+</header>
+<!-- Product List Content -->
+<main class="flex-1 px-4 py-6 space-y-4">
+<!-- Item 1: Active -->
+<div class="bg-white dark:bg-card-dark rounded-xl p-4 shadow-sm border border-slate-100 dark:border-white/5 relative group">
+<div class="flex justify-between items-start mb-3">
+<div class="flex-1">
+<h3 class="font-bold text-lg leading-tight mb-1">G&amp;G Social Events - Signature</h3>
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded-full bg-primary/20 text-primary text-[10px] font-bold uppercase tracking-wider">Activo</span>
+<span class="text-xs text-slate-500 dark:text-slate-400">ID: GG-001</span>
+</div>
+</div>
+<div class="text-right">
+<p class="text-lg font-bold text-primary">$750<span class="text-[10px] text-slate-400 font-normal">/pax</span></p>
+</div>
+</div>
+<div class="flex items-center gap-4 py-3 border-y border-slate-100 dark:border-white/5">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-primary">trending_up</span>
+<div class="text-[11px]">
+<p class="text-slate-400 uppercase font-medium leading-none mb-0.5">Disponibilidad</p>
+<p class="font-semibold text-slate-200">Alta (85%)</p>
+</div>
+</div>
+<div class="flex items-center gap-1.5 border-l border-slate-100 dark:border-white/5 pl-4">
+<span class="material-symbols-outlined text-[18px] text-slate-400">calendar_today</span>
+<div class="text-[11px]">
+<p class="text-slate-400 uppercase font-medium leading-none mb-0.5">Última Reserva</p>
+<p class="font-semibold text-slate-200">Hace 2h</p>
+</div>
+</div>
+</div>
+<div class="flex justify-end gap-3 mt-4">
+<button class="p-2 rounded-lg bg-slate-100 dark:bg-white/5 text-slate-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-2 rounded-lg bg-slate-100 dark:bg-white/5 text-slate-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">content_copy</span>
+</button>
+<button class="p-2 rounded-lg bg-slate-100 dark:bg-white/5 text-slate-500 hover:text-red-400 transition-colors">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</div>
+<!-- Item 2: Low Stock -->
+<div class="bg-white dark:bg-card-dark rounded-xl p-4 shadow-sm border border-slate-100 dark:border-white/5 relative">
+<div class="flex justify-between items-start mb-3">
+<div class="flex-1">
+<h3 class="font-bold text-lg leading-tight mb-1">Meseros</h3>
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded-full bg-yellow-500/20 text-yellow-500 text-[10px] font-bold uppercase tracking-wider">Bajo Stock</span>
+</div>
+</div>
+<div class="text-right">
+<p class="text-lg font-bold text-white">$650<span class="text-[10px] text-slate-400 font-normal">/u</span></p>
+</div>
+</div>
+<div class="flex items-center gap-4 py-3 border-y border-slate-100 dark:border-white/5">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-yellow-500">warning</span>
+<div class="text-[11px]">
+<p class="text-slate-400 uppercase font-medium leading-none mb-0.5">Stock Actual</p>
+<p class="font-semibold text-slate-200">30 disponibles</p>
+</div>
+</div>
+<div class="flex items-center gap-1.5 border-l border-slate-100 dark:border-white/5 pl-4">
+<span class="material-symbols-outlined text-[18px] text-slate-400">group</span>
+<div class="text-[11px]">
+<p class="text-slate-400 uppercase font-medium leading-none mb-0.5">Asignados</p>
+<p class="font-semibold text-slate-200">12 Hoy</p>
+</div>
+</div>
+</div>
+<div class="flex justify-end gap-3 mt-4">
+<button class="p-2 rounded-lg bg-slate-100 dark:bg-white/5 text-slate-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-2 rounded-lg bg-slate-100 dark:bg-white/5 text-slate-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">content_copy</span>
+</button>
+<button class="p-2 rounded-lg bg-slate-100 dark:bg-white/5 text-slate-500 hover:text-red-400 transition-colors">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</div>
+<!-- Item 3: Out of Stock -->
+<div class="bg-white dark:bg-card-dark rounded-xl p-4 shadow-sm border border-slate-100 dark:border-white/5 opacity-80">
+<div class="flex justify-between items-start mb-3">
+<div class="flex-1">
+<h3 class="font-bold text-lg leading-tight mb-1">Villa Ferré</h3>
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded-full bg-red-500/20 text-red-500 text-[10px] font-bold uppercase tracking-wider">Agotado</span>
+</div>
+</div>
+<div class="text-right">
+<p class="text-lg font-bold text-white">$935<span class="text-[10px] text-slate-400 font-normal">/pax</span></p>
+</div>
+</div>
+<div class="flex items-center gap-4 py-3 border-y border-slate-100 dark:border-white/5">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-red-500">event_busy</span>
+<div class="text-[11px]">
+<p class="text-slate-400 uppercase font-medium leading-none mb-0.5">Próxima Fecha</p>
+<p class="font-semibold text-slate-200">Sin fechas</p>
+</div>
+</div>
+<div class="flex items-center gap-1.5 border-l border-slate-100 dark:border-white/5 pl-4">
+<span class="material-symbols-outlined text-[18px] text-slate-400">info</span>
+<div class="text-[11px]">
+<p class="text-slate-400 uppercase font-medium leading-none mb-0.5">Razón</p>
+<p class="font-semibold text-slate-200">En Mantenimiento</p>
+</div>
+</div>
+</div>
+<div class="flex justify-end gap-3 mt-4">
+<button class="p-2 rounded-lg bg-slate-100 dark:bg-white/5 text-slate-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-2 rounded-lg bg-slate-100 dark:bg-white/5 text-slate-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">content_copy</span>
+</button>
+<button class="p-2 rounded-lg bg-slate-100 dark:bg-white/5 text-slate-500 hover:text-red-400 transition-colors">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</div>
+<!-- Item 4: Mobiliario Example (Quick View) -->
+<div class="bg-white dark:bg-card-dark rounded-xl p-4 shadow-sm border border-slate-100 dark:border-white/5">
+<div class="flex justify-between items-start mb-3">
+<div class="flex-1">
+<h3 class="font-bold text-lg leading-tight mb-1">Sillas Tiffany - Cristal</h3>
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded-full bg-primary/20 text-primary text-[10px] font-bold uppercase tracking-wider">Activo</span>
+</div>
+</div>
+<div class="text-right">
+<p class="text-lg font-bold text-white">$45<span class="text-[10px] text-slate-400 font-normal">/u</span></p>
+</div>
+</div>
+<div class="flex items-center gap-4 py-3 border-y border-slate-100 dark:border-white/5">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-primary">inventory</span>
+<div class="text-[11px]">
+<p class="text-slate-400 uppercase font-medium leading-none mb-0.5">Unidades</p>
+<p class="font-semibold text-slate-200">450 disponibles</p>
+</div>
+</div>
+<div class="flex items-center gap-1.5 border-l border-slate-100 dark:border-white/5 pl-4">
+<span class="material-symbols-outlined text-[18px] text-slate-400">local_shipping</span>
+<div class="text-[11px]">
+<p class="text-slate-400 uppercase font-medium leading-none mb-0.5">Envío</p>
+<p class="font-semibold text-slate-200">Incluido</p>
+</div>
+</div>
+</div>
+<div class="flex justify-end gap-3 mt-4">
+<button class="p-2 rounded-lg bg-slate-100 dark:bg-white/5 text-slate-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-2 rounded-lg bg-slate-100 dark:bg-white/5 text-slate-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">content_copy</span>
+</button>
+<button class="p-2 rounded-lg bg-slate-100 dark:bg-white/5 text-slate-500 hover:text-red-400 transition-colors">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</div>
+<!-- Safe Area Spacer -->
+<div class="h-20"></div>
+</main>
+<!-- Bottom Navigation Bar (iOS Style) -->
+<div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-background-light dark:bg-background-dark/95 backdrop-blur-xl border-t border-slate-200 dark:border-white/5 px-6 pb-6 pt-3 z-50">
+<div class="flex justify-between items-center">
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined fill-1">dashboard</span>
+<span class="text-[10px] font-bold uppercase tracking-widest">Catálogo</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="text-[10px] font-bold uppercase tracking-widest">Reservas</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="text-[10px] font-bold uppercase tracking-widest">Clientes</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-bold uppercase tracking-widest">Ajustes</span>
+</a>
+</div>
+<!-- Home Indicator -->
+<div class="mx-auto mt-5 h-1 w-24 rounded-full bg-slate-300 dark:bg-white/20"></div>
+</div>
+</div>
+</body></html>
