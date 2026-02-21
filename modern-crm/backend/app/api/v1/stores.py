@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 from typing import List
-from ...core.db import get_db
+from ...core.database import get_db
 from ...models.users import Store, UserRole
 from ...schemas import users as users_schema
 from ...core.security import RoleChecker

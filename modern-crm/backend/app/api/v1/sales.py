@@ -25,6 +25,14 @@ def get_leads(db: Session = Depends(get_db)):
 def create_event(event: sales_schema.EventCreate, db: Session = Depends(get_db)):
     return SalesService.create_event(db=db, event_in=event)
 
+@router.post("/leads", response_model=sales_schema.Event)
+def create_lead(lead: sales_schema.LeadCreate, db: Session = Depends(get_db)):
+    """
+    Crea un lead completo: busca/crea el cliente y registra el evento.
+    Ideal para cotizaciones rápidas o manuales.
+    """
+    return SalesService.process_lead_unification(db=db, lead_in=lead)
+
 @router.get("/events/{event_id}/contract")
 def download_event_contract(event_id: int, db: Session = Depends(get_db)):
     """

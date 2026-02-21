@@ -1,3 +1,4 @@
+from sqlalchemy.orm import Session
 from ..models.finance import PaymentReceived, SupplierCost, Supplier, PurchaseOrder, PaymentScheduled
 from ..models.sales import Contract
 from ..schemas import finance as finance_schema

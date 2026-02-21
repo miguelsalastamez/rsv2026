@@ -12,6 +12,7 @@ class Settings(BaseSettings):
     POSTGRES_PASSWORD: str = "postgres"
     POSTGRES_DB: str = "tercer_octante"
     DATABASE_URL: Optional[str] = None
+    OPENAI_API_KEY: Optional[str] = "your_key_here"
 
     @property
     def sync_database_url(self) -> str:

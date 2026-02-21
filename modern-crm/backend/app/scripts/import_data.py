@@ -37,7 +37,7 @@ def import_clients():
             reader = csv.DictReader(csvfile)
             count = 0
             for row in reader:
-                full_name = row['Nombre'] or "Sin Nombre"
+                full_name = (row['Nombre'] or "Sin Nombre")[:255]
                 raw_email = row['Email']
                 clean_email = extract_email(raw_email)
                 

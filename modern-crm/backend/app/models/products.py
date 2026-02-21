@@ -8,6 +8,7 @@ class ServiceType(enum.Enum):
     MUSIC = "music"       # Música (Banda, Mariachi, etc)
     EQUIPMENT = "equipment" # Equipo (Audio, Sillas, etc)
     STAFF = "staff"       # Personal (Meseros, Staff)
+    PACKAGE = "package"   # Paquete (Todo Incluido)
     OTHER = "other"       # Otros
 
 class PricingModel(enum.Enum):

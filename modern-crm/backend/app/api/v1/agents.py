@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, WebSocket, WebSocketDisconnect
 from pydantic import BaseModel
 from typing import List
 from app.agents import booking_agent
@@ -22,6 +22,9 @@ async def chat_with_agent(request: ChatRequest):
     Endpoint para interactuar con el AI Concierge.
     """
     try:
+        if booking_agent is None:
+            return ChatResponse(response="¡Hola! Soy el AI Concierge. Actualmente estoy en modo de mantenimiento porque falta configurar mi llave de OpenAI (OPENAI_API_KEY). Por favor, contacta al administrador.")
+
         # Convertir mensajes de Pydantic a formato LangChain
         langchain_messages = []
         for msg in request.messages:
@@ -39,3 +42,35 @@ async def chat_with_agent(request: ChatRequest):
         return ChatResponse(response=last_message.content)
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
+@router.websocket("/stream")
+async def chat_stream(websocket: WebSocket):
+    """
+    WebSocket para interacción en tiempo real con el AI Concierge.
+    """
+    await websocket.accept()
+    try:
+        while True:
+            # Recibir mensaje del cliente
+            data = await websocket.receive_json()
+            user_msg = data.get("message")
+            
+            if not user_msg:
+                continue
+
+            if booking_agent is None:
+                await websocket.send_json({"response": "Agente no disponible."})
+                continue
+
+            # Ejecutar el agente (en streaming o respuesta completa por ahora)
+            # Por ahora mandamos respuesta completa, pero vía WebSocket
+            langchain_messages = [HumanMessage(content=user_msg)]
+            result = booking_agent.invoke({"messages": langchain_messages})
+            last_message = result["messages"][-1]
+            
+            await websocket.send_json({"response": last_message.content})
+            
+    except WebSocketDisconnect:
+        print("Client disconnected from AI Stream")
+    except Exception as e:
+        print(f"WS Error: {e}")
+        await websocket.close()

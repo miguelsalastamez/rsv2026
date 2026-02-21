@@ -10,5 +10,7 @@ langchain-openai
 langgraph
 requests
 passlib[bcrypt]
+bcrypt==3.2.0
+email-validator
 alembic
 reportlab

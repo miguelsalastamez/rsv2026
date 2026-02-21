@@ -32,8 +32,13 @@ class Affiliate(Base, TimestampMixin):
     company_name = Column(String(255), nullable=True)
     tax_id = Column(String(50), nullable=True) # RFC
     
-    # Configuración de Comisiones
-    commission_rate = Column(Float, default=0.0) # Porcentaje base (ej. 0.05 para 5%)
+    # Configuración de Comisiones (Lógica VB6)
+    commission_rate = Column(Float, default=0.05) # Porcentaje base (Lunes-Jueves)
+    commission_rate_weekend = Column(Float, default=0.07) # Porcentaje Viernes-Sábado
+    
+    # Metas de Productividad
+    meta_count_threshold = Column(Integer, default=5) # iNumCtrMeta
+    commission_rate_after_meta = Column(Float, default=0.02) # Porcentaje ADICIONAL tras meta
     
     # Relaciones
     user = relationship("User", back_populates="affiliate_profile")
@@ -50,9 +55,12 @@ class AffiliateCommission(Base, TimestampMixin):
     event_id = Column(Integer, ForeignKey("events.id"))
     
     amount = Column(Float, nullable=False)
+    rate_applied = Column(Float) # El porcentaje que se usó finalmente
     status = Column(String(50), default="pending") # pending, earned, paid
     
-    # Atribución
-    is_lifetime_sale = Column(Boolean, default=False) # Indica si se generó por estatus vitalicio
+    # Metadatos de atribución (Lógica VB6)
+    is_weekend = Column(Boolean, default=False)
+    is_after_meta = Column(Boolean, default=False)
+    is_lifetime_sale = Column(Boolean, default=False)
     
     affiliate = relationship("Affiliate", back_populates="commissions")

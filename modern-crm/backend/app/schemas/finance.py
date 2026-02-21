@@ -67,3 +67,16 @@ class SupplierCost(SupplierCostBase):
     supplier_id: int
     purchase_order_id: Optional[int] = None
     created_at: datetime
+
+# Purchase Order Schemas
+class PurchaseOrderBase(BaseSchema):
+    folio: str
+    status: str = "pendiente"
+
+class PurchaseOrderCreate(PurchaseOrderBase):
+    pass
+
+class PurchaseOrder(PurchaseOrderBase):
+    id: int
+    created_at: datetime
+    updated_at: datetime

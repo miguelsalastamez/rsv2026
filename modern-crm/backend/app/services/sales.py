@@ -44,6 +44,15 @@ class SalesService:
         db.add(db_contract)
         db.commit()
         db.refresh(db_contract)
+        
+        # --- Automatización Fase 4: Cálculo de Comisiones ---
+        try:
+            from .affiliates import AffiliateService
+            AffiliateService.calculate_event_commission(db=db, event_id=event_id)
+        except Exception as e:
+            # No bloqueamos la creación del contrato si falla el cálculo de comisión (logger.error)
+            print(f"Error calculando comisión: {e}")
+            
         return db_contract
 
     @staticmethod

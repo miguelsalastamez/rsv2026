@@ -78,3 +78,8 @@ class LeadCreate(BaseSchema):
     external_id: Optional[str] = None
     source: str = "wordpress"
     affiliate_id: Optional[int] = None # Nuevo campo de atribución
+
+class Lead(LeadCreate):
+    id: int
+    created_at: datetime
+    updated_at: datetime

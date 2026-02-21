@@ -4,21 +4,23 @@ from langgraph.prebuilt import ToolNode
 from langchain_openai import ChatOpenAI
 from langchain_core.messages import BaseMessage, HumanMessage, SystemMessage
 from app.agents.prompts import SYSTEM_PROMPT
-from app.agents.tools import create_lead, search_services
+from app.agents.tools import create_lead, store_client_memory, retrieve_client_memory
 
-# Definición del estado
 class AgentState(TypedDict):
     messages: Annotated[List[BaseMessage], "Conversation history"]
     extracted_data: dict
+    images: List[str] # Base64 images
 
 def get_agent():
-    # Inicializar el modelo con las herramientas
-    tools = [create_lead, search_services]
+    tools = [create_lead, store_client_memory, retrieve_client_memory]
     model = ChatOpenAI(model="gpt-4o", temperature=0).bind_tools(tools)
 
     # Definir el nodo del agente
     def call_model(state: AgentState):
         messages = [SystemMessage(content=SYSTEM_PROMPT)] + state["messages"]
+        
+        # Si hay imágenes en el estado, se agregan al último mensaje si es necesario o se procesan
+        # Por simplicidad, asumimos que el frontend las envía como parte del historial o en una key aparte
         response = model.invoke(messages)
         return {"messages": [response]}
 
@@ -42,5 +44,9 @@ def get_agent():
 
     return workflow.compile()
 
-# Instancia global del agente
-booking_agent = get_agent()
+# Instancia global del agente (manejada con cuidado para no crashear el app si falta la key)
+try:
+    booking_agent = get_agent()
+except Exception as e:
+    print(f"⚠️ AVISO: El AI Concierge no pudo iniciarse (falta OPENAI_API_KEY o error de config): {e}")
+    booking_agent = None

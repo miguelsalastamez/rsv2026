@@ -2,17 +2,28 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 import time
 
-from .api.v1 import sales, finance, webhooks, products, stores, affiliates, agents, kanban
-from .core.config import settings
+from .api.v1 import (
+    sales as sales_router, 
+    finance as finance_router, 
+    webhooks as webhooks_router, 
+    products as products_router, 
+    stores as stores_router, 
+    affiliates as affiliates_router, 
+    agents as agents_router, 
+    kanban as kanban_router,
+    analytics as analytics_router,
+    public as public_router
+)
+from .core.config import settings as app_settings
 from .core.database import engine
 from .models.base import Base
 # Import all models to register them with Base
-from .models import users, affiliates, products, sales, finance, settings
+from .models import users, affiliates, products, sales, finance, settings, payouts, agents
 
 app = FastAPI(
-    title=settings.PROJECT_NAME,
+    title=app_settings.PROJECT_NAME,
     description="API de vanguardia para la gestión de eventos e integración con IA",
-    version=settings.VERSION
+    version=app_settings.VERSION
 )
 
 # Crear tablas al iniciar (para desarrollo local sin Alembic)
@@ -28,22 +39,24 @@ app.add_middleware(
 )
 
 # Registro de Routers
-app.include_router(sales.router, prefix=f"{settings.API_V1_STR}/sales", tags=["sales"])
-app.include_router(finance.router, prefix=f"{settings.API_V1_STR}/finance", tags=["finance"])
-app.include_router(webhooks.router, prefix=f"{settings.API_V1_STR}/webhooks", tags=["webhooks"])
-app.include_router(products.router, prefix=f"{settings.API_V1_STR}/products", tags=["products"])
-app.include_router(stores.router, prefix=f"{settings.API_V1_STR}/stores", tags=["stores"])
-app.include_router(affiliates.router, prefix=f"{settings.API_V1_STR}/affiliates", tags=["affiliates"])
-app.include_router(agents.router, prefix=f"{settings.API_V1_STR}/agents", tags=["ai-concierge"])
-app.include_router(kanban.router, prefix=f"{settings.API_V1_STR}/kanban", tags=["kanban"])
+app.include_router(sales_router.router, prefix=f"{app_settings.API_V1_STR}/sales", tags=["sales"])
+app.include_router(finance_router.router, prefix=f"{app_settings.API_V1_STR}/finance", tags=["finance"])
+app.include_router(webhooks_router.router, prefix=f"{app_settings.API_V1_STR}/webhooks", tags=["webhooks"])
+app.include_router(products_router.router, prefix=f"{app_settings.API_V1_STR}/products", tags=["products"])
+app.include_router(stores_router.router, prefix=f"{app_settings.API_V1_STR}/stores", tags=["stores"])
+app.include_router(affiliates_router.router, prefix=f"{app_settings.API_V1_STR}/affiliates", tags=["affiliates"])
+app.include_router(agents_router.router, prefix=f"{app_settings.API_V1_STR}/agents", tags=["ai-concierge"])
+app.include_router(kanban_router.router, prefix=f"{app_settings.API_V1_STR}/kanban", tags=["kanban"])
+app.include_router(analytics_router.router, prefix=f"{app_settings.API_V1_STR}/analytics", tags=["analytics"])
+app.include_router(public_router.router, prefix=f"{app_settings.API_V1_STR}/public", tags=["public"])
 
 @app.get("/health")
 async def health_check():
     return {
         "status": "online",
         "timestamp": time.time(),
-        "system": settings.PROJECT_NAME,
-        "version": settings.VERSION
+        "system": app_settings.PROJECT_NAME,
+        "version": app_settings.VERSION
     }
 
 @app.get("/")

@@ -102,52 +102,52 @@ export default function SalesKanban() {
 
     return (
         <div className="w-full overflow-x-auto pb-8 custom-scrollbar">
-            <div className="flex gap-6 min-w-max p-4">
+            <div className="flex gap-8 min-w-max p-4">
                 {columns.map((column) => (
                     <div
                         key={column.id}
-                        className="w-80 flex flex-col gap-4"
+                        className="w-80 flex flex-col gap-6"
                         onDragOver={(e) => e.preventDefault()}
                         onDrop={() => handleDrop(column.id)}
                     >
-                        <div className="flex justify-between items-center px-2">
-                            <h3 className="text-[#C0FF00] font-black uppercase tracking-tighter text-sm">
+                        <div className="flex justify-between items-center px-4">
+                            <h3 className="text-primary font-black uppercase tracking-widest text-[10px]">
                                 {column.title}
                             </h3>
-                            <span className="bg-zinc-800 text-zinc-400 text-[10px] px-2 py-0.5 rounded-full">
+                            <span className="bg-surface-dark border border-white/10 text-zinc-400 text-[10px] px-2.5 py-0.5 rounded-full font-bold">
                                 {column.items.length}
                             </span>
                         </div>
 
-                        <div className="flex flex-col gap-3 min-h-[500px] bg-zinc-900/30 p-3 rounded-2xl border border-zinc-800/50 backdrop-blur-sm transition-colors hover:bg-zinc-900/50">
+                        <div className="flex flex-col gap-4 min-h-[600px] bg-surface-dark/30 p-4 rounded-[2rem] border border-white/5 backdrop-blur-md transition-all hover:bg-surface-dark/40">
                             {column.items.map((item) => (
                                 <div
                                     key={`${item.type}-${item.id}`}
                                     draggable
                                     onDragStart={() => handleDragStart(item.id, item.type)}
-                                    className="bg-zinc-900 border border-zinc-800 p-4 rounded-xl hover:border-[#C0FF00]/40 transition-all cursor-grab active:cursor-grabbing group shadow-lg"
+                                    className="bg-card-dark border border-white/5 p-5 rounded-2xl hover:border-primary/40 transition-all cursor-grab active:cursor-grabbing group shadow-[0_4px_20px_rgba(0,0,0,0.3)] hover:shadow-[0_10px_30px_rgba(191,245,73,0.1)]"
                                 >
-                                    <div className="flex justify-between items-start mb-2">
-                                        <span className={`text-[9px] uppercase font-bold px-2 py-0.5 rounded ${item.type === 'lead' ? 'bg-blue-500/10 text-blue-400' : 'bg-purple-500/10 text-purple-400'
+                                    <div className="flex justify-between items-start mb-4">
+                                        <span className={`text-[8px] uppercase font-black px-2 py-1 rounded-md tracking-widest border ${item.type === 'lead' ? 'bg-blue-500/10 text-blue-400 border-blue-500/20' : 'bg-primary/10 text-primary border-primary/20'
                                             }`}>
                                             {item.type}
                                         </span>
-                                        <span className="text-zinc-600 text-[10px]">
+                                        <span className="text-zinc-600 text-[9px] font-bold uppercase tracking-tighter">
                                             {item.date ? new Date(item.date).toLocaleDateString() : '--/--/--'}
                                         </span>
                                     </div>
 
-                                    <h4 className="text-zinc-100 font-bold text-sm group-hover:text-[#C0FF00] transition-colors">
+                                    <h4 className="text-white font-bold text-[13px] group-hover:text-primary transition-colors leading-tight mb-1">
                                         {item.title}
                                     </h4>
-                                    <p className="text-zinc-500 text-xs mb-3 truncate">
+                                    <p className="text-zinc-500 text-[11px] mb-4 truncate italic">
                                         {item.subtitle}
                                     </p>
 
                                     {item.amount > 0 && (
-                                        <div className="flex justify-between items-center pt-3 border-t border-zinc-800/50 mb-3">
-                                            <span className="text-zinc-500 text-[10px]">VALOR PACTADO</span>
-                                            <span className="text-[#C0FF00] font-black text-sm">
+                                        <div className="flex justify-between items-center pt-4 border-t border-white/5 mb-4">
+                                            <span className="text-zinc-500 text-[9px] font-black tracking-widest uppercase">VALOR</span>
+                                            <span className="text-primary font-black text-sm tracking-tighter">
                                                 ${item.amount.toLocaleString()}
                                             </span>
                                         </div>
@@ -155,18 +155,18 @@ export default function SalesKanban() {
 
                                     {item.type === 'event' && (
                                         <button
-                                            onClick={() => downloadContract(item.id)}
-                                            className="w-full mt-2 bg-[#C0FF00] text-black text-[10px] font-black py-2 rounded-lg hover:bg-white transition-colors flex items-center justify-center gap-2"
+                                            onClick={(e) => { e.stopPropagation(); downloadContract(item.id); }}
+                                            className="w-full mt-2 bg-primary text-black text-[9px] font-black py-2.5 rounded-xl hover:bg-white transition-all flex items-center justify-center gap-2 uppercase tracking-widest"
                                         >
-                                            📄 DESCARGAR CONTRATO
+                                            📄 Contrato
                                         </button>
                                     )}
                                 </div>
                             ))}
 
                             {column.items.length === 0 && (
-                                <div className="flex-1 flex items-center justify-center border-2 border-dashed border-zinc-800/30 rounded-xl text-zinc-700 text-xs text-center p-8">
-                                    Arrastra aquí para avanzar
+                                <div className="flex-1 flex items-center justify-center border-2 border-dashed border-white/5 rounded-2xl text-zinc-700 text-[10px] font-black uppercase tracking-widest text-center p-8">
+                                    Pipeline Empty
                                 </div>
                             )}
                         </div>

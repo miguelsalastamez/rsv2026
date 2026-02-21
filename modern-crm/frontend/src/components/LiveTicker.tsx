@@ -22,25 +22,21 @@ export default function LiveTicker() {
     }, []);
 
     return (
-        <div className="w-full bg-zinc-900/50 border-y border-zinc-800/50 backdrop-blur-sm overflow-hidden py-2 px-4 flex items-center gap-4">
+        <div className="hidden lg:flex items-center gap-4 bg-surface-dark/50 border border-primary/10 rounded-full py-1.5 px-4 backdrop-blur-md">
             <div className="flex items-center gap-2">
-                <div className="w-2 h-2 rounded-full bg-red-600 animate-pulse"></div>
-                <span className="text-[10px] font-black text-red-500 tracking-tighter uppercase whitespace-nowrap">LIVE FEED</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-red-600 animate-pulse"></div>
+                <span className="text-[9px] font-black text-red-500 tracking-wider uppercase whitespace-nowrap">LIVE</span>
             </div>
-            <div className="h-4 w-[1px] bg-zinc-700"></div>
-            <div className="flex-1 relative h-5 overflow-hidden">
+            <div className="h-3 w-[1px] bg-primary/20"></div>
+            <div className="relative h-4 overflow-hidden min-w-[250px]">
                 <div
                     key={index}
-                    className="absolute inset-0 text-zinc-400 text-xs font-medium tracking-tight animate-in slide-in-from-bottom-full duration-500 flex items-center gap-2"
+                    className="absolute inset-0 text-zinc-400 text-[11px] font-medium tracking-tight animate-in slide-in-from-bottom-full duration-500 flex items-center gap-2"
                 >
-                    <span className="text-[#C0FF00] font-bold">»</span> {DUMMY_SALES[index]}
+                    <span className="text-primary font-bold">»</span> {DUMMY_SALES[index]}
                 </div>
-            </div>
-            <div className="flex gap-2">
-                <div className="w-1 h-1 rounded-full bg-zinc-700"></div>
-                <div className="w-1 h-1 rounded-full bg-zinc-700"></div>
-                <div className="w-1 h-1 rounded-full bg-zinc-700"></div>
             </div>
         </div>
     );
 }
+

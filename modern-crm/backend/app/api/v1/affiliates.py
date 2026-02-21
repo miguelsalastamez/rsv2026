@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 from typing import List
-from ...core.db import get_db
+from ...core.database import get_db
 from ...models.affiliates import AffiliateType
 from ...schemas import affiliates as affiliate_schema
 from ...services.affiliates import AffiliateService
@@ -48,6 +48,52 @@ def get_my_affiliate_profile(
     if not affiliate:
         raise HTTPException(status_code=404, detail="Perfil de afiliado no encontrado")
     return affiliate
+
+from ...models.affiliates import Affiliate, AffiliateCommission
+from ...models.payouts import PayoutRequest
+
+@router.get("/me/commissions", response_model=List[affiliate_schema.AffiliateCommission])
+def get_my_commissions(
+    db: Session = Depends(get_db),
+    # current_user = Depends(get_current_user)
+):
+    """Obtiene el historial de comisiones del afiliado actual."""
+    # Placeholder: Usar el primero para pruebas
+    affiliate = db.query(Affiliate).first()
+    if not affiliate:
+        raise HTTPException(status_code=404, detail="Perfil no encontrado")
+        
+    return db.query(AffiliateCommission).filter(
+        AffiliateCommission.affiliate_id == affiliate.id
+    ).order_by(AffiliateCommission.created_at.desc()).all()
+
+@router.post("/me/payouts", response_model=affiliate_schema.PayoutRequest)
+def request_payout(
+    payout_in: affiliate_schema.PayoutRequestCreate,
+    db: Session = Depends(get_db),
+    # current_user = Depends(get_current_user)
+):
+    """Solicita el retiro de comisiones acumuladas."""
+    # Placeholder: Usar el primero para pruebas
+    affiliate = db.query(Affiliate).first()
+    if not affiliate:
+        raise HTTPException(status_code=404, detail="Perfil no encontrado")
+    
+    # Validar saldo (simplificado: suma de todas las comisiones 'earned' - payouts previos)
+    # Por ahora solo registramos la solicitud
+    db_payout = PayoutRequest(
+        affiliate_id=affiliate.id,
+        amount=payout_in.amount,
+        bank_name=payout_in.bank_name,
+        account_number=payout_in.account_number,
+        notes=payout_in.notes,
+        status="pending"
+    )
+    
+    db.add(db_payout)
+    db.commit()
+    db.refresh(db_payout)
+    return db_payout
 
 @router.get("/stats", response_model=dict)
 def get_affiliate_stats(db: Session = Depends(get_db)):

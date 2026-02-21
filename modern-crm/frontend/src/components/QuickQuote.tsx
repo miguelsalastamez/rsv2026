@@ -2,7 +2,13 @@
 
 import { useState } from 'react';
 
-export default function QuickQuote({ onEventCreated }: { onEventCreated: () => void }) {
+export default function QuickQuote({
+    onEventCreated,
+    affiliateId
+}: {
+    onEventCreated: () => void,
+    affiliateId?: number
+}) {
     const [isOpen, setIsOpen] = useState(false);
     const [formData, setFormData] = useState({
         client_name: '',
@@ -17,19 +23,19 @@ export default function QuickQuote({ onEventCreated }: { onEventCreated: () => v
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         try {
-            const response = await fetch('http://localhost:8000/api/v1/sales/events', {
+            const response = await fetch('http://localhost:8000/api/v1/sales/leads', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     tipo_evento: formData.event_type,
-                    fecha_evento: formData.event_date,
+                    fecha_evento: formData.event_date ? new Date(formData.event_date).toISOString() : null,
                     invitados: formData.guests,
-                    precio_real: formData.price_real,
-                    client: {
-                        nombre: formData.client_name,
-                        email: formData.client_email,
-                        telefono: formData.client_phone
-                    }
+                    precio_lista: formData.price_real,
+                    affiliate_id: affiliateId,
+                    nombre: formData.client_name,
+                    email: formData.client_email,
+                    telefono: formData.client_phone,
+                    source: "manual_quote"
                 })
             });
 
@@ -55,57 +61,60 @@ export default function QuickQuote({ onEventCreated }: { onEventCreated: () => v
         <>
             <button
                 onClick={() => setIsOpen(true)}
-                className="bg-[#C0FF00] text-black font-black text-xs px-6 py-3 rounded-full hover:scale-105 transition-transform flex items-center gap-2 shadow-[0_0_20px_rgba(192,255,0,0.3)]"
+                className="bg-primary text-black font-black text-[10px] px-6 py-2.5 rounded-full hover:scale-105 active:scale-95 transition-all flex items-center gap-2 shadow-[0_0_20px_rgba(191,245,73,0.3)] uppercase tracking-widest"
             >
-                <span>+</span> NUEVA COTIZACIÓN
+                <span className="text-sm">+</span> Nueva Cotización
             </button>
 
             {isOpen && (
-                <div className="fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-center justify-center p-4">
-                    <div className="bg-zinc-950 border border-zinc-800 w-full max-w-lg rounded-3xl overflow-hidden shadow-2xl animate-in fade-in zoom-in duration-200">
-                        <div className="p-6 border-b border-zinc-800 flex justify-between items-center">
-                            <h2 className="text-[#C0FF00] font-black italic text-xl">NUEVA COTIZACIÓN MANUAL</h2>
+                <div className="fixed inset-0 bg-background-dark/80 backdrop-blur-xl z-[60] flex items-center justify-center p-4">
+                    <div className="bg-card-dark border border-primary/10 w-full max-w-lg rounded-[2rem] overflow-hidden shadow-2xl animate-in fade-in zoom-in duration-300">
+                        <div className="p-8 border-b border-white/5 flex justify-between items-center bg-surface-dark/30">
+                            <div className="flex flex-col gap-1">
+                                <p className="text-[10px] text-primary/60 font-black tracking-widest uppercase">Lead Generation</p>
+                                <h2 className="text-primary font-black italic text-2xl tracking-tighter uppercase">Nueva Cotización Manual</h2>
+                            </div>
                             <button
                                 onClick={() => setIsOpen(false)}
-                                className="text-zinc-500 hover:text-white"
+                                className="size-10 flex items-center justify-center rounded-full bg-white/5 hover:bg-white/10 text-zinc-500 hover:text-white transition-colors border border-white/5"
                             >
                                 ✕
                             </button>
                         </div>
 
-                        <form onSubmit={handleSubmit} className="p-6 flex flex-col gap-4">
-                            <div className="grid grid-cols-2 gap-4">
-                                <div className="flex flex-col gap-1">
-                                    <label className="text-zinc-500 text-[10px] uppercase font-bold">Nombre Cliente</label>
+                        <form onSubmit={handleSubmit} className="p-8 flex flex-col gap-6">
+                            <div className="grid grid-cols-2 gap-6">
+                                <div className="flex flex-col gap-2">
+                                    <label className="text-zinc-500 text-[10px] uppercase font-black tracking-widest">Nombre Cliente</label>
                                     <input
                                         required
                                         type="text"
                                         value={formData.client_name}
                                         onChange={(e) => setFormData({ ...formData, client_name: e.target.value })}
-                                        className="bg-zinc-900 border border-zinc-800 rounded-lg p-3 text-sm focus:border-[#C0FF00] outline-none"
+                                        className="bg-surface-dark border border-white/5 rounded-xl p-4 text-sm focus:border-primary outline-none transition-colors text-white placeholder:text-zinc-700"
                                         placeholder="Ej. Juan Pérez"
                                     />
                                 </div>
-                                <div className="flex flex-col gap-1">
-                                    <label className="text-zinc-500 text-[10px] uppercase font-bold">Email</label>
+                                <div className="flex flex-col gap-2">
+                                    <label className="text-zinc-500 text-[10px] uppercase font-black tracking-widest">Email</label>
                                     <input
                                         required
                                         type="email"
                                         value={formData.client_email}
                                         onChange={(e) => setFormData({ ...formData, client_email: e.target.value })}
-                                        className="bg-zinc-900 border border-zinc-800 rounded-lg p-3 text-sm focus:border-[#C0FF00] outline-none"
+                                        className="bg-surface-dark border border-white/5 rounded-xl p-4 text-sm focus:border-primary outline-none transition-colors text-white placeholder:text-zinc-700"
                                         placeholder="juan@ejemplo.com"
                                     />
                                 </div>
                             </div>
 
-                            <div className="grid grid-cols-2 gap-4">
-                                <div className="flex flex-col gap-1">
-                                    <label className="text-zinc-500 text-[10px] uppercase font-bold">Tipo de Evento</label>
+                            <div className="grid grid-cols-2 gap-6">
+                                <div className="flex flex-col gap-2">
+                                    <label className="text-zinc-500 text-[10px] uppercase font-black tracking-widest">Tipo de Evento</label>
                                     <select
                                         value={formData.event_type}
                                         onChange={(e) => setFormData({ ...formData, event_type: e.target.value })}
-                                        className="bg-zinc-900 border border-zinc-800 rounded-lg p-3 text-sm focus:border-[#C0FF00] outline-none text-white"
+                                        className="bg-surface-dark border border-white/5 rounded-xl p-4 text-sm focus:border-primary outline-none transition-colors text-white appearance-none cursor-pointer"
                                     >
                                         <option>Boda</option>
                                         <option>XV Años</option>
@@ -113,44 +122,44 @@ export default function QuickQuote({ onEventCreated }: { onEventCreated: () => v
                                         <option>Empresarial</option>
                                     </select>
                                 </div>
-                                <div className="flex flex-col gap-1">
-                                    <label className="text-zinc-500 text-[10px] uppercase font-bold">Fecha</label>
+                                <div className="flex flex-col gap-2">
+                                    <label className="text-zinc-500 text-[10px] uppercase font-black tracking-widest">Fecha</label>
                                     <input
                                         required
                                         type="date"
                                         value={formData.event_date}
                                         onChange={(e) => setFormData({ ...formData, event_date: e.target.value })}
-                                        className="bg-zinc-900 border border-zinc-800 rounded-lg p-3 text-sm focus:border-[#C0FF00] outline-none text-white"
+                                        className="bg-surface-dark border border-white/5 rounded-xl p-4 text-sm focus:border-primary outline-none transition-colors text-white [color-scheme:dark]"
                                     />
                                 </div>
                             </div>
 
-                            <div className="grid grid-cols-2 gap-4">
-                                <div className="flex flex-col gap-1">
-                                    <label className="text-zinc-500 text-[10px] uppercase font-bold">Invitados</label>
+                            <div className="grid grid-cols-2 gap-6">
+                                <div className="flex flex-col gap-2">
+                                    <label className="text-zinc-500 text-[10px] uppercase font-black tracking-widest">Invitados</label>
                                     <input
                                         type="number"
                                         value={formData.guests}
-                                        onChange={(e) => setFormData({ ...formData, guests: parseInt(e.target.value) })}
-                                        className="bg-zinc-900 border border-zinc-800 rounded-lg p-3 text-sm focus:border-[#C0FF00] outline-none"
+                                        onChange={(e) => setFormData({ ...formData, guests: parseInt(e.target.value) || 0 })}
+                                        className="bg-surface-dark border border-white/5 rounded-xl p-4 text-sm focus:border-primary outline-none transition-colors text-white"
                                     />
                                 </div>
-                                <div className="flex flex-col gap-1">
-                                    <label className="text-zinc-500 text-[10px] uppercase font-bold">Precio Pactado ($)</label>
+                                <div className="flex flex-col gap-2">
+                                    <label className="text-zinc-500 text-[10px] uppercase font-black tracking-widest">Precio Pactado ($)</label>
                                     <input
                                         type="number"
                                         value={formData.price_real}
-                                        onChange={(e) => setFormData({ ...formData, price_real: parseFloat(e.target.value) })}
-                                        className="bg-zinc-900 border border-zinc-800 rounded-lg p-3 text-sm focus:border-[#C0FF00] outline-none font-bold text-[#C0FF00]"
+                                        onChange={(e) => setFormData({ ...formData, price_real: parseFloat(e.target.value) || 0 })}
+                                        className="bg-surface-dark border border-white/5 rounded-xl p-4 text-sm focus:border-primary outline-none transition-colors text-primary font-black"
                                     />
                                 </div>
                             </div>
 
                             <button
                                 type="submit"
-                                className="w-full mt-4 bg-white text-black font-black py-4 rounded-xl hover:bg-[#C0FF00] transition-colors shadow-lg"
+                                className="w-full mt-4 bg-primary text-black font-black py-5 rounded-2xl hover:bg-white transition-all shadow-xl uppercase tracking-widest text-[12px] active:scale-[0.98]"
                             >
-                                CREAR Y REGISTRAR EN PIPELINE
+                                Crear y Registrar en Pipeline
                             </button>
                         </form>
                     </div>
@@ -159,3 +168,4 @@ export default function QuickQuote({ onEventCreated }: { onEventCreated: () => v
         </>
     );
 }
+
